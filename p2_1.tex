@@ -1,0 +1,226 @@
+% 第二篇论文（hexagon:2612.03352v1）中文译文
+\chapter{Jeśmanowicz 猜想的证明}\label{p2:chap:p2}
+
+\begin{center}
+{\large Caiwu Gu}\\[0.5em]
+\small 上海科技大学数学科学研究所，上海 201210
+\end{center}
+
+\noindent\textit{原题：Proof of Jeśmanowicz's conjecture（Hexagon，hexagon:2612.03352v1，2026 年 12 月 17 日；CC BY 4.0）。}\par
+\noindent\textit{2020 数学主题分类：主分类 11D61；次分类 11D09、11G50、11Y50。}\par
+\noindent\textit{关键词：Jeśmanowicz 猜想；毕达哥拉斯三元组；指数丢番图方程；高度不等式；Runge 方法。}\par
+
+\section*{摘要}
+我们证明：若 $X,Y,W$ 是满足 $X^2+Y^2=W^2$ 的正整数，则方程
+$X^x+Y^y=W^z$ 的唯一正整数解是 $(x,y,z)=(2,2,2)$。我们把 OpenAI 关于 Beal 猜想的 Lean 开发中的循环高度不等式特殊化。除去公共缩放后，变量部分的损失至多是一条本原直角边之对数的六分之五。对 $z\ge9$，这给出与缩放无关的有限搜索；对 $z\le8$，我们给出显式的 Runge 证书。另一项独立计算在不使用高度估计的情况下把论证延伸到 $z=11$。
+
+\section{引言}
+设 $X,Y,W$ 是整数直角三角形的三条边，其中斜边为 $W$。毕达哥拉斯恒等式给出方程
+\[
+                         X^x+Y^y=W^z
+\]
+的一个解。把三条边同乘一个整数会保持这个解。当指数不相等时，公因子以不同的幂进入三项。问题在于：这种因子的任何选择是否可能给出第二个解。
+
+\noindent\textbf{背景。}Jeśmanowicz \cite{Jes} 在 1956 年提出唯一性问题。对本原三元组，Styer \cite{Styer} 证明只要一条直角边不超过 $10^6$ 解就唯一。Pineda Montoya \cite[定理 1.1--1.3]{PM} 对有界的 $z$ 证明了有效的有限性，并排除了所有 $z\le8$ 的例外，包括非本原三角形。他对无界 $z$ 的处理使用了一个关于二面体高度的附加假设。我们使用他的约化与 Runge 构造。对于高度估计，我们使用 Beal 猜想 Lean 开发 \cite{OAI} 中的循环不等式。
+
+\noindent\textbf{结果。}我们在对三条边的公因子不加任何限制的情况下证明下述命题。
+\begin{theorem}\label{p2:thm}
+设 $X,Y,W$ 为满足 $X^2+Y^2=W^2$ 的正整数。则对正整数 $x,y,z$，
+\[
+             X^x+Y^y=W^z\quad\Longleftrightarrow\quad (x,y,z)=(2,2,2).
+\]
+\end{theorem}
+
+称 $(2,2,2)$ 以外的解为例外。令 $s=\min(x,y)$，$t=\max(x,y)$，称 $(s,z,t)$ 为其签名。第二个结果把可以仅用初等估计与精确计算解决的范围分离出来。
+\begin{theorem}\label{p2:thm:runge}
+每个 $z\le12$ 的例外都必须满足
+\[
+                    (s,z,t)=(11,12,13),\qquad W>2^{31}.
+\]
+\end{theorem}
+
+特别地，定理 \ref{p2:thm:runge} 的证明在不使用高度不等式的情况下解决了 $z\le11$。定理 \ref{p2:thm} 也覆盖了剩余签名。
+
+\noindent\textbf{证明梗概。}排列两条直角边使 $X$ 带指数 $t$。写
+$(X,Y,W)=n(d,e,c)$，其中 $\gcd(d,e)=1$。在主要情形 $s<z<t$ 中，$n$ 的素因子整除 $e$。把 $e=e_1e_2$ 中它们贡献的完整部分 $e_2$ 分离出来，得到
+\[
+             e_1^s+d^t n^{t-z}=c^z,\qquad e_2^s=n^{z-s}.
+\]
+和式中的各项互素。当 $z\ge9$ 时，其乘积中重数小于六的每个素因子都整除 $e$。因此即使 $s=1$，我们也能把循环不等式中的变量部分损失界在
+$(5/6)\log e$ 以内。这给出与 $n$ 无关的 $z$ 与 $c$ 的界。第二个恒等式随后给出所有可能的缩放。
+
+当 $z\le8$ 时，我们使用完整的边。对每个剩余签名，我们在三条边上构造一个整系数多项式。它沿无穷远处的正实分支的 Laurent 展开给出一个绝对值小于 $1$ 的非零值。加权范数一致界住尾部。在另外十个 $z=12$ 的情形中，我们把同余筛与区间估计结合起来。
+
+\noindent\textbf{组织结构。}第 \ref{p2:sec:order} 节给出初等约化。第 \ref{p2:sec:estimate} 节与第 \ref{p2:sec:large} 节处理高度估计和范围 $z\ge9$。第 \ref{p2:sec:small} 节与第 \ref{p2:sec:cert} 节给出 Runge 论证并完成定理 \ref{p2:thm} 的证明。第 \ref{p2:sec:extended} 节证明定理 \ref{p2:thm:runge}。第 \ref{p2:sec:direct} 节直接由循环不等式的局部检验导出这里所需的高度估计；第 \ref{p2:sec:reproduce} 节描述计算。
+
+\section{预备}\label{p2:sec:order}
+必要时交换两条直角边。于是例外满足
+\begin{equation}\label{p2:eq:system}
+       X^2+Y^2=W^2,\qquad X^t+Y^s=W^z,\qquad 1\le s\le t.
+\end{equation}
+令 $n=\gcd(X,Y)$。由于 $n^2\mid W^2$，可以写 $(X,Y,W)=n(d,e,c)$。整数 $d,e,c$ 两两互素。特别地，$c$ 为奇数，$c\ge5$ 且 $d,e\ge3$。对素数 $p$，我们归一化 $v_p(p)=1$，并置 $v_p(0)=+\infty$。下述约化改编自 \cite[\S2]{PM}。
+
+由于 $X+Y>W$，有 $z\ge2$。当 $z>2$ 时，分数 $X/W,Y/W$ 位于 $(0,1)$，它们 $z$ 次幂之和小于一。故 $t>z$。当 $z=2$ 时，若 $t\le2$，则等式迫使 $s=t=2$。最后，$X^2=(W-Y)(W+Y)>W$ 且 $X^t<W^z$。因此
+\begin{equation}\label{p2:eq:order}
+                         2\le z<t<2z.
+\end{equation}
+
+\begin{lemma}\label{p2:lem:cases}
+对例外而言，$s=z$ 不可能。若 $s>z$，则 $n=1$ 且
+$W\le2^{(z+1)/2}$。若 $s<z$，则存在分解 $e=e_1e_2$，满足
+\begin{equation}\label{p2:eq:split}
+  \gcd(e_1,e_2)=1,\qquad e_2^s=n^{z-s},\qquad
+              e_1^s + d^t n^{t-z}=c^z.
+\end{equation}
+最后等式中的三项两两互素。
+\end{lemma}
+
+\begin{proof}
+若 $s=z$，则 $d^t n^{t-z}=c^z-e^z$ 整除 $c^{2z}-e^{2z}$。对每个素数 $p\mid d$，提升指数公式给出
+\[
+              \vp(c^{2z}-e^{2z})=2\vp(d)+\vp(z).
+\]
+这里底数为 $c^2$ 与 $e^2$。在 $p=2$ 处两者都模 $8$ 等于 $1$，故同一公式成立。该赋值规律可如下得到：对与 $p$ 互素的指数分解幂差；对指数为 $p$ 的情形使用二项式定理。于是
+$d^{t-2}\mid z$，这与 $d^{t-2}\ge3^{z-1}>z$ 矛盾。
+
+设 $s>z$。较长直角边至少为 $W/\sqrt2$，贡献至少 $(W/\sqrt2)^{z+1}$，这证明了关于 $W$ 的界。若 $t>s$ 且 $n>1$，则
+\[
+                 c^z=n^{s-z}\bigl(d^t n^{t-s}+e^s\bigr).
+\]
+$n$ 的每个素因子都整除 $c$，而括号中的表达式在该素数处是单位。写 $c=c_1c_2$，其中 $c_2$ 是 $c$ 的支集位于 $n$ 的素因子上的最大除子。则 $n^{s-z}=c_2^z$，且
+$c_1^z\ge\max(d,e)^s\ge(c/\sqrt2)^s>(c/2)^z$，这与 $c_2\ge2$ 矛盾。
+
+若 $t=s>z$，则整数 $d^t+e^t$ 整除 $c^z$。在整除该和的每个素数 $p$ 处，$d/e$ 模 $p$ 的阶为四，因为 $p$ 为奇数且 $(d/e)^2\equiv-1$。因此 $t=2h$，其中 $h$ 为奇数且 $h\ge3$。提升指数公式在所有这样的素数处给出
+$\vp(d^t+e^t)=2\vp(c)+\vp(h)$。这意味着 $d^t+e^t\mid c^2h$，而当 $c\ge5$、$h\ge3$ 时
+$d^t+e^t\ge(c^2/2)^h>c^2h$。
+
+最后，若 $s<z$，除以 $n^s$ 得
+\[
+                   e^s=n^{z-s}(c^z-d^t n^{t-z}).
+\]
+$n$ 的每个素因子都整除 $e$，从而与 $c$ 以及括号中的因子互素。取 $e_2$ 为 $e$ 的支集位于 $n$ 的素因子上的最大除子，即得 \eqref{p2:eq:split}。$e_1$ 的素因子与 $d$ 和 $n$ 都互素。因此两个加项互素，从而各自也与它们的和互素。
+\end{proof}
+
+\section{互素和的高度估计}\label{p2:sec:estimate}
+所有对数均为自然对数。我们首先陈述循环不等式在这里所用的精确推论。对正整数 $A,B$，令
+\[
+   H_\infty(A,B)=\max\{9,\log(A^{1/3}+B^{1/3})\}.
+\]
+这里的常数 $9$ 是一个阿基米德下界。下面的赋值阈值是另一个独立的参数。
+
+\begin{prop}\label{p2:prop:height}
+设 $A+B=C$，其中 $A,B$ 为互素正整数。假设对每个 $p\mid C$ 有
+$v_p(C)\ge9$。若正整数 $E$ 使得只要 $p\mid AB$ 且 $p\nmid E$ 就有
+$v_p(AB)\ge6$，则
+\begin{equation}\label{p2:eq:height}
+ \frac{11}{24}\log C-\frac56\log E
+       \ \le\ H_\infty(A,B)+3.002 .
+\end{equation}
+\end{prop}
+
+\subsection{六次循环不等式}
+我们详细写出外部定理的特殊化，因为 $\log C$ 的系数以及 $AB$ 的素因子处的代价在本问题中都很重要。
+
+对每个素数 $p$，把 $v_p$ 延拓到 $\C_p$，即 $\overline{\QQ}_p$ 的完备化，并取
+$|u|_p=p^{-v_p(u)}$。$p$ 处的一个\emph{射流}是映射
+$\partial\colon\overline{\QQ}_p\to\C_p$，满足
+\begin{align*}
+ |\partial(u+v)-\partial u-\partial v|_p&\le\max(|u|_p,|v|_p),\\
+ |\partial(uv)-u\partial v-v\partial u|_p&\le |u|_p|v|_p .
+\end{align*}
+这正是 \cite{OAI} 中 \src{Jets}{Jets.lean} 的定义。对 $M\ge3$，置
+\[
+ \lambda_+=(3/4)^{1/8},\qquad \lambda_-=12^{-1/8},\qquad q=31/8,
+\]
+\[
+ J(M)=\frac{\sqrt{q(1-M^{-2})}(\lambda_++\lambda_-)-2}{q-1}.
+\]
+
+\begin{lemma}[来自 \cite{OAI} 的六次输入]\label{p2:lem:fiber}
+设 $A+B=C$，其中 $A,B$ 为互素正整数。假设 $M\ge3$ 且
+\[
+               j\le\frac23(1-1/M),\qquad j\le J(M).
+\]
+设 $(\tau_p)_p$ 是有限支撑的非负实数族。假设对每个素数 $p$ 及 $p$ 处的每个射流，下列条件成立。
+\begin{enumerate}
+\item 对 $m=A,-B$ 及 $r=v_p(m)$，
+\[
+       v_p(\partial m)\ge r-1,\qquad
+       v_p(\partial m)\ge r-(\tau_p+r/6).
+\]
+\item 对 $h=v_p(C)$，有 $h=0$ 或 $h\ge M$，且
+$v_p(\partial C)\ge h-1$。
+\end{enumerate}
+则
+\[
+            j\log C-\sum_p\tau_p\log p
+                \le H_\infty(A,B)+3.002 .
+\]
+\end{lemma}
+
+\begin{proof}
+我们在命名空间 \lean{OAI.NumberTheory.Beal} 中应用
+\src{Cyclic/FiberGlobal}{Cyclic.Fiber.bound}。它的全局假设是
+\src{Cyclic/Global}{Global Shape.Local}。正如 \src{Main}{Main.lean} 中那样，该假设由把
+\src{Cyclic/Bridge}{global\_of\_spectral} 应用于
+\src{SpectralBound/Inequality}{Spectral.inequality} 与 \src{Cyclic/LocalEstimate}{localBridge} 推出。
+
+选取 \lean{Fiber.six}。我们验证应用的三部分。
+
+\smallskip
+\noindent\emph{(i) 数值参数。}在 \src{Cyclic/FiberLocal}{Fiber.Valid} 中，最小阈值为 $3$，而 \texttt{cap} 的值为 $2/3$。写 $D=(M-1)/M$。由 \src{Cyclic/Cover}{Shape.weightLog} 与 \src{Cyclic/Local}{Shape.score}，深度一处的两个评分为
+\[
+        \frac{2}{q-1}\bigl(\lambda_\pm\sqrt{qD(2-D)}-1\bigr).
+\]
+它们的平均为 $J(M)$，因为 $D(2-D)=1-M^{-2}$。这恰好给出所述关于 $M,j$ 的限制。
+
+\smallskip
+\noindent\emph{(ii) 族及其阿基米德界。}使用单元素指标集以及数对 $(A,-B)$。各项非零且互异，比值为有理数。这验证了
+\src{Cyclic/FiberGlobal}{Fiber.Family}，因为对相反元素的额外限制只在三次时适用。量
+\lean{Fiber.arch} 在每个复嵌入中都是 $\log(A^{1/3}+B^{1/3})$。因此可以取 $H_\infty(A,B)$。
+
+\smallskip
+\noindent\emph{(iii) 局部界与求和。}置 $g_p=jv_p(C)-\tau_p$。条件 (1) 以相同的代价 $\tau_p$ 对两个元素给出
+\src{Cyclic/FiberLocal}{Fiber.Pays}。它们赋值的最小值为零。两元素之差为 $C$，故条件 (2) 提供了
+\lean{Fiber.Input.mk} 中剩余的赋值界与射流界。那里的最后一个不等式取等号。这些检验在每个 $p$ 进嵌入中都成立，因为元素是有理数。把 $g_p$ 赋给唯一指标，也在 \lean{Fiber.bound} 的局部平均条件中给出等号。
+
+$g$ 的支集有限。素因子分解给出
+$\sum_p g_p\log p=j\log C-\sum_p\tau_p\log p$。因此定理把该和界在
+$H_\infty(A,B)+\text{\lean{six.expense 1}}$。由
+\src{Cyclic/FiberNumbers}{Fiber.expense\_six}，支出至多为 $3.002$。
+\end{proof}
+
+\subsection{特殊化到整数}
+
+\begin{lemma}\label{p2:lem:jets}
+对每个非零整数 $m$ 以及 $p$ 处的每个射流，
+\[
+               v_p(\partial m)\ge\max\{0,v_p(m)-1\}.
+\]
+\end{lemma}
+\begin{proof}
+在 $(0,0)$ 与 $(1,1)$ 处的乘积估计给出 $\partial0=0$ 与 $|\partial1|_p\le1$。把加法估计应用于 $1+(-1)$，然后反复加 $1$ 或 $-1$。这给出对每个整数 $m$ 都有 $|\partial m|_p\le1$。
+
+设 $r=v_p(m)>0$。$r=1$ 的情形已经得到。若 $r\ge2$，写 $m=pu$。归纳假设给出 $v_p(\partial u)\ge r-2$。两项 $p\partial u$ 与 $u\partial p$ 的赋值都至少为
+$r-1$，而乘积估计中的误差赋值至少为 $r$。这证明了断言。
+\end{proof}
+
+\begin{proof}[命题 \ref{p2:prop:height} 的证明]
+令 $M=9$，$j=11/24$。显然 $j<(2/3)(8/9)$。此外，
+\[
+ \begin{gathered}
+ J(9)=\frac8{23}\left[\frac{\sqrt{310}}9(\lambda_++\lambda_-)-2\right]\\
+ >\frac8{23}\left[1.9563(0.9646+0.7329)-2\right]>0.459>j .
+ \end{gathered}
+\]
+三个下界可通过平方或取八次幂得到。
+
+取 $\tau_p=(5/6)v_p(E)$。对 $m=A,-B$，令 $r=v_p(m)$。若 $r>0$，则或者 $r\ge6$，或者 $p\mid E$。因此
+$\tau_p+r/6\ge1$。引理 \ref{p2:lem:jets} 给出引理 \ref{p2:lem:fiber} 条件 (1) 中的两个估计，$r=0$ 时亦然。它也对 $C$ 给出射流估计。应用引理 \ref{p2:lem:fiber} 并求代价之和，即证明 \eqref{p2:eq:height}。
+\end{proof}
+
+\noindent\textbf{更精细的代价。}同一证明允许我们把 \eqref{p2:eq:height} 中的 $(5/6)\log E$ 换成
+\[
+                 \sum_{p\mid AB}\max\{0,1-v_p(AB)/6\}\log p .
+\]
+事实上，在 $AB$ 的素因子处取上述最大值作为 $\tau_p$，在其他处取零即可。由互素性，若 $r>0$，则 $r=v_p(AB)$。

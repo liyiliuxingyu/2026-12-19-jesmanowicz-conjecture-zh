@@ -1,0 +1,67 @@
+\documentclass{ctexbook}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\numberwithin{equation}{chapter}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\RD}{R_{\mathrm D}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\jes}{Je\'smanowicz}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\codebase}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}
+\newcommand{\src}[2]{\href{\codebase/#1.lean}{\lean{#2}}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\vp}{v_p}
+
+\hypersetup{
+  pdftitle={Jeśmanowicz 猜想的两个证明},
+  pdfauthor={Hexagon 预印本中译本},
+  pdfsubject={数论},
+  pdfkeywords={Jeśmanowicz 猜想, 毕达哥拉斯三元组, 指数丢番图方程, 谱高度, Runge 方法}
+}
+
+\begin{document}
+\frontmatter
+\title{Jeśmanowicz 猜想的两个证明}
+\author{Hexagon 预印本中文译本}
+\date{2026 年 12 月}
+\maketitle
+\tableofcontents
+
+\mainmatter
+\input{p1_1}
+\input{p1_2}
+\input{p1_3}
+\input{p1_4}
+\input{p1_5}
+\input{p1_6}
+\input{p1_7}
+\input{p1_8}
+\input{p2_1}
+\input{p2_2}
+\input{p2_3}
+\input{p2_4}
+
+\appendix
+\input{lean_appendix}
+
+\backmatter
+\addcontentsline{toc}{chapter}{参考文献}
+\input{bibliography}
+\end{document}

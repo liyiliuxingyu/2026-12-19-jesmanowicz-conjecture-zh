@@ -1,0 +1,139 @@
+% 第一篇论文（hexagon:2612.02877v1）中文译文
+\chapter[Jeśmanowicz 猜想的谱证明]{Jeśmanowicz 猜想的\\ 谱证明}\label{chap:p1}
+
+\begin{center}
+{\large Yunbo Tian\quad Ren Hu\quad Pan Lian$^{*}$}\\[0.5em]
+\small 临沂大学数学与统计学院，山东临沂 276000\\
+\small 大湾区大学计算与信息科学学院（东莞市大学路 16 号），广东东莞 523000；\\
+\small 清华大学深圳国际研究生院（深圳市西丽大学城），广东深圳 518055\\
+\small 天津师范大学数学科学学院（天津市宾水西道 393 号），天津 300387\\
+\small 邮箱：Yunbo Tian \texttt{tianyunbobo@163.com}；\\
+\small Ren Hu \texttt{renhu@gbu.edu.cn}；Pan Lian \texttt{panlian@tjnu.edu.cn}\\
+\small $^{*}$通讯作者：\texttt{panlian@tjnu.edu.cn}
+\end{center}
+
+\noindent\textit{原题：A spectral proof of Jeśmanowicz's conjecture}\\
+\textit{（Hexagon，hexagon:2612.02877v1，2026 年 12 月 16 日；CC BY 4.0）。}\par
+\noindent\textit{2020 数学主题分类：主分类 11D61；次分类 11D41、11G50、11Y50。}\par
+\noindent\textit{关键词：Jeśmanowicz 猜想；毕达哥拉斯三元组；指数丢番图方程；谱高度。}\par
+
+\section*{摘要}
+我们证明 Jeśmanowicz 猜想：对任意由正整数组成的毕达哥拉斯三元组
+$(a,b,c)$，方程 $a^x+b^y=c^z$ 的正整数解只有 $(x,y,z)=(2,2,2)$。
+
+\section{引言}\label{sec:intro}
+1956 年，Jeśmanowicz \cite{Jes} 问：毕达哥拉斯恒等式中的指数是否由三条边唯一确定？我们对所有整数直角三角形证明这一点。
+
+\begin{theorem}\label{thm:main}
+设 $a,b,c$ 为正整数，满足 $a^2+b^2=c^2$ 且 $(a,b)=1$。则对每个正整数 $k$，方程
+\begin{equation}\label{eq:main}
+ (ka)^x+(kb)^y=(kc)^z,\qquad x,y,z\in\Z_{>0},
+\end{equation}
+的唯一解是 $(x,y,z)=(2,2,2)$。
+\end{theorem}
+
+每个毕达哥拉斯三元组都可以写成定理中的形式 $(ka,kb,kc)$，因为两条直角边的任意公因子都整除斜边。我们称解 $(2,2,2)$ 为标准解。
+
+在本原情形下，当三个指数全为偶数时，Miyazaki \cite[命题 2.3]{Miy} 得到了一个奇偶性限制。Styer \cite[定理 4.1]{Styer} 证明了：当较短的直角边不超过 $10^6$ 时解唯一。对于 $k>1$，早期工作 \cite{Deng,Le,N,YF} 把各指数的相对大小（次序）与 $k$ 的素因子联系起来。在应用高度估计之前，我们先利用这一关系分离公因子。
+
+\subsection{证明梗概}
+把两条直角边按任意顺序记为 $s,r$，对应指数记为 $e,n$。我们按 $(e,z,n)$ 的顺序列出签名。第一步使用恒等式
+\[
+                 k(c-s)\,k(c+s)=(kr)^2 .
+\]
+按 $(c-s)/(c+s)$ 的幂展开，我们在短区间中构造整数，并用同余排除其余取值。由此得到如下初等结果。
+
+\begin{theorem}\label{thm:small}
+在下列每一种范围内，\eqref{eq:main} 的每个解都是标准解：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $z\le4$，$k$ 任意；
+\item $z=5$，$\min(x,y)=1$，$k$ 任意；
+\item $k=1$，$z\le6$ 且 $\min(x,y)\le2$。
+\end{enumerate}
+\end{theorem}
+
+第 \ref{sec:elem} 节和第 \ref{sec:low} 节证明定理 \ref{thm:small}。对于随后的有界计算，引理 \ref{lem:recover} 在 $e<z<n$ 时由有序直角边以及 $z,n$ 还原出乘子 $k$。
+
+对于其余指数，我们把 OpenAI 的绝对谱高度不等式 \cite[定理 2.1]{H} 应用于 \cite[第 3--6 节]{B} 的二面体覆盖。第 \ref{sec:spectral} 节给出固定度量与两个频率区间的全局界；第 \ref{sec:local} 节由四个积分导出局部估计。旗的选择取决于指数：在第 \ref{sec:adj} 节中把斜边放在长旗位置，在第 \ref{sec:large} 节中放在短旗位置。对于 $(3,6,7)$，由此得到的关于一条直角边的一个因子的界把问题化归为第 \ref{sec:exception} 节中的有限筛法。第 \ref{sec:finish} 节完成证明。
+
+\section{分离公因子}\label{sec:elem}
+把两条直角边按任意顺序记为 $s,r$，其对应指数记为 $e,n$。字母 $u,v$ 表示互素且奇偶性相反、满足 $u>v>0$ 的参数，于是两条直角边为 $u^2-v^2,2uv$，且 $c=u^2+v^2$。事实上，对于奇直角边 $a$，互素整数 $(c\pm a)/2$ 的乘积为平方，由此得到该参数化。三条边两两互素，偶直角边被 $4$ 整除，并且模 $3$ 约化可知恰有一条直角边被 $3$ 整除。特别地，$(c,6)=1$，$c\ge5$，且
+\begin{equation}\label{eq:minleg}
+ r^2\ge c^2-(c-1)^2=2c-1>c .
+\end{equation}
+
+非本原三元组的严格顺序来自 Deng \cite{Deng} 以及 Yang--Fu \cite{YF} 的早期工作，亦见 \cite[引理 4]{N}。关于 Le 的条件 \cite{Le} 以及指数相等情形的处理，见 \cite[第 1--2 节]{N}。我们写出论证，是因为 \eqref{eq:split} 中素数幂的精确指数会进入高度估计。
+
+\begin{lemma}\label{lem:order}
+设 $k>1$ 且 $e\le n$。对于任意非标准解，有 $e<z<n<2z$。记
+\[
+ g=(e,z),\qquad f=e/g,\qquad d=(z-e)/g,\qquad m_0=f(n-z).
+\]
+则存在唯一的整数 $t>1$、$E\ge1$，使得
+\begin{equation}\label{eq:split}
+ k=t^f,\quad s=t^d E,\quad(t,E)=1,\qquad
+ E^e+t^{m_0}r^n=c^z .
+\end{equation}
+最后等式中的三项两两互素。
+\end{lemma}
+\begin{proof}
+对 $p\nmid UV$、$p\mid U-V$，并使用在 $p=2$ 时 $4\mid U-V$ 的条件，有
+$v_p(U^j-V^j)=v_p(U-V)+v_p(j)$。对与 $p$ 互素的幂，由几何和保持赋值不变；对 $p$ 次幂，令 $w=U-V$ 展开 $(V+w)^p-V^p$，首项具有严格最小赋值，迭代即得该公式。
+
+由 $s+r>c$ 得 $z\ge2$。若 $n\le z$，与两条直角边的 $z$ 次幂比较可知：当 $z>2$ 时得到严格不等式，当 $z=2$ 时只有标准解。因此 $n>z$。
+
+若 $e=n$，则 $s^n+r^n$ 的所有素因子都整除 $c$。当 $n$ 为奇数时，这与 $(s+r,c)=1$ 矛盾；后者由 $(s+r)^2=c^2+2sr$ 推出。当 $n=2j$ 且 $j$ 为偶数时，该和在 $c$ 的每个素因子处都是单位。当 $j>1$ 为奇数时，对这些素数应用 $s^2,-r^2$ 的赋值公式。商 $(s^{2j}+r^{2j})/c^2$ 整除 $j$，但凸性给出下界 $(c^2/2)^{j-1}>j$。
+
+若 $e=z$，则 $r^n\mid c^z-s^z$。当 $z$ 为奇数时，这给出 $c+s\mid2s^z$，不可能。当 $z=2j$ 时，在 $r$ 的每个素因子处应用公式得到 $r^{n-2}\mid j$，而 $r^{n-2}\ge3^{2j-1}>j$。
+
+若 $z<e<n$，由最小赋值检验可知 $k$ 的每个素数都整除 $c$。故对每个 $p\mid k$，有 $(e-z)v_p(k)=zv_p(c)$。记 $D'$ 为 $c$ 中由这些素数组成的完整素数幂之积；除以 $k^e$ 得 $s^e+k^{n-e}r^n=(c/D')^z\le(c/2)^z$，这与 $\max(s,r)>c/2$ 矛盾。
+
+于是 $e<z<n$。$k$ 的每个素因子 $p$ 都整除 $s$，比较两个最小赋值可得 $f v_p(s)=d v_p(k)$。由 $(f,d)=1$，这两个指数分别为 $d b_p$ 与 $f b_p$。取 $t=\prod p^{b_p}$ 以及 $E=s/t^d$。除以 $k^z$ 便证明 \eqref{eq:split}，其中也包括互素性。最后由 $r^n<c^z$ 与 \eqref{eq:minleg} 得 $n<2z$。
+\end{proof}
+
+当 $k=1$ 时，我们将按幂的大小来排列高次幂；此时令 $t=1,E=s$，并无论次序如何都把 $t^{m_0}$ 理解为 $1$。
+
+\begin{lemma}\label{lem:primitive}
+当 $k=1$ 时，不存在 $z\le2$ 的非标准解。当 $k=1$ 且解非标准时，两个直角边指数都小于 $2z$，至少一个大于 $z$，并且 $e\le2$ 蕴含 $n\ge z+2$。对任意 $k$，若 $j=(n,z)>1$，则 $e>z-z/j$。特别地，$e\le2$ 且 $z<n<2z$ 蕴含 $(n,z)=1$。若 $k=1$ 且两个指数都至少为三，则 $z\ge4$。若 $k=1,z=4$，则两个指数都不能等于四。
+\end{lemma}
+\begin{proof}
+在 $z=2$ 时，利用单调性，只需检查 $s+r^n=c^2$、$n>2$。模 $r^2$ 约化得 $r^2\mid s-1$，这与 \eqref{eq:minleg} 矛盾。大小界同前。设 $k=1$，$e\le2$，$n=z+1$。当 $z$ 为偶数时令 $w=r$，否则令 $w=c$。由 $r^2\equiv c^2\pmod{s^2}$ 得 $s^e+(w-1)w^z\equiv0\pmod{s^2}$。当 $e=2$ 时这给出 $s^2\mid w-1$；当 $e=1$ 时，先模 $s$ 约化，再得到 $s^2\mid s+w-1$。两者都与 $0<w-1<s+w-1<2c-1\le s^2$ 矛盾。
+
+对任意 $k$，若 $j=(n,z)>1$，则两个 $j$ 次幂的正差 $(ks)^e=(kc)^z-(kr)^n$ 由因式分解大于 $(kc)^{z-z/j}$。由于 $ks<kc$，这证明了关于 $e$ 的严格界。由 $z<n<2z$ 与 $j>1$ 得 $z\ge4$，故 $e>2$。
+
+当 $k=1,z=3$ 时，若两个指数都至少为四，则使用 $s^4+r^4\ge c^4/2>c^3$。若其中一个为三，则 $c+s\mid r^2\mid c^3-s^3$ 给出 $c+s\mid2s^3$，不可能。当 $z=4$ 且一个指数为四时，另一个指数 $e$ 大于四，且 $s^{e-2}=c^2+r^2$。当 $s$ 为奇数时右端与 $s$ 互素；当 $s$ 为偶数时右端为 $2\bmod4$，而 $4\mid s$。
+\end{proof}
+
+下面两种情形使用相同的整除论证。
+\begin{lemma}\label{lem:tiny}
+当 $k>1$ 时，$(e,z,n)=(1,2,3)$ 与 $(2,3,4)$ 都不会出现。
+\end{lemma}
+\begin{proof}
+令 $D=c-s$，则 $r^2=D(c+s)$。在第一种情形中，$s+k^2r^3=kc^2$ 蕴含 $r^2\mid ks-1$。令 $h=(ks-1)/r^2$，则 $hD^2+1=s(k-2hD)$；而 $kr^3<c^2$ 给出
+\[
+ 0<hD^2<\frac{sc^2}{\sqrt D(c+s)^{5/2}}<s/\sqrt c .
+\]
+于是 $0<hD^2+1<s$，矛盾。在第二种情形中，$k=t^2,s=tE$。将 $E^2+kr^4=c^3$ 乘以 $k$ 后模 $r^2$ 约化，得 $r^2\mid kc-1$。令 $h=(kc-1)/r^2$，则 $hD^2-1=c(2hD-k)$，而 $kr^4<c^3$ 给出 $0<hD^2<c^4/(D(c+s)^3)<c$。因此 $h=D=1$，$k=2$，这与 $k=t^2$ 矛盾。
+\end{proof}
+
+当 $k=1$ 且三个指数全为偶数时，Miyazaki \cite[命题 2.3]{Miy} 证明三个指数都模 $4$ 同余于 $2$，这已经排除了该情形中的 $z=4$。我们用单个对每个 $n\ge5$ 都成立的整数来处理剩余的立方直角边情形。
+\begin{proposition}\label{prop:four}
+对所有 $k\ge1$ 与 $n\ge5$，都有 $(ks)^3+(kr)^n\ne(kc)^4$。因此不存在 $z=4$ 且两个直角边指数都至少为三的解。
+\end{proposition}
+\begin{proof}
+由 \eqref{eq:split}（在本原情形中取 $t=1$ 时同样成立），有 $k=t^3,s=tE$，且 $E^3+t^{3(n-4)}r^n=c^4$。模 $E^2$ 约化得 $E^2\mid(t^3r)^{n-4}-1$。令
+\[
+ h=\frac{(t^3r)^{n-4}-1}{E^2},\qquad D=c-s.
+\]
+两者都是正整数。我们有
+$hD^2(c+s)^2=(c^4-r^4-E^3)/E^2=t^2(2c^2-s^2)-E$。因此
+\[
+ 4hD^2-t^2=\frac{t^2D(7c+5s)-4E}{(c+s)^2}>0.
+\]
+左端模 $4$ 为 $0$ 或 $3$，故至少为 $3$。然而 $t^3r^5\le t^{3(n-4)}r^n<c^4$ 给出 $r/c<c^{-1/5}\le5^{-1/5}<3/4$，所以 $s>c/2$。此外 $t^2<c^{8/3}/(D(c+s))^{5/3}$。代入得
+\[
+ 4hD^2-t^2<12 D^{-2/3}(c/(c+s))^{11/3}
+ <12(2/3)^{11/3}<3
+\]
+因为 $2^{17}<3^{11}$。矛盾。当 $k>1$ 时，结论由引理 \ref{lem:order} 推出。当 $k=1$ 时，若 $c\ge6$，较长的直角边至少为 $c/\sqrt2$，其五次幂超过 $c^4$；当 $c=5$ 时使用 $4^5>5^4$。因此由引理 \ref{lem:primitive}，较长的直角边必须取三次幂，而另一个指数大于四。
+\end{proof}

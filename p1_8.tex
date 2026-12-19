@@ -1,0 +1,15 @@
+\section{主定理的证明}\label{sec:finish}
+\begin{proof}[定理 \ref{thm:main} 的证明]
+假设存在非标准解。由定理 \ref{thm:small}，$z\ge5$。若两个直角边指数都至少为三，则当
+$k=1$ 时，按幂值排序后使用命题 \ref{prop:large}(ii)；当 $k>1$ 时，引理 \ref{lem:order} 允许按指数排序，而命题
+\ref{prop:large}(i)、(iii) 和命题 \ref{prop:exception} 给出矛盾。
+
+否则设 $e\le2$ 为较小的指数。由引理 \ref{lem:order} 和引理 \ref{lem:primitive}，有
+$z<n<2z$ 且 $(n,z)=1$。当 $z\ge8$ 时使用命题 \ref{prop:large}(i)。当 $5\le z\le7$ 时，若
+$n\ge z+2$，则对 $z\le6$ 应用命题 \ref{prop:low}，对 $z=7$ 应用命题 \ref{prop:seven}。若
+$n=z+1$，则 $k>1$。情形 $e=1,z=5$ 由定理 \ref{thm:small}(ii) 覆盖。其余所有相邻情形使用命题
+\ref{prop:adj}。这穷尽了所有可能。标准解由毕达哥拉斯恒等式得到。
+\end{proof}
+
+\subsection*{人工智能工具的使用}
+我们使用 OpenAI Codex 编写并测试验证程序，并起草和修改手稿。

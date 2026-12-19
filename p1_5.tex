@@ -1,0 +1,170 @@
+\section{局部下界}\label{sec:local}
+我们详细写出 \cite[第 4 节]{B} 中的二次计算，其中包括非本原三元组所需的小赋值。本节所有局部赋值都满足 $v(p)=1$。
+
+\subsection{一阶系数}
+下述 \cite[第 7--12 页]{W} 中 Witt 构造的特殊化，解释了 \cite[引理 4.1]{B} 中的整性条件。Witt 多项式与 Teichm\"uller 代表见 Hesselholt \cite[第 1--5 页]{Hes}。在 Witt 向量上的求值是 Fontaine 的映射 \cite[第 1.2.2 节]{Fon}。
+\begin{lemma}\label{lem:lifts}
+上面的映射 $\theta$ 是满射，其核为 $\xi\Ainf$。在
+$\mathcal D=\Ainf[1/p]/(\xi^2)$ 中，代数提升
+$t\mapsto\widetilde t$（来自 $\overline{\Q}_p$）是唯一的。写
+$\widetilde t=\langle t\rangle+\xi\partial t$，其中 $\partial t\in\C_p$。对于非整的 $t$，取 $[1/t]$ 在 $\mathcal D$ 中的逆。更换根系统会使
+$\partial t$ 改变一个属于 $t\OO_{\C_p}$ 的元素。对于 $\Z_p$ 上关系
+$F(t_1,\dots,t_l)=0$ 的整代数自变量，有
+$\sum_i F_{X_i}(t)\partial t_i\in\OO_{\C_p}$。对于分歧指数为 $b$ 的驯分歧扩张，
+\[
+ v(\partial t/t)\ge-1\quad(t\ne0),\qquad
+ v(\partial t)\ge\max(-1+1/b,v(t)-1)\quad(v(t)\ge0).
+\]
+\end{lemma}
+\begin{proof}
+$V$ 中的序列可以通过取再向前 $j$ 步的代表的 $p^j$ 次幂之极限，得到精确的相容提升。对 $i\ge1$，同余
+$x\equiv y\bmod p^i$ 蕴含 $x^p\equiv y^p\bmod p^{i+1}$，这证明了无关性。由此 $V$ 成为完美赋值环，其整除关系由根系统逐项相除给出。于是 $\Ainf$ 是以 $V$ 为约化的 $p$ 进完备整环。在展开
+$\sum p^i[b_i]$ 中，求值把 $[b_i]$ 送到第一个精确提升 $b_i^\sharp$。由同一同余，模 $p^{j+1}$ 时它等于把 Witt 坐标的提升逆 Frobenius 迭代 $j$ 次后代入第 $j$ 个 Witt ghost 多项式。因此它是环同态。由相容根的选取它满射。对其核中的元素有
+$v(b_0^\sharp)\ge1$，故其约化模 $p$ 被 $\xi$ 整除。减去 $\xi$ 的倍数再除以 $p$；迭代与完备性证明核的断言。
+
+乘以 $\xi$ 把 $\C_p$ 等同于 $\mathcal D$ 中的平方零核。对于具有可分多项式 $F$ 的本原元，其提升通过
+$b\mapsto b-F(b)/F'(b)$ 唯一修正。由唯一性，这些提升在子域上一致。同一非零元素的两个乘法代表相差一个属于
+$1+\xi\Ainf$ 的单位因子。因此对相容选择，乘积法则精确成立；其他选择把对数系数改变一个属于
+$\OO_{\C_p}$ 的元素。把多项式在括号上求值得到 $\xi\Ainf$ 中的元素，而在代数提升上求值为零。相减并除以 $\xi$，即得整性断言。
+
+在非分歧子域中，导数为单位的生成元给出所有整元素的一阶系数均为整。对于驯分歧素元 $\pi$，由于 $p\nmid b$，Eisenstein 导数的赋值为 $1-1/b$。把系数视作整变量便得
+$v(\partial\pi)\ge-1+1/b$。$\pi$ 的整系数多项式给出相同的界。把非零元素写成 $\pi$ 的幂与一个单位之积，便得对数界，从而得到另一个估计。
+\end{proof}
+
+\subsection{覆盖上的坐标}
+我们现在给出 \cite[引理 5.3、6.1、6.3 和 6.4]{B} 中所需的部分。短旗在 $3$ 处的小阶数会被显式计算。在坐标卡
+$P_U=[\alpha_v+\sigma\beta_v]$ 中，令 $\ell,d$ 分别表示 $v(\sigma),v(\partial\sigma)$ 的下界。记 $m$ 为唯一被 $p$ 整除的项的正赋值。当 $\ell=0$ 时我们只使用零权重，并可选取坐标 $\sigma$ 为整（即 $v(\sigma)\ge0$）的坐标卡。在 $2$ 处，$2\mid A$ 所需的情形都有 $m\ge2$。
+
+\begin{lemma}\label{lem:local}
+只要使用正权重，当 $p\mid B$ 时取短旗，当 $p\mid C$ 时取长旗。下述界同时成立。
+\[
+\begin{array}{lccc}
+\toprule
+\text{条件}&\ell& d&\delta_v\\\midrule
+ p>3,\ p\mid BC&m/2&m/2-1&0\\
+ p>3,\ p\mid A&0&-(1-m/3)_+&0\\
+ p=2,\ 2\mid BC&1+m/2&m/2-1&0\\
+ p=2,\ 2\mid A,\ m=2\text{ 或 }m\ge5&0&0&1/3\\
+ p=2,\ 2\mid A,\ m=3,4&0&-2/3&1/3\\
+ p=3,\ 3\mid A&0&-1/2-(1-m/3)_+&0\\
+ p=3,\ 3\mid B,\ m\ge3&(m-3)/2&\max(-1/2,(m-5)/2)&1/2\\
+ p=3,\ 3\mid C,\ m\ge3&(m-1)/2&(m-3)/2&0\\
+ p=3,\ 3\mid C,\ m=1,2&0&(m-3)/2&0\\
+ p=3,\ 3\mid B,\ m=1,2&0&m/6-3/2&m/6\\\bottomrule
+\end{array}
+\]
+当 $p>3$ 且三者都是单位时，可取 $(\ell,d,\delta_v)=(0,0,0)$。
+\end{lemma}
+\begin{proof}
+令 $\rho=\zeta-\zeta^2$，$L(U)=(1-U,\zeta-\zeta^2 U)$，并令当 $p=3,v(U)\ge0$ 时
+$\epsilon(U)=\min(1/2,v(1-U))$，否则为零。由于第二分量为 $\zeta^2(1-U)+\rho$，$L(U)$ 的最小赋值为
+$\min(0,v(U))+\epsilon(U)$。对满足 $\omega^3=\pm1$ 的 $L(\omega)$ 取行列式，并用两个最小赋值归一化，其赋值为
+\[
+ v(U-\omega)-\min(0,v(U))+v(\rho)-\epsilon(U)-\epsilon(\omega).
+\]
+当它为正时，在以本原旗行为首的幺模基中它给出 $v(\sigma)$。此外，由使用 $\mu L(U)$ 的定义及互素性，
+\[
+ \delta_v=\tfrac13\{\min(v(1+q),v(1-q))-\min(0,v(q))\}+\epsilon(U).
+\]
+对奇素数，花括号中的量为零。
+
+当 $p\mid B$ 时取 $(z_0,\varepsilon)=(q,1)$，当 $p\mid C$ 时取 $(z_0,\varepsilon)=(1/q,-1)$。则
+$v(z_0)=m/2$，且 $(\varepsilon U)^3-1=2z_0/(1-z_0)$。对 $p>3$，$\varepsilon$ 的三个立方根约化互不相同，故恰有一个的接触阶为
+$m/2$。平方根与立方根扩张都是驯分歧的。若 $p\mid BC$，把引理 \ref{lem:lifts} 应用于 $\sigma$ 得到
+$v(\partial\sigma)\ge m/2-1$。若 $p\mid A$，$U$ 或 $1/U$ 的整选择 $U_0$ 的赋值为 $m/3$，因为
+$(1-q)(1+q)=A/C$。用单位分量去除归一化行。引理 \ref{lem:lifts} 对 $U_0$ 的驯分歧估计对非正下界可穿过这个商，因为系数非分歧。当三者都是单位时，所有根都非分歧。
+
+若 $2\mid BC$，接触阶为 $c_0=1+m/2$。记 $\partial\log x=\partial x/x$。由 $z_0^2\in\Q_2$ 得
+$v(\partial\log z_0)\ge-2$。由于 $1-z_0$ 是单位，上面的关系给出
+$v(\partial\log(U^3-\varepsilon))\ge-2$。事实上
+$v(\partial(1-z_0))\ge\min(0,m/2-2)$。由于 $3U^2$ 是单位，多项式法则给出
+$v(\partial U)\ge\min(0,c_0-2)$。在乘积 $U^3-\varepsilon$ 中，两个单位因子的对数系数赋值都至少为 $-2$，剩余因子 $U-\omega$ 也一样。在旗基中坐标为
+$\sigma=\kappa(U-\omega)/l(U)$，其中 $\kappa$ 是单位，$l$ 是定义在非分歧整数上的仿射函数，且 $l(U)$ 是单位。这由
+$\omega$ 处的行列式 $\pm\rho$ 推出。对该商使用乘积法则给出 $v(\partial\sigma)\ge c_0-2$，包括它为正的情形。
+
+若 $2\mid A,m=2$，写 $q=1+2w$。方程 $w^2+w+A/(4C)=0$ 约化为可分不可约多项式
+$w^2+w+1$。因此 $w,1+w$ 是非分歧单位，$U^3$ 的立方根也是。对 $m\ge3$，在 $1$ 处使用 Hensel 提升得到 $\Q_2$ 中的两个平方根，并且
+$1\pm q$ 的赋值分别为 $1,m-1$。此处 $v(U_0)=(m-2)/3$，作非分歧扩张后分歧指数整除三。对
+$v(\partial U_0)$ 的驯分歧界为 $\max(-2/3,(m-2)/3-1)$ 或更好。通过除以单位过渡到整坐标卡，保持截断到零的下界。这给出 $2$ 处的全部三行。
+
+在 $3$ 处，若 $U_0$ 不约化为 $1$，用 $L(U)$ 或 $L(U)/U$ 除以单位 $1-U_0$。商法则中 $\partial U_0$ 的系数为
+$\pm\rho/(1-U_0)^2$。因此
+\[
+ v(\partial\sigma)\ge\min(-1/2,v(\partial U_0)+1/2).
+\]
+若 $3\mid A$，$U_0^3$ 位于非分歧域中且赋值为 $m$。对 $U_0^3$ 应用对数界并除以 $3$，得到
+$v(\partial U_0)\ge m/3-2$。若 $3\mid BC$，$z_0/\rho^m$ 在 $\Q_3$ 中有单位平方，并属于
+$\Q_3(\rho)$ 的非分歧扩张。若 $m\ge3$，令 $X=(\varepsilon U-1)/\rho$。则
+\[
+ X^3-\rho X^2-X=\frac{2z_0}{(1-z_0)\rho^3}.
+\]
+右端为整，且其约化的导数为 $-1$。当 $m=3$ 时所有根都是单位。当 $m>3$ 时，约化为零的根赋值为
+$(m-3)/2$。乘以三次单位根可知，每个 $U$ 都有某个 $\omega$ 使得
+$v(U-\omega)=m/2-1$。当 $3\mid B$ 时两个 $\epsilon$ 项都等于 $1/2$；当 $3\mid C$ 时两者都为零。行列式公式分别给出接触阶
+$(m-3)/2$ 与 $(m-1)/2$。所有坐标位于 $\Q_3(\rho)$ 的非分歧扩张中，故 $b=2$ 的驯分歧界给出
+$d\ge\max(-1/2,\ell-1)$。在接触阶为零时选取任意整坐标卡。
+
+最后令 $m=1,2$。对整关系 $(1-z_0)(\varepsilon U)^3=1+z_0$ 模整误差求导，得
+$v(\partial U)\ge m/2-2$。当 $3\mid C$ 时，由于 $U$ 约化为 $-1$，使用上面的单位分母。当 $3\mid B$ 时，$U$ 约化为 $1$。令 $a=v(1-U)$。$U^3-1$ 的展开排除 $a\ge1/2$，于是 $3a=m/2$。坐标
+$\sigma=\zeta^2+\rho/(1-U)$ 是整单位。在除以 $1-U$ 之前应用多项式法则，得
+\[
+ (1-U)\partial\sigma-(\sigma-\zeta^2)\partial U
+       -\partial\zeta+U\partial(\zeta^2)\in\OO_{\C_3}.
+\]
+由此 $v(\partial\sigma)\ge
+\min(-1/2,1/2-a+m/2-2)-a=m/6-3/2$。
+\end{proof}
+
+\subsection{四个单槽估计}
+我们使用 \cite[第 4 节]{B} 中的二次计算。同一个下界在每个频率分别成立，包括在素数 $2$ 处。我们在 \eqref{eq:stable} 中保留完整的标量接触项。
+\begin{lemma}\label{lem:gain}
+对 $j=0,1$，可以对指定的旗取 $g_v=J_j(\ell,d,w)$，其中
+\begin{align}
+ R J_j(\ell,d,w)={}&\int_1^h\min(wx,d,2\ell-wx)\,\frac{dx}{x^2}
+ \notag\\
+ &+\int_h^{H_1}\min(wx/2,\ell-wx/2)\,\frac{dx}{x^2}-S_j w.
+ \label{eq:J}
+\end{align}
+当权重为零时，损失至多为 $\tau(-d)_+$。
+\end{lemma}
+\begin{proof}
+保留一个槽并应用 $\varphi^s$。现在用 $x$ 表示频率乘以 $w$；去掉公共平移 $-x/2$ 后，行变为
+$(T_x,\langle\sigma\rangle+\xi\partial\sigma)$。令 $a=v(\sigma)$，$b=v(\partial\sigma)$，
+$r=\min(x,a)$。第一个未平移的枢轴为 $r$。通过括号的整比值消元，在除以 $\xi$ 后得到赋值分别为 $r$ 与 $b+x-r$ 的两个第二输出。恢复平移后，一层得到 $r-x/2$，两层得到 $\min(x,b,2a-x)$。零坐标直接得到。多个槽的公共核包含在每个槽分别使用的核中，因此其枢轴赋值只会增大。在每个槽中作变量替换 $u\mapsto p^su$，并利用
+$dR(p^su)=p^{-s}dR(u)$，即得 \eqref{eq:J}。
+\end{proof}
+
+供参考，当 $2\mid A$ 且 $m\ge2$ 时，$G_2\ge1/3-2\tau/3=1/41$；当 $m=2$ 或 $m\ge5$ 时甚至达到
+$1/3$。当 $3\mid B$、$m=1,2$ 时，相应的界分别为
+$m/6-\tau(3/2-m/6)=-37/82,-17/82$。在三者都是单位的位，我们取零权重。下文用到的算术和中总有一项被 $2$ 整除、一项被 $3$ 整除。事实上，两条直角边在 $k>1$ 时为 $s=t^dE$ 与 $r$，在 $k=1$ 时为 $s=E$ 与 $r$。恰有一条直角边被 $3$ 整除。偶直角边被 $4$ 整除，故若 $2\mid E$，由 $(t,E)=1$ 得 $4\mid E$。特别地，$2\parallel A$ 从不出现。
+
+对固定旗类型 $j$，我们使用三元组 $(\ell,d,w)$，分别表示接触界、一阶系数界与权重。以 $U_m$ 表示类型 $j=0$ 的三元组，以 $V_m$ 表示类型 $j=1$ 的三元组。下面是我们需要计算的仅有的四个积分。
+\[
+\begin{array}{c|rrrrr}
+\toprule
+ &j&\ell&d&w&J_j\text{ 的严格下界}\\\midrule
+ U_6&0&3&2&1.52&.84091\\
+ U_9&0&4.5&3.5&2.35&1.37456\\
+ V_5&1&2.5&1.5&.79&.27352\\
+ V_7&1&3.5&2.5&1.21&.42363\\\bottomrule
+\end{array}
+\]
+在每个区间中，按各仿射函数的交点剖分 \eqref{eq:J}。在每个子区间上取中点处的最小者，并用
+$a\log x-b/x$ 积分 $(ax+b)/x^2$。分点都是有理数。公式 \eqref{eq:log} 给出例如
+$1.374560408753<J_0(U_9)<1.374560408754$。
+
+线性函数的最小值是超可加的且正齐次的。因此同类型的任意非负组合，其增益至少是各增益的同一组合。权重与头两个分量一起组合。此外，$J_j$ 关于 $\ell$ 和 $d$ 单调不减。令
+\[
+ U_5=\tfrac34 U_6,\quad U_7=(2U_6+U_9)/3,\quad
+ U_8=(U_6+2U_9)/3,\quad V_6=(V_5+V_7)/2 .
+\]
+头两个分量是 $(m/2,m/2-1)$，只有 $U_5$ 例外，它只需要 $(9/4,3/2)$。对相应指标，我们得到
+$J_0(U_m)>m b_m$ 与 $J_1(V_m)>m g_m$，其中
+\begin{equation}\label{eq:table}
+\begin{array}{c|ccccc}
+m&5&6&7&8&9\\\hline
+ b_m&.126&.14015&.14554&.14958&.1527\\
+ g_m&.0547&.05809&.0605&-&-
+\end{array}
+\end{equation}
+\file{verify_high.py} 中的检验使用有理区间。

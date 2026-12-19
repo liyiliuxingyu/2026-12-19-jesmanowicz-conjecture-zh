@@ -1,0 +1,153 @@
+\section{相邻指数与七次幂}\label{sec:adj}
+
+相邻签名 $(1,6,7)$ 具有引理 \ref{lem:square} 中平方整除性的加强形式。下面的初等观察使我们即使对
+$v_2(k)=1$ 也能使用单槽估计。
+
+\begin{lemma}\label{lem:adj-six}
+设 $(e,z,n)=(1,6,7)$ 且 $k>1$。若按引理 \ref{lem:order} 写 $s=k^5E$，则正整数
+\[
+ H=\frac{k(s+r)-1}{E^2}
+\]
+满足 $H\ge6$。因此当 $c>2^{17}$ 时，$E^2<kc/5$。
+\end{lemma}
+\begin{proof}
+整性由引理 \ref{lem:square} 推出。写 $S=ks=k^6E$，$Y=kr=1-S+HE^2$。把
+$S+Y^7=(S^2+Y^2)^3$ 模 $E^3$ 约化，得
+\[
+ S\equiv Y^6(1-Y)+3Y^4S^2
+   \equiv S-HE^2-3S^2\pmod{E^3}.
+\]
+因此 $H\equiv-3k^{12}\pmod E$。
+
+令 $p=3$ 或 $7$。由于 $-1$ 模 $p$ 是非平方数，本原性给出 $p\nmid c$。由 $E+kr^7=c^6$ 得
+$E+kr\equiv1\pmod p$，因而 $HE^2\equiv(k^6-1)E\pmod p$。若 $p\nmid kE$，这给出 $H\equiv0$。若
+$p\mid k$，则 $E\equiv1$ 且 $H\equiv-1$。若 $p\mid E$，则 $p\nmid k$，且模 $E$ 的同余给出
+$H\equiv-3$。因此
+\[
+ H\bmod3\in\{0,2\},\qquad H\bmod7\in\{0,4,6\}.
+\]
+这些条件排除 $1\le H\le5$。最后，当 $c>2^{17}$ 时 $kr^7<c^6$ 给出
+$r/c<c^{-1/7}<1/5$，故 $6E^2<k(s+r)<6kc/5$。
+\end{proof}
+
+我们先把斜边放在长旗位置使用 \eqref{eq:global}。令
+\[
+ A=E^e,\qquad B=-k^{n-z}r^n,\qquad C=c^z,\qquad
+ \alpha=A/C,\qquad L=\tau(1-e/3).
+\]
+下述情形都有 $e\le2$ 且 $5\le z\le7$。由引理 \ref{lem:box}，$\alpha<c^{e-z}<2^{-51}$。故
+$A\le\min(|B|,C)$ 且 $M=C$。为供此处及下一节使用，令
+\[
+ \mathcal F(x)=x-.371+(1/4+\tau/2)\log3 .
+\]
+
+\subsection{三个范围的一个局部估计}
+使用 \eqref{eq:table} 中的 $b=b_{n_0}$ 与 $g=g_{z_0}$，参数如下。本节中 $g$ 始终表示一个斜率。前两行针对
+$k>1$，最后一行允许所有 $k\ge1$。
+\[
+\begin{array}{lccc}
+\toprule
+\text{范围}&(n_0,z_0)&\mu&q_2\\\midrule
+(e,z,n)=(2,5,6)&(6,5)& b & .42\\
+e\le2,\ z=6,7,\ n=z+1&(7,6)&b+\tau/2&0\\
+e\le2,\ z=7,\ n\ge9&(9,7)&L(7-e)/e&.3\,\1_{e=1}\\
+\bottomrule
+\end{array}
+\]
+我们断言可以选取局部数据使得
+\begin{equation}\label{eq:price}
+ G_p\ge b v_p(B)+g v_p(C)-L v_p(E)-\mu v_p(k)
+           -\tfrac{\tau}{2}\1_{p=3}+q_2\1_{p=2}.
+\end{equation}
+记 $m$ 为 $A,B,C$ 中唯一被 $p$ 整除的项的正赋值。我们始终使用引理 \ref{lem:local} 和引理 \ref{lem:gain}，包括
+$G_p$ 中的 $\delta_v$。
+
+\emph{$c,r,E$ 的素因子。}先忽略 $2$ 处的额外奖励 $q_2$。对 $p\mid c$，取
+$(m/z_0)V_{z_0}$，因为 $(c,6)=1$。对 $p\mid r$ 且 $p\ne3$，取
+$(m/n_0)U_{n_0}$。两个缩放因子都至少为一，故所需的一阶系数界至多为 $m/2-1$。对 $3\mid r$，取
+\[
+ \frac{n_0-5}{4}U_6+\frac{m-n_0}{n_0}U_{n_0}.
+\]
+第一项需要接触阶 $3(n_0-5)/4\le(n_0-3)/2$ 以及一阶系数界 $(n_0-5)/2$。加上第二项后，要求仍不超过
+$(m-3)/2$ 与 $(m-5)/2$。修正 $\delta_v=1/2$ 足够，因为
+\[
+ \tfrac12+.84091(n_0-5)/4>b n_0-\tau/2
+ \qquad(n_0=6,7,9).
+\]
+对 $p\mid E$，取零权重。损失至多为 $\tau(1-m/3)_+\le L v_p(E)$，在 $3$ 处再加 $\tau/2$。若
+$2\mid E$，则由 $(t,E)=1$ 与 $4\mid s$ 得 $4\mid E$，且 $G_2\ge1/41$。
+
+\emph{$k$ 的素因子。}此处 $m=(n-z)v_p(k)$。前两行中 $m=v_p(k)$。第一行中 $k=t^2$，故 $m\ge2$。零权重在 $p\ne3$ 时对
+$m=1$ 至少给出 $-\tau/2$，对 $m\ge2$ 给出零。在 $3$ 处，它对 $m=1$、$m=2$、$m\ge3$ 分别给出
+$-37/82,-17/82,1/2-\tau/2$。由于 $-37/82>-\tau$ 且 $-17/82>-\tau/2$，这些已经证明了不含额外奖励的
+\eqref{eq:price}。
+
+第三行中 $m\ge2$。对 $p\ne3$，使用 $(m-2)U_9/9$ 至少得到 $b(m-2)$。当 $p=2$ 时这已包含所需奖励，因为
+$\mu-q_2\ge2b$。在 $p=3$ 且 $m=2$ 时，使用 $-17/82>2b-\mu-\tau/2$。对 $m=3,4$ 使用
+$1/2-\tau/2$；对 $m\ge5$ 取 $(m-5)U_9/9$，至少得到 $1/2+b(m-5)$。两个估计都由
+$1/2+\mu>5b$ 保证足够。
+
+\emph{$2$ 处的额外增益。}第三行中当 $e=1$ 时需要 $.3$。若 $2\mid E$，使用 $1/41+2L>.3$。若
+$2\mid r$，则 $m\ge18$，故 $(m+2)U_9/9$ 可用，因为 $7(m+2)/18\le m/2-1$。它节省
+$2b>.3$。
+
+第一行中 $s=t^3E$，且 $E^2+t^2r^6=c^5$。由本原参数化，当且仅当 $c\equiv1\pmod8$ 时偶直角边被 $8$ 整除。当 $t$ 为奇数时，或者 $4\mid r$，或者 $4\mid E$，故方程给出 $c\equiv1\pmod8$。当 $t$ 为偶数时，已经有 $8\mid s$，方程继而给出 $4\mid t$。若 $2\mid E$，则 $8\mid E$ 且 $1/41+3L>.42$。若 $2\mid k$，则 $m\ge4$，而 $U_6/2$ 给出大于
+$.84091/2>.42$ 的增益。若 $2\mid r$，则 $m\ge18$。使用
+\[
+ \frac{20}{9}U_9+\frac{m-18}{6}U_6.
+\]
+在 $m=18$ 时它需要接触阶 $10$ 与一阶系数界 $70/9\le8$，其增益超过
+\[
+ (20/9)1.37456>18b+.42 .
+\]
+第二项在可用界内补上剩余的 $b(m-18)$。这证明了 \eqref{eq:price}，因为 $ABC$ 之外的素数贡献非负。
+
+\subsection{与全局界的比较}
+把 \eqref{eq:price} 对 $\log p$ 求和，并利用
+$\log|B|=z\log c+\log(1-\alpha)$，我们由 \eqref{eq:global} 和 \eqref{eq:root} 推出
+\begin{equation}\label{eq:adj-global}
+ z(b+g-1/6)\log c<L\log E+\mu\log k+\mathcal F(.232)-q_2\log2 .
+\end{equation}
+
+\begin{proposition}\label{prop:adj}
+当 $k>1,n=z+1$ 时，不存在 $e=1,z=6,7$ 或 $e=2,z=5,6,7$ 的解。
+\end{proposition}
+\begin{proof}
+使用前两行中合适的一行。在下表中 $\lambda\le(z-e)/e$，故由 \eqref{eq:split} 有
+$Ek^\lambda\le s<c$。引理 \ref{lem:square} 和引理 \ref{lem:adj-six} 对表中指定的 $\eta$ 给出
+$E^2<\eta kc$。令
+\[
+ I=\frac{\lambda L-\mu}{2\lambda+1},\qquad
+ P=\begin{cases}L-I&I\ge0,\\ \mu/\lambda&I<0.\end{cases}
+\]
+当 $I\ge0$ 时，取两个界的对数，分别乘以 $L-2I=(L+2\mu)/(2\lambda+1)$ 与 $I$。它们之和界住
+$L\log E+\mu\log k$。当 $I<0$ 时，只使用第一个界以及 $P>L$、$\log E\ge0$。因此
+\eqref{eq:adj-global} 推出
+\[
+ [z(b+g-1/6)-P]\log c<\mathcal F(.232)-q_2\log2+\max(I,0)\log\eta .
+\]
+利用 $\log c>17\log2$ 与 \eqref{eq:log}，得到最后两列中互相矛盾的界。对于 $e=2,z=6,7$ 的行，斜率与
+$P$ 都固定。$\log c$ 的系数随 $z$ 增大，故 $z=6$ 给出公共下界。
+\[
+\begin{array}{cccccc}
+\toprule
+ e&z&\lambda&\eta&\text{左端超过}&\text{右端小于}\\\midrule
+ 1&6&5&1/5&.22353&.21940\\
+ 1&7&5&2&.65909&.46378\\
+ 2&6,7&2&1&.39069&.39021\\
+ 2&5&3/2&1&.10999&.09909\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:seven}
+对所有 $k\ge1$，不存在 $e\le2,z=7,n\ge9$ 的解。
+\end{proposition}
+\begin{proof}
+在第三行中 $L\log E+\mu\log k=L\log s<L\log c$，故由 \eqref{eq:adj-global} 得
+\[
+ [7(.2132-1/6)-L]\log c<\mathcal F(.232)-q_2\log2 .
+\]
+当 $e=1,2$ 时，左端分别超过 $.19784,2.0180$，而右端分别小于 $.18227,.39021$。
+\end{proof}

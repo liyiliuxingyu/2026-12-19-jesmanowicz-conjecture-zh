@@ -1,0 +1,190 @@
+\section{一个标记与两个频率区间}\label{sec:spectral}
+我们把 \cite[第 2 节]{H} 的绝对谱高度不等式特殊化。所有对数均为自然对数。我们只使用
+\begin{equation}\label{eq:profile}
+ \begin{gathered} h=11/4,\quad H_1=19/5,\quad f=2\1_{[1,h)}+\1_{[h,H_1)},\\
+ R=2-1/h-1/H_1=287/209,\quad \tau=(1-1/h)/R=19/41.\end{gathered}
+\end{equation}
+记 $dR(z)=dz/z^2$，$B_f=\int f(z)\,dz/z=\log(hH_1)$。对有限伽罗瓦数域 $K$，在 $v\mid p$ 处使用
+$n_v=[K_v:\Q_p]/[K:\Q]$ 以及归一化 $|p|_v=p^{-1}$。对非零行 $x$，令
+\[
+ h_L([x])=\frac1{[K:\Q]}\sum_\iota\log\|\iota(x)L\|_2+
+           \sum_{v\ {\rm finite}}n_v\log\|x\|_v,
+\]
+\[
+ LL^{\mathsf T}=\frac2{\sqrt3}
+ \begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},
+\]
+其中 $\|\cdot\|_v$ 为最大范数，$L$ 为行列式等于一的实矩阵。在每个有限位 $v$ 选择一个行基
+$(\alpha_v,\beta_v)\in\operatorname{GL}_2(\Z)$ 以及权重
+$W_v=w_v\log p\ge0$，后者仅有限多处非零。其代价使用
+$S_v=h_L(\alpha_v)>0$。
+
+\subsection{局部读数的定义}
+我们的赋值满足 $v(p)=1$。因此 \cite[第 2.1 节]{H} 中的赋值与权重分别为
+$(\log p)v$ 与 $W_v$。在下面积分枢轴时，我们恢复因子 $\log p$。
+我们回忆 \cite[第 2.1--2.2 节]{H} 与 \cite[第 7--12 页]{W} 中构造的二次情形。
+对每个位 $v$ 固定到 $\C_p$ 的嵌入。令
+\[
+ V=\varprojlim_{x\mapsto x^p}\OO_{\C_p}/p,\qquad
+ \Ainf=W(V),\qquad \xi=p-\langle p\rangle .
+\]
+括号表示相容的 $p$ 幂根序列的 Teichm\"uller 提升。记
+$\theta\langle t\rangle=t$，$\varphi$ 为 Witt Frobenius，并令
+$\theta_s=\theta\varphi^s$，$\xi_s=\varphi^{-s}\xi$。这里需要的基本性质由引理 \ref{lem:lifts} 给出。对 $y\in\Q$，令 $T_y$ 为任意一个赋值为 $y$ 的括号；当 $y<0$ 时使用其逆。
+
+在固定的 $1\le u<p$ 处，使用满足 $f(p^su)>0$ 的槽 $s$。从 $\Ainf$ 的分式域上的列 $Y$ 出发，满足
+\[
+ \alpha_vY\in T_{uw_v/2}\Ainf,\qquad
+ \beta_vY\in T_{-uw_v/2}\Ainf .
+\]
+先取有理平移。在槽 $s$ 处，选取 $P$ 在 $K^2$ 中坐标赋值最小值为零的代表，并将其分量代数地提升到
+$H_{s,k}=\Ainf[1/p]/(\xi_s^k)$，其中 $k=f(p^su)$。每个非零括号在该环中可逆，因为它在
+$H_{s,1}=\C_p$ 中的约化非零，且 $(\xi_s)$ 幂零。在先前读数的公共核上读取行与列之积。
+在层 $j$ 处（从 $0$ 开始），此槽先前的 $j$ 个消没给出 $H_{s,k-j}$ 中良定义的模 $\xi_s^j$ 商。用
+$\theta_s$ 求值。把本原行乘以局部代数单位，会把输出乘以一个单位，从而保持赋值与核。
+记 $m_{s,j}$ 为非零输出的最小赋值。按槽递增、层递增的次序使用。定义
+\begin{align*}
+ D_v^0&=(\log p)\int_1^p\sum_s p^{-s}
+                  \sum_{0\le j<f(p^s u)}m_{s,j}\,dR(u),\\
+ C_p^0&=(\log p)\sum_{a\ge1}\int f(z)f(z/p^a)\,dR(z),\qquad
+ C^0=\sum_p C_p^0.
+\end{align*}
+其合理性如下：当前两个基列中取值最小的枢轴通过 $\theta_s$ 提升积分商，从而消去另一个输出。随后把枢轴列乘以
+$\xi_s$，便与已被消去的列一起构成核的一组基。将具有非零本原系数的列乘以所有先前参数（带重数），便可得到非零读数。来自其他槽的因子具有非零求值。增大任一平移都会缩小每个核，而同时增大两者 $r$ 则使每个加权枢轴
+$p^{-s}m_{s,j}$ 增加 $r$。这给出到实平移的唯一连续延拓。舍弃先前由其他槽施加的条件只会降低枢轴。因此分别得到的下界是有效的，并且保留了完整的接触项。
+
+\subsection{固定标记的谱不等式}
+对两个逆频率区间，令
+\[
+ (l_1,r_1,o_1)=(1/H_1,1/h,1),\qquad (l_2,r_2,o_2)=(1/h,1,2).
+\]
+令 $F(x)=x\log x$，$F(0)=0$，$\Gamma=\gamma_{\rm E}+\log(2\pi)$。同向与正反射代价为
+\begin{align*}
+ C_P={}&\tfrac12\sum_i o_i^2
+ [F(r_i)-F(l_i)-F(r_i-l_i)-(r_i-l_i)\Gamma]\\
+ &-\tfrac12o_1o_2[F(r_2-l_1)-F(l_2-l_1)-F(r_2-r_1)+F(l_2-r_1)],\\
+ D_+={}&\tfrac14\sum_{i,j}o_i o_j
+ [F(r_i+r_j)-F(l_i+r_j)-F(r_i+l_j)+F(l_i+l_j)].
+\end{align*}
+它们由 \cite[(2.2)--(2.4)]{H} 令 $t=1/z$ 得到。单区间的熵给出第一行。交叉核
+$1/|t-t'|$ 计算一个无序对，反射核 $1/(t+t')$ 计算整个正方形。利用 $F''(t)=1/t$ 积分。为了得到上界，原来反射项的符号都可以替换为 $+1$。
+
+下述推论把绝对谱高度不等式特殊化到我们下面使用的标记上。
+
+\begin{corollary}\label{cor:spectral}
+设 $P\in\mathbb P^1(K)\setminus\mathbb P^1(\Q)$ 是下面 \eqref{eq:mark} 中的标记之一，且在两个区间上为常数。把质量 $R$ 等分到它的不同伽罗瓦共轭上，并给旗中的每条直线 $[\alpha_v]$ 赋予质量 $n_v W_v$。若每条直线承载的总质量至多一半，则
+\begin{equation}\label{eq:stable}
+ \sum_v n_v(D_v^0-C_p^0/2-W_v S_v)
+ \le R h_L(P)+(C_P+D_+)/2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+在有限伽罗瓦域 $K$ 上，以固定矩阵 $L$、\eqref{eq:profile} 的剖面 $f$、常值标记 $P$ 及权重 $W_v$，应用
+\cite[定理 2.1，第 9 页]{H}。由于 $\int f\,dR=R$，半质量条件正是该定理中的稳定性条件。那里的赋值为 $(\log p)v$，因此其局部增益为 $D_v^0-C_p^0/2$，旗代价为 $W_vS_v$。高度积分等于 $R h_L(P)$。两个区间承载同一标记，对同向项给出 $C_P$。反射项由 $D_+$ 从上界控制。代入即得 \eqref{eq:stable}。
+\end{proof}
+
+我们利用 \cite[第 3 节]{H} 的行列式论证去掉稳定性限制。
+\begin{lemma}\label{lem:one}
+设 $P$ 如推论 \ref{cor:spectral} 中所示，但旗与权重任意。设实数 $g_v$ 具有有限支撑，并满足
+$Rg_v\log p\le D_v^0-W_vS_v$。则
+\[
+ \sum_v n_v g_v\log p<h_L(P)-.371 .
+\]
+\end{lemma}
+\begin{proof}
+使用已经做过的变量替换，得到
+\[
+ \frac{C_p^0}{\log p}=
+ \sum_{p^a<H_1,\ a\ge1}\sum_{i,j}o_i o_j
+   [\min(r_i,r_j/p^a)-\max(l_i,l_j/p^a)]_+ .
+\]
+这里 $[x]_+=\max(x,0)$。只有 $2$ 与 $3$ 出现，系数分别为 $156/209,8/57$。直接计算给出
+\[
+ -.371163870< (C_P+D_++C^0)/(2R)<-.371163867.
+\]
+为便于复核，令 $N=4096$，$H_N=\sum_{i=1}^N1/i$。$1/x$ 在区间 $[j,j+1]$ 上的梯形误差由把二阶导数对
+$t(1-t)/2$ 积分可知位于 $0$ 与 $1/(6j^3)$ 之间。求和得
+\[
+ 0<\gamma_{\rm E}-H_N+\log N+1/(2N)
+ \le (N^{-3}+1/(2N^2))/6 .
+\]
+在 $\pi=16\arctan(1/5)-4\arctan(1/239)$ 中使用 $16$ 项与 $17$ 项交错级数。利用 $2$ 的幂把对数的自变量约化到
+$1\le x\le2$。令 $y=(x-1)/(x+1)$，则
+\begin{equation}\label{eq:log}
+ 0\le\log x-2\sum_{i=0}^{29}\frac{y^{2i+1}}{2i+1}
+ \le\frac{2y^{61}}{61(1-y^2)} .
+\end{equation}
+这些有理界已足够，并已实现于 \file{verify_global.py}。若数据稳定，推论
+\ref{cor:spectral} 与 $\sum_{v\mid p}n_v=1$ 给出
+\[
+ \sum_v n_vg_v\log p\le h_L(P)+\frac{C_P+D_++C^0}{2R}.
+\]
+这证明了稳定情形下的断言。
+
+在不稳定情形下，超重的直线必定是有理旗 $\alpha$，因为 $P$ 是非有理的。设 $W_1,W_2$ 分别为该直线上与其外部的
+$n_vW_v$ 之和，故 $W_1-W_2>R$。取 $\alpha$ 的一个本原整数代表，令 $S=h_L(\alpha)$，并写
+$P=[x]$。乘积公式与无穷远处的行列式界给出
+\[
+ c_v=\log(\|x\|_v/|\det(\alpha,x)|_v)\ge0,\qquad
+ \sum_v n_v c_v\le h_L(P)+S.
+\]
+在该直线上使用与 $\beta_v$ 对偶的列，并取负平移。乘以所有先前层对应的参数。同槽因子在相除时消去，而 $t$ 处的每个异槽层贡献
+$p^{-s}v(\theta_s\xi_t)=p^{-\max(s,t)}$。对所有配对求和并积分，恰好得到 $C_p^0$。故在该处有
+$D_v^0\le Rc_v+C_p^0-W_v B_f/2$。在其他位，具有单位系数的列给出 $D_v^0\le C_p^0+W_v B_f/2$。
+所有旗高度为正，且 $W_1S\ge RS$。减去旗代价并除以 $R$ 后，额外项以
+$C^0/R-B_f/2<-.684$ 为上界。这就足够了。
+\end{proof}
+
+\subsection{二面体覆盖}
+我们把 \cite[引理 3.1 和 3.2]{B} 中的构造特殊化。对两两互素、非零且满足
+$A=B+C$ 与 $0<A\le\min(|B|,|C|)$ 的整数，令 $M=\max(|B|,|C|)$，$\alpha=A/M$。
+取 $\zeta$ 为本原三次单位根，定义
+\begin{equation}\label{eq:mark}
+ q^2=-B/C,\qquad U^3=(1+q)/(1-q),\qquad
+ P_U=[1-U,\ \zeta-\zeta^2U].
+\end{equation}
+选取一个包含下文所用全部根及其共轭的有限伽罗瓦域。$B,C$ 的符号相反。$q$ 的两个实值使 $U^3$ 取互为倒数且模不为 $1$ 的两个值。六个标记互不相同，因为该分式变换可逆；共轭把
+$P_U$ 变为 $P_{1/\overline U}$。有理标记会迫使 $|U|=1$。在 $1$ 与 $-1$ 的立方根处的旗具有如下代表（差一个符号）：
+\[
+\begin{array}{ccl}
+ j&\text{行}& S_j\\\hline
+0&(0,1),(1,-1),(1,0)&\frac12\log2-\frac14\log3\\
+1&(2,-1),(1,1),(1,-2)&\frac12\log2+\frac14\log3.
+\end{array}
+\]
+这可由代入以及 $(r,s)$ 的平方长度 $2(r^2+rs+s^2)/\sqrt3$ 得到。我们称它们为短旗与长旗。
+
+写 $\mu^3=1-q$，$\lambda=\mu U$。定义 $\delta_v$ 为
+$\mu(1,\zeta)-\lambda(1,\zeta^2)$ 各分量赋值的最小值减去 $-v(C)/6$ 所得之差，即该最小值为
+$-v(C)/6+\delta_v$。令 $G_p$ 为六个标记上
+$\sum_{v\mid p}n_v(g_v+\delta_v)$ 的平均；对整个频率区间，每个标记与每个位各选取一个旗与一个权重。
+
+\begin{proposition}\label{prop:global}
+对于上述数据，取引理 \ref{lem:one} 中的 $g_v$，则
+\begin{equation}\label{eq:global}
+ \begin{gathered}
+ \sum_p G_p\log p <\frac{\log M}{6}+\RD+\tfrac14\log3-.371,\\
+ \RD=\tfrac12\log Z,\quad
+ Z^3=4-2\alpha+3\alpha^{2/3} Z,\quad Z>0 .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+\begin{proof}
+两个复行 $(1,\zeta),(1,\zeta^2)$ 正交，平方长度均为 $\sqrt3$。阿基米德平方范数为
+$\sqrt3(|1+q|^{2/3}+|1-q|^{2/3})$。把括号中的表达式乘以 $(|C|/M)^{1/3}$ 后立方。结果正是所给三次方程，因为
+$(|B|+|C|)/M=2-\alpha$ 且 $|C||1-q^2|/M=\alpha$。由 $Z^2-(4-2\alpha)/Z$ 的单调性，其正根唯一。有限部分为
+$\log|C|/6-\sum_v n_v\delta_v\log p$。对每个标记分别应用引理 \ref{lem:one}，把修正项移到左边再取平均。即使这些标记组成多个伽罗瓦轨道，这一平均仍然有效。
+\end{proof}
+
+我们将反复使用下述推论。对 $0\le b\le.153$，最后一列给出
+$\RD-b\log(1-\alpha)$ 的严格上界。
+\begin{equation}\label{eq:root}
+\begin{array}{ccc}
+\toprule
+\alpha\ \text{至多}& Z\ \text{小于}&\text{界}\\\midrule
+1/125&1.613&.2405\\2^{-17}&1.591&.2331\\2^{-51}&1.589&.232\\\bottomrule
+\end{array}
+\end{equation}
+事实上，分别用 $1/25,.0047,2^{-34}$ 从上方界住 $\alpha^{2/3}$，代入三次方程并使用
+$-\log(1-\alpha)\le\alpha/(1-\alpha)$ 即可。对 $\alpha\le1/2$，有 $Z<1.87$，因为在 $1.87$ 处三次方程右端关于
+$\alpha$ 递增，且至多为 $3+3(.63)(1.87)<1.87^3$。因此 $\RD<.313$。

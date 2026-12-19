@@ -1,0 +1,170 @@
+\section{范围 \texorpdfstring{$z\ge9$}{z 至少为 9}}\label{p2:sec:large}
+
+\begin{prop}\label{p2:prop:large}
+不存在 $z\ge9$ 的例外。
+\end{prop}
+
+\begin{proof}
+令 $H=z\log c$。由引理 \ref{p2:lem:cases}，只需考虑 $s<z$ 与 $s>z$。
+
+\smallskip
+\noindent\emph{(i) $s<z$ 的情形。}在命题 \ref{p2:prop:height} 中使用 \eqref{p2:eq:split}，取
+\[
+         A=e_1^s,\qquad B=d^t n^{t-z},\qquad C=c^z,\qquad E=e.
+\]
+确实，$e_1n$ 的每个素因子都整除 $e$。$AB$ 中不整除 $e$ 的素数必须整除 $d$，而它在 $B$ 中的重数至少为 $t\ge10$。这一步使界与 $n$ 无关。由于 $A=e_1^s<c^{z-1}$，有 $A/C<1/c$。又 $B<C$，故
+\[
+ \log(A^{1/3}+B^{1/3})\le H/3+\log(1+c^{-1/3})<H/3+c^{-1/3}.
+\]
+在 \eqref{p2:eq:height} 中使用 $e<c$，得到两个择一结论
+\begin{align}
+ \left(\frac{11z}{24}-\frac56\right)\log c&<12.002, \label{p2:eq:large1}\\
+ \left(\frac z8-\frac56\right)\log c&<3.002+c^{-1/3}.\label{p2:eq:large2}
+\end{align}
+第一个结论来自 $H_\infty$ 中的常数 $9$。对第二个结论，$H$ 的系数为 $11/24-1/3=1/8$。若 $z\ge25$，\eqref{p2:eq:large2} 的左端超过
+$(55/24)(8/5)>3.66$，而右端小于 $3.602$。若 $c\ge2^{16}$，左端至少为
+$(7/24)\log(2^{16})>3.20$，而右端小于 $3.027$。在任一假设下，利用 $\log5>1.6$ 与 $\log2>0.693$，\eqref{p2:eq:large1} 的左端都大于 $16$。因此
+\begin{equation}\label{p2:eq:limits}
+                 9\le z\le24,\qquad 5\le c<65\,536 .
+\end{equation}
+
+\smallskip
+\noindent\emph{(ii) $s>z$ 的情形。}由引理 \ref{p2:lem:cases} 此时 $n=1$。对
+$e^s+d^t=c^z$ 以 $E=1$ 应用命题 \ref{p2:prop:height}。对数项至多为 $H/3+\log2$。因此或者 $(11/24)H\le12.002$，或者 $H/8\le3.002+\log2$，故 $H<30$。这给出 $z\le18$ 与 $c<29$。
+
+\smallskip
+\noindent\emph{(iii) 有限验证。}程序 \lean{verify\_finite.py} 生成本原三元组
+$(u^2-v^2,2uv,u^2+v^2)$，其中 $u>v>0$ 互素且奇偶性相反，并使用两种直角边次序。在 \eqref{p2:eq:limits} 中，排序前这样的三角形有 $10\,428$ 个。对每个 $s<z$ 以及每个 $p^a\Vert e$，可以从 $e_2$ 中略去该素数，也可以在
+$z-s\mid sa$ 时把完整的 $p^a$ 包含进去。包含它会对 $n$ 贡献 $p^{sa/(z-s)}$。由 \eqref{p2:eq:split}，这些选择枚举了所有缩放。对 $z<t<2z$，比较
+\[
+             d^z(dn)^{t-z}\quad\text{与}\quad c^z-(e/e_2)^s .
+\]
+一旦左端超过右端，由于下一步会把它乘以 $dn>1$，它将继续保持超过。$n=1$ 的选择有 $5\,172\,288$ 个，$n>1$ 的有 $10\,290\,783$ 个，共进行 $24\,089\,523$ 次比较，没有一次相等。对于 $s>z$，程序检验稍大的盒子
+$c\le29$、$9\le z\le18$、$z<s\le t<2z$。这 $8\,850$ 次比较中没有相等情形。
+\end{proof}
+
+\section{范围 \texorpdfstring{$2\le z\le8$}{2 到 8}}\label{p2:sec:small}
+我们始终使用 \eqref{p2:eq:system} 中完整的边。对于 Pineda Montoya \cite[定理 1.2]{PM} 已经建立的范围，我们另行给出一个计算。其解析估计也适用于第 \ref{p2:sec:extended} 节中更大的指数。
+
+\subsection{有限范围内的三角形与签名}
+先考虑所有满足 $W\le65\,536$ 的整数直角三角形。取所有满足 $nc\le65\,536$ 的本原三角形的倍数，在交换两条直角边视为相同后，得到 $101\,364$ 个三角形。对每个 $2\le z\le8$ 及每个 $1\le x<2z$，程序 \lean{verify\_finite.py} 检验 $W^z-X^x$ 是否属于 $\{Y^y:1\le y\le15\}$。由 \eqref{p2:eq:order}，这覆盖两种直角边次序。唯一的相等情形为 $x=y=z=2$。
+
+现在设 $W>65\,536$。引理 \ref{p2:lem:cases} 给出 $s<z$。置 $g=\gcd(z,t)$。差
+$W^z-X^t$ 是两个正 $g$ 次幂之差，故由因式分解至少为 $W^{z-z/g}$。由于该差等于 $Y^s<W^s$，只需考虑
+\begin{equation}\label{p2:eq:signatures}
+        2\le z\le8,\qquad z<t<2z,\qquad z-z/g<s<z .
+\end{equation}
+此列表中共有 $114$ 个三元组 $(s,z,t)$。我们通过改编 \cite[\S\S4--5]{PM} 直接验证它们。
+
+\subsection{无穷远处的正分支}
+本小节取任意 $2\le z<t<2z$ 与 $1\le s<z$。写 $w=W^{-1/t}$，$D=Xw^z$，$T=Yw^t$，$h=t(z-s)$，$\nu=2(t-z)$。只要 $W>2^t$ 就有 $0<w<1/2$。两个方程变为
+\begin{equation}\label{p2:eq:series}
+                D^t=1-w^hT^s,\qquad T^2=1-w^\nu D^2 .
+\end{equation}
+存在唯一一对常数项为 $1$ 的形式幂级数满足 \eqref{p2:eq:series}。每个新系数由较低次系数决定，除数分别为 $t$ 与 $2$。
+
+\begin{lemma}\label{p2:lem:norm}
+对 $R=2/3$，置 $\|F\|_R=\sum_i |[w^i]F|R^i$。这些级数满足
+\[
+                  \|D-1\|_R\le1/5,\qquad \|T-1\|_R\le2/5 .
+\]
+当 $0<w\le1/2$ 时，它们给出 \eqref{p2:eq:system} 任意正解的归一化坐标。
+\end{lemma}
+\begin{proof}
+从 $(1,1)$ 出发，对 \eqref{p2:eq:series} 中两个常数项为 $1$ 的根迭代。对 $0<a<1$，$(1-u)^a$ 的非恒定系数为负。因此由次可乘性，当 $\|F\|_R<1$ 且 $F(0)=0$ 时，
+$\|(1-F)^a-1\|_R\le1-(1-\|F\|_R)^a$。两个断言中的界保持不变，因为
+\begin{align*}
+ R^h(7/5)^s &\le (2/3)^t(7/5)^{t-2}\le56/135<1-(4/5)^t,\\
+ R^\nu(6/5)^2 &\le16/25=1-(3/5)^2 .
+\end{align*}
+这里 $h\ge t\ge3$，$s\le t-2$ 且 $\nu\ge2$。在每个次数上系数稳定，因为两次代入都提高任意差的最低次数。先对有限部分和取极限，再增大其长度，即证明这些界。
+
+特别地，$4/5\le D\le6/5$ 且 $T>0$。任意正解还满足 $D,T<1$ 以及
+$D^t\ge1-2^{-t}>(4/5)^t$。在 $[4/5,6/5]$ 上，函数
+$u^t+w^h(1-w^\nu u^2)^{s/2}$ 严格递增。事实上，由于 $1-w^\nu u^2\ge16/25$，
+\[
+ s w^{h+\nu}u(1-w^\nu u^2)^{s/2-1}
+ \le (3/2)s\,2^{-t-2}<t(4/5)^{t-1}\le tu^{t-1}.
+\]
+因此 $D$ 唯一，而正平方根确定 $T$。
+\end{proof}
+
+\section{检验多项式证书}\label{p2:sec:cert}
+\subsection{证书判据}
+对 \eqref{p2:eq:signatures} 中的每个三元组，文件 \lean{certificates.json} 记录一个如下形式的整系数多项式
+\[
+ \begin{gathered}
+ P=\sum a_{ijk}X^iW^jY^k=\sum a_{ijk}w^{-p}D^iT^k\\
+ =\sum_{b\ge-J}c_bw^b,\qquad p=iz+t(j+k),\quad J=\max p .
+ \end{gathered}
+\]
+例如，对 $(s,z,t)=(1,3,5)$，一个证书是
+\[
+             -X^2-3WY+3W^2-4X^3Y+12X^3W+16XW^2Y-16XW^3.
+\]
+其展开开头为
+$-3w^2/32+w^4/2-13w^6/128$。首个非零项表明，对充分小的正 $w$，$P$ 不能为零。我们需要一个一直到截断值都有效的界。
+
+对截断值 $B\ge2^t$，考虑 $W>B$。令 $U$ 为使 $BU^t\ge1$ 的最小正 $10^{-4}$ 倍数，于是
+$0<w<U\le1/2$。由引理 \ref{p2:lem:norm}，
+\[
+  \sum_{b\ge-J}|c_b|R^b
+  \le M:=\sum |a_{ijk}|(6/5)^i(7/5)^k R^{-p}.
+\]
+对 $0<w\le U$ 与 $K\ge1$，这给出
+\begin{equation}\label{p2:eq:tail}
+           \sum_{b>K}|c_b|w^b\le M(w/R)^{K+1}.
+\end{equation}
+验证程序从 $K=32$ 开始，每次增加 $16$，直到
+$M(U/R)^{K+1}<10^{-18}$。它验证 $b\le0$ 时 $c_b=0$，找出首个非零指标 $\ell\le K$，并检验
+\begin{equation}\label{p2:eq:certificate}
+ \begin{gathered}
+ L=|c_\ell|U^\ell,\qquad
+ F=\sum_{\ell<b\le K}|c_b|U^b+M(U/R)^{K+1},\\
+ F<L,\qquad L+F<1.
+ \end{gathered}
+\end{equation}
+写 $\rho=w/U$，由 \eqref{p2:eq:tail} 有
+$|P-c_\ell w^\ell|\le \rho^{\ell+1}F$。因此
+\[
+            0<\rho^\ell(L-\rho F)\le |P|\le\rho^\ell(L+\rho F)<1 .
+\]
+这对整数 $X,Y,W$ 是不可能的。
+
+例如，在例子 $(1,3,5)$ 中取 $B=2^{16}$，得到 $J=18$，$U=1089/10000$，$K=32$。两个检验给出
+$L+F<0.001183$ 与 $F/L<0.063404$。
+
+\subsection{精确系数计算}
+程序 \lean{verify\_certificates.py} 在 \eqref{p2:eq:series} 中代入 $w=2t\,u$。它计算
+$D$ 与 $T$ 关于 $u$ 到 $J+K$ 次的系数。为说明递推，令 $V$ 表示任一幂级数，$V_{<n}$ 表示其低于 $n$ 次的截断。由于 $V(0)=1$，对 $n\ge1$ 与 $a\ge1$ 有
+\[
+       [u^n]V^a=[u^n](V_{<n})^a+a[u^n]V .
+\]
+由于 $h,\nu>0$，\eqref{p2:eq:series} 右端在 $n$ 次处只依赖更早的系数。因此对 $D$ 取 $a=t$、对 $T$ 取 $a=2$ 的恒等式分别确定两个新系数。程序检验每次整数除法的余数为零。同一恒等式更新单项式所需的所有较低次幂。
+
+多项式 $w^JP$ 在指标 $J+b$ 处的值为 $c_b(2t)^{J+b}$。除以 $(2t)^{J+b}$ 即可精确恢复 $c_b$。于是 \eqref{p2:eq:certificate} 中的界都是有理数比较。
+
+\subsection{验证到指数八}
+取 $B=2^{16}$。由于 $t\le15$，有 $B\ge2^t$。下表给出精确检验的结果。最后两列给出向上舍入到六位小数的上界。
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$z$ & 多项式数 & 项数 & 最大 $J$ & 最大 $K$ & 最大 $L+F$ & 最大 $F/L$\\
+\midrule
+2 & 1 & 12 & 9 & 32 & .000016 & .085185\\
+3 & 4 & 48 & 19 & 32 & .003412 & .087875\\
+4 & 7 & 123 & 31 & 64 & .748594 & .552289\\
+5 & 16 & 350 & 52 & 96 & .391901 & .681869\\
+6 & 15 & 533 & 75 & 144 & .772605 & .753794\\
+7 & 36 & 1\,415 & 102 & 224 & .640532 & .787428\\
+8 & 35 & 1\,880 & 144 & 320 & .786454 & .777104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+该计算覆盖 \eqref{p2:eq:signatures} 中全部 $114$ 个签名。
+
+\begin{proof}[定理 \ref{p2:thm} 的证明]
+每个例外都满足 \eqref{p2:eq:order}。命题 \ref{p2:prop:large} 排除 $z\ge9$。当 $2\le z\le8$ 时，第 \ref{p2:sec:small} 节排除 $W\le2^{16}$ 的三角形，并把每个更大的三角形化归为 \eqref{p2:eq:signatures}。对这些签名中的每一个，已验证的不等式 \eqref{p2:eq:certificate} 与 $P$ 的整性矛盾。反过来，由毕达哥拉斯恒等式，$(2,2,2)$ 是解。
+\end{proof}

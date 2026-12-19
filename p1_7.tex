@@ -1,0 +1,254 @@
+\section{大指数与乘子中的素数}\label{sec:large}
+
+当 $k>1$ 时，我们把指数排序使 $e\le n$。现在把斜边放在短旗位置。来自乘子的损失现在依赖于
+$t^{m_0}$ 中各素数的指数（赋值）。令
+\[
+ A=E^e,\qquad B=c^z,\qquad C=-t^{m_0}r^n,\qquad \alpha=A/B .
+\]
+当 $k=1$ 且两个直角边指数都至少为三时，我们按各自幂的大小排列直角边，使 $s^e\le r^n$ 且
+$\alpha\le1/2$。此处考虑的其他所有情形中，$e<z$ 给出 $\alpha<c^{e-z}\le1/5$。因此
+\eqref{eq:global} 适用于 $M=c^z$。回忆当 $k=1$ 时取 $E=s$ 且 $t^{m_0}=1$。
+
+\begin{lemma}\label{lem:large}
+选择一行，使其满足 $z\ge u_0$ 与 $n\ge v_0$。沿用 \eqref{eq:table} 的记号，其斜率为
+$\beta=b_{u_0}$ 与 $\gamma=g_{v_0}$。
+\[
+\begin{array}{c|cc|cc}
+ &u_0&v_0&\beta&\gamma\\\hline
+ {\rm I}&8&7&.14958&.0605\\
+ {\rm II}&6&7&.14015&.0605\\
+ {\rm III}&5&6&.126&.05809
+\end{array}
+\]
+令 $L_e=\tau(1-e/3)_+$，并令
+\[
+ \mathcal T=\begin{cases}
+ 0&k=1,\\
+ (\gamma+\tau/2)\log t&k>1,\ m_0=1,\\
+ 2\gamma\log t&k>1,\ m_0\ge2 .
+ \end{cases}
+\]
+在第三行中，当 $k>1$ 且 $m_0\ge3$ 时可以取 $\mathcal T=(3\gamma/2)\log t$。则
+\begin{equation}\label{eq:large}
+ z(\beta+\gamma-1/6)\log c
+ <L_e\log E+\mathcal T+\mathcal F\bigl(\RD-\gamma\log(1-\alpha)\bigr).
+\end{equation}
+当 $2\mid r$ 时，可以从右端减去 $2\gamma\log2$。
+\end{lemma}
+\begin{proof}
+把每个 $G_p$ 与目标 $\beta v_p(B)+\gamma v_p(C)$ 比较。以权 $\log p$ 对这些目标求和，得到
+$(\beta+\gamma)z\log c+\gamma\log(1-\alpha)$。我们在 $3$ 处额外允许损失 $\tau/2$。
+
+对 $p\mid c$，取 $(m/u_0)U_{u_0}$，其中 $m=v_p(B)$。对 $p\mid r$，令 $m=v_p(C)$。当 $p\ge5$ 时使用
+$(m/v_0)V_{v_0}$。在 $3$ 处取 $(m-3)V_{v_0}/v_0$，因为接触阶界与一阶系数界分别为
+$(m-1)/2$ 与 $(m-3)/2$。这至多花费 $3\gamma<\tau/2$。在 $2$ 处有 $m\ge2v_0$。倍数
+$(m+2)V_{v_0}/v_0$ 需要接触阶 $1+m/2$ 以及一阶系数界
+$1+m/2-(m+2)/v_0\le m/2-1$。它节省 $2\gamma$。对 $p\mid E$，零权重至多花费
+$L_e v_p(E)$，此外 $3$ 处另有允许量。特别地，$2\mid E$ 蕴含 $4\mid E$ 且
+$G_2\ge1/41$。
+
+对 $p\mid t$，写 $m=m_0v_p(t)$。当 $p\ne3$ 且 $m=1$ 时，零权重相对于目标至多花费
+$\gamma+\tau/2$。当 $m\ge2$ 时使用 $(m-2)V_{v_0}/v_0$，它的两个要求都至多为
+$(m-2)/2$。损失至多为 $2\gamma$。当 $3\mid t$ 时，若 $m=1$，零权重至多花费
+$\gamma+\tau$；若 $m=2$，至多花费 $2\gamma+\tau/2$。当 $m\ge3$ 时，像 $3\mid r$ 那样取
+$(m-3)V_{v_0}/v_0$。扣除 $3$ 处的允许量后，这些损失都被 $\mathcal T$ 覆盖，因为
+$2\gamma\le\gamma+\tau/2$。
+
+对于第三行的加强断言，$p\mid t$ 时总有 $m\ge3$。在 $p\ne3$ 处把 $V_6$ 乘以
+\[
+ \min\{m/6,(m-2)/4\}\ge(m-3/2)/6.
+\]
+于是接触阶要求与一阶系数要求分别至多为 $m/2$ 与 $m/2-1$。每个素数的损失至多为
+$3\gamma/2$，而 $3$ 处的允许量在那里足够。由于
+$\sum_{p\mid t}\log p\le\log t$，这证明了改进后的界。所有其余素数贡献非负。求和并应用
+\eqref{eq:global}，即得 \eqref{eq:large}。
+\end{proof}
+
+\begin{proposition}\label{prop:large}
+下列情形都不可能：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $z\ge8$，且或者 $k>1$，或者 $k=1,e\le2$；
+\item $k=1$，两个直角边指数都至少为三且 $z\ge5$；
+\item $k>1$，$e\ge3$，$5\le z\le7$，但 $(e,z,n)=(3,6,7)$ 可能除外。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+在 (i) 中，$n>z$ 允许使用第 I 行。由于 $2\gamma$ 与 $\gamma+\tau/2$ 都小于
+$2\tau/3$，
+\[
+ L_e\log E+\mathcal T\le(2\tau/3)\log(tE)<(2\tau/3)\log c.
+\]
+当 $k>1$ 时，$E\le s/2$ 给出
+$\alpha<2^{-e}c^{e-z}\le2^{1-z}/5<1/125$。当 $k=1$ 时，$\alpha<c^{2-z}<1/125$。因此由
+\eqref{eq:root} 得
+\[
+ [(.21008-1/6)z-2\tau/3]\log c<\mathcal F(.2405)<.39871 .
+\]
+由引理 \ref{lem:box}，当 $8\le z\le24$ 时左端超过 $.45205$；当 $z\ge25$ 时由 $c\ge5$ 左端超过 $1.24955$。
+
+在 (ii) 中，$r^n\ge c^z/2>c^{z-1}$ 给出 $n\ge z$。若 $n=z=5$，则
+$c+r\mid s^2\mid c^5-r^5$，从而 $c+r\mid2r^5$，这与 $(c,r)=1$ 矛盾。因此 $n\ge6$。取第 III 行且
+$L_e=\mathcal T=0$。由于 $\alpha\le1/2$，$\RD<.313$，而 \eqref{eq:large} 给出
+\[
+ (.18409-1/6)z\log c<\mathcal F(.313)+.05809\log2<.51148 .
+\]
+在两个范围 $5\le z\le24$ 与 $z\ge25$ 中，左端分别超过 $1.02653$ 与 $.70104$。
+
+在 (iii) 中，$L_e=0$ 且 $\alpha<c^{-1}<2^{-17}$，故由 \eqref{eq:root}，\eqref{eq:large} 的右端小于
+$\mathcal T+\mathcal F(.2331)<\mathcal T+.39131$。对 $z=5$，有 $m_0=e(n-5)\ge3$。若
+$e=3$，则 $t^2\mid s$。若 $e=4$，则 $t^4r^n<c^5$，而由 $n\ge6$ 与 $r^2>c$ 得
+$r^n>c^3$。两种情形下都有 $t<\sqrt c$。使用第三行的加强界，得
+\[
+ .51316<[5(.18409-1/6)-.75\cdot.05809]\log c<.39131 .
+\]
+对 $z=6,7$ 且 $m_0\ge2$，使用第 II 行以及 $t<c$，得到
+\[
+ .97685<[6(.20065-1/6)-.121]\log c<.39131 .
+\]
+最后，$m_0=1$ 迫使 $e\mid z$ 且 $n=z+1$，只剩 $(3,6,7)$。这里以及第 \ref{sec:adj} 节中的全部数值比较都由
+\eqref{eq:log} 推出，并由 \file{verify_high.py} 复核。
+\end{proof}
+
+\section{签名 \texorpdfstring{$(3,6,7)$}{(3,6,7)}}\label{sec:exception}
+这里 $(e,z,n)=(3,6,7)$，$k=t>1$，$s=tE$，且 $E^3+tr^7=c^6$。引理 \ref{lem:large} 中的损失现在可能与增益同样大。我们先用该不等式界住 $E$，再构造一个过小的正整数。本节中 $S,T$ 表示下面的参数，与第 \ref{sec:low} 节中的平方根无关。
+
+\begin{lemma}\label{lem:E}
+把本原参数按两种定向书写如下。
+\[
+\begin{array}{c|ccc}
+s&M&S&T\\\hline
+ u^2-v^2&1&u&v\\
+ 2uv&2&u+v&u-v
+\end{array}
+\]
+且
+\[
+ c=(S^2+T^2)/M,\quad s=(S^2-T^2)/M,\quad r=2ST/M .
+\]
+则 $(S,T)=1$，$q=(T/S)^2<1/50$，$S>7T$，且
+\begin{equation}\label{eq:E}
+ E<d_* S^\mu,\qquad d_*=3/M,\quad \mu=121/200.
+\end{equation}
+\end{lemma}
+\begin{proof}
+由引理 \ref{lem:box}，这里 $c>2^{17}$，且 $\alpha=E^3/c^6<c^{-3}$。使用引理 \ref{lem:large} 的第 II 行，取
+$\eta=\tau/2+.0605$。对 $M=1$，我们在 $2$ 处节省 $\sigma_1=2\gamma=.121$。对 $M=2$，若
+$2\mid E$，则 $3v_2(E)\ge6$ 且 $G_2\ge1/3$。若 $2\mid t$，则因 $4\mid s$ 与 $(t,E)=1$ 有
+$m=v_2(t)\ge2$。零权重给出 $G_2\ge0$，相对于预算
+$(\eta-\gamma)m\ge\tau>1/3$ 有所节省。因此取 $\sigma_2=1/3$。我们有
+\begin{align*}
+ .2039\log c-\eta\log t
+ &< C_M=.2331-.371+(1/4+\tau/2)\log3-\sigma_M\log2,\\
+ C_1&<.30744,\qquad C_2<.16027 .
+\end{align*}
+由 $t<c/E$ 得
+$\eta\log E<C_M+(\eta-.2039)\log c<C_M+\eta(121/400)\log c$，其中最后一个不等式使用了
+$\eta(1-121/400)<.2039$。令 $q=(T/S)^2$。则 $2\sqrt q/(1+q)=r/c<c^{-1/7}<1/5$，因为
+$5^7<2^{17}$。先得 $q<.04$，再得 $q<(1.04/10)^2<.02$。于是 $S>7T$ 且
+$c<1.02S^2/M$。两个不等式
+\[
+ C_M<\eta\{\log(3/M)+(121/400)\log(M/1.02)\}
+\]
+由 \eqref{eq:log} 推出，其右端分别大于 $.31927$ 与 $.17799$。这证明了 \eqref{eq:E}。互素性由本原参数的奇偶性相反推出。
+\end{proof}
+
+\begin{proposition}\label{prop:exception}
+不存在 $k>1$ 且签名为 $(3,6,7)$ 的非标准解。
+\end{proposition}
+\begin{proof}
+消去 $t=s/E$ 得到
+\begin{equation}\label{eq:FM}
+ \begin{gathered}
+ F_M(S,T,E)=E(S^2+T^2)^6-K(S^2-T^2)(ST)^7-M^6E^4=0,\\
+ K=128/M^2 .
+ \end{gathered}
+\end{equation}
+令 $q=(T/S)^2$，并置
+\[
+ B_0=\frac{(1+q)^6}{1-q},\qquad
+ V=\frac{KT^7}{ES^3}=B_0-\frac{M^6E^3}{(1-q)S^{12}} .
+\]
+由于 $E<s<S^2/M$，有 $M^6E^3/S^{12}<8/S^6<q$。因此 $1<V<B_0<1.16$，而 \eqref{eq:E} 给出
+\begin{equation}\label{eq:Tbound}
+ T^7<C_* S^{721/200},\qquad C_*=\frac{1.16\cdot3}{MK}.
+\end{equation}
+
+\emph{一个符号可控的整数。}使用下面关于 $q$ 的多项式以及关于 $x$ 的 Laurent 多项式：
+\[
+\begin{aligned}
+ A_0(q)&=5057+28579q+65277q^2+74695q^3+41584q^4,\\
+ \mathcal R(q,x)&=\frac{3786q^7}{x^2}-\frac{989q^4+3026q^5}{x}
+        +A_0(q)\\
+ &\qquad -(5057-1763q)(1-q)x .
+\end{aligned}
+\]
+因子 $1-q$ 抵消了关于 $V$ 的线性项中的分母 $E$，因为 $(S^2-T^2)/E=Mt$。事实上，下式是整数：
+\begin{equation}\label{eq:aux367}
+\begin{aligned}
+ P&=\tfrac12K^2 S^8\mathcal R(q,V)\\
+  &=1893E^2-\tfrac K2 EST(989S^2+3026T^2)+\tfrac{K^2}2 S^8 A_0(q)\\
+  &\qquad-\tfrac{K^3}2 Mt\,ST^7(5057S^2-1763T^2).
+\end{aligned}
+\end{equation}
+这十个系数被选来在把 $V$ 换成 $B_0$ 时消去零次到八次的项。为验证这一抵消，展开
+\[
+\begin{aligned}
+ (1+q)^{12}\mathcal R(q,B_0)
+ &=3786q^7(1-q)^2-(989q^4+3026q^5)(1-q)(1+q)^6\\
+ &\quad +A_0(q)(1+q)^{12}-(5057-1763q)(1+q)^{18}=q^9H(q).
+\end{aligned}
+\]
+$H$ 的系数按升幂排列为
+\[
+ \begin{gathered}
+ 213068,\ 980346,\ 2443896,\ 3903857,\ 4290209,\ 3337125,\\
+ 1841971,\ 706471,\ 178713,\ 26677,\ 1763 .
+ \end{gathered}
+\]
+它们全为正，且 $H(1/50)<234000$。对 $1\le x\le B_0$，我们还有
+\[
+ 0<-\partial_x\mathcal R(q,x)<5200(1-q).
+\]
+事实上，除去 $(5057-1763q)(1-q)$ 后，该导数其余部分的绝对值至多为
+$989q^4+3026q^5+7572q^7<(1-q)/100$。因此 $\mathcal R(q,V)>\mathcal R(q,B_0)>0$。由中值定理、\eqref{eq:E} 和 \eqref{eq:Tbound}，
+\[
+\begin{aligned}
+ 0<P&<\tfrac{K^2}2\left(240000\,T^{18}/S^{10}
+                        +5200 M^6 E^3/S^4\right)\\
+ &<\tfrac{K^2}2\left(240000\,C_*^{18/7} S^{-73/100}
+                  +5200\cdot27 M^3 S^{-437/200}\right).
+\end{aligned}
+\]
+在 $S=2^{24}$ 时，对 $M=1,2$ 两个值，包括因子 $K^2/2$ 在内的两个加项分别小于 $.99$ 与 $.001$。这些比较可通过分别取 $700$ 次幂与 $200$ 次幂得到。两个加项都递减，而 $P\ge1$。因此
+$S<2^{24}$，并且
+\[
+ T<3500,\qquad E<71000 .
+\]
+事实上，对 $M$ 的两个值，这些界由 \eqref{eq:Tbound}、\eqref{eq:E} 以及
+\[
+ C_*^{200}(2^{24})^{721}<3500^{1400},\qquad
+ (3/M)^{200}(2^{24})^{121}<71000^{200}
+\]
+推出。
+
+\emph{有限计算。}对 $M=1$ 要求 $E$ 为奇数，对 $M=2$ 要求 $T$ 为奇数。对每个奇素数
+$p\le193$，仅当存在模 $p$ 的 $S$ 满足
+\[
+ F_M(S,T,E)\equiv0,\quad (S,T)\not\equiv(0,0),\quad
+ E\equiv0\ \Longrightarrow\ S^2\equiv T^2 \pmod p
+\]
+时才保留数对 $(T,E)$。由 \eqref{eq:FM}、互素性以及 $E\mid S^2-T^2$，这三个条件都是必要的。由于
+$F_M(aS,aT,a^4E)=a^{16}F_M(S,T,E)$，只需对 $T=0,1$ 枚举模 $p$ 的 $S,E$。对每个非零剩余类
+$T$，把 $T=1$ 处允许的 $E$ 剩余类乘以 $T^4$。对所有素数取这些条件的交，并允许每个素数处使用不同的见证
+$S$。在所给范围内存活的$(T,E)$正整数对数目为
+\[
+\begin{array}{c|rrr|c}
+\toprule
+ M&p\le97&p\le157&p\le193&\text{最终 }(T,E)\\\midrule
+ 1&4796&12&1&(1,1)\\
+ 2&4953&14&1&(1,1)\\\bottomrule
+\end{array}
+\]
+对 $T=E=1$，不等式 $1<V=K/S^3$ 蕴含 $S^3<K\le128$，这与 $S>7T$ 矛盾。上述展开、界与筛法由
+\file{verify367.py} 复核。
+\end{proof}

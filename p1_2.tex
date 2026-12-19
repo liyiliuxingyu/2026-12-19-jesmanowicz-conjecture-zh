@@ -1,0 +1,158 @@
+\section{用整数逼近处理小指数}\label{sec:low}
+
+我们按 $(e,z,n)$ 的顺序书写签名，斜边指数居中。下述命题同时处理两条直角边的两种次序。
+
+\begin{proposition}\label{prop:low}
+对每个 $k\ge1$，下列两种范围内都不存在解：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $e\in\{1,2\}$，$3\le z\le6$，$z+2\le n<2z$ 且 $(n,z)=1$；
+\item $e=1$，$3\le z\le5$ 且 $n=z+1$。
+\end{enumerate}
+\end{proposition}
+
+我们还将排除 $(2,4,5)$。首先记录一个在第 \ref{sec:adj} 节中还会用到的整除性质。
+
+\begin{lemma}\label{lem:square}
+设 $k>1$，$e\le2$ 且 $n=z+1$。当 $z$ 为偶数时令 $w=r$，当 $z$ 为奇数时令 $w=c$。则
+\[
+ E^2\mid kw-1\quad(e=2),\qquad
+ E^2\mid kw-1+ks\quad(e=1).
+\]
+\end{lemma}
+\begin{proof}
+由引理 \ref{lem:order}，$E^e+kr^{z+1}=c^z$。利用 $r^2\equiv c^2\pmod{E^2}$ 得 $E^e+(kw-1)w^z\equiv0\pmod{E^2}$。由于 $(E,w)=1$，这证明了第一个断言。对 $e=1$，先推出 $kw\equiv1\pmod E$。把模 $E^2$ 的同余式乘以 $k^z$，再利用 $Ek^z=ks$ 以及 $(kw-1)(kw)^z\equiv kw-1\pmod{E^2}$。
+\end{proof}
+
+\subsection{逼近}
+本节始终记
+\[
+ \begin{gathered}
+ X=kc,\quad Y=kr,\quad Z=ks,\quad D=c-s,\\
+ U=X+Z=S^2,\quad N=X-Z=T^2=kD,\\
+ q=N/U,\qquad h=2z-n,\qquad K=2^z,\qquad F=(1+q)^z .
+ \end{gathered}
+\]
+取正平方根。特别地，$ST=Y$，$U\ge8$，$N\ge1$，且 $U,N,Y$ 都是被 $k$ 整除的整数。回忆 $c\equiv1\pmod4$，并且
+\[
+ D=(u-v)^2\quad(s\text{ 为偶数}),\qquad
+ D=2v^2\quad(s\text{ 为奇数}).
+\]
+把 $X=(U+N)/2$、$Z=(U-N)/2$ 代入 $Z^e+Y^n=X^z$，得到
+\begin{equation}\label{eq:lowV}
+ V=\frac{KT^n}{S^h}=F-\delta,\qquad
+ \delta=\frac{2^{z-e}(1-q)^e}{U^{z-e}} .
+\end{equation}
+在本文考虑的情形中 $z\ge3$ 且 $e\le2$，故
+$\delta/q<2^{z-e}/(NU^{z-e-1})\le2<z$。于是
+\begin{equation}\label{eq:ST}
+ 1<V<F<K,\qquad
+ N^{n/h}<(K/F)^{2/h}N^{n/h}<U<K^{2/h}N^{n/h}.
+\end{equation}
+每次缩小 $q$ 的上界，对 $U$ 的下界就得到改进。下文所有有限小数均表示有理数。
+
+当 $h=1,2$ 时，把二项展开截断到 $h-1$ 次所产生误差的平方为整数。这个误差的符号与其大小同样重要。
+
+\begin{lemma}\label{lem:lowgap}
+在命题 \ref{prop:low} 的范围 \textup{(i)} 中，不存在 $h\le2$ 的解。
+\end{lemma}
+\begin{proof}
+此时 $(z,n)$ 是 $(3,5),(4,7),(5,8),(5,9),(6,11)$ 之一。若 $N=1$，由 $U\ge8$ 得 $q\le1/8$；否则由 $n/h\ge4$ 及 \eqref{eq:ST} 亦得 $q\le1/8$。定义
+\[
+ C=\sum_{j=h}^z\binom zj q^{j-h},\qquad
+ P=S^h\sum_{j=0}^{h-1}\binom zj q^j-KT^n .
+\]
+当 $h=1$ 时，$(S-KT^n)^2$ 中的交叉项为整数，因为 $n$ 为奇数且 $ST=Y$。当 $h=2$ 时，$P=U+zN-KT^n$ 本身即为整数。另一方面，有
+\[
+ \delta/q^h<2^{z-e}U^{h-(z-e)}/N^h\le2<C .
+\]
+其中 $h=2$ 只在 $z=5$ 时出现。由此
+\[
+ 0<-P=S^h(q^hC-\delta)<\frac{CV}{K}T^{2h-n}<1 .
+\]
+事实上，$T\ge1$ 且 $n>2h$。当 $h=1$ 时，$C\le z(1+q)^{z-1}$，且对 $3\le z\le6$ 有 $CV\le z(9/8)^{2z-1}<2^z$。当 $h=2$ 时，$C=10+10q+5q^2+q^3<12$，且 $V<(9/8)^5<2$。这与 $P^2\in\Z$ 矛盾。
+\end{proof}
+
+\subsection{第二次抵消}
+当 $h=3$ 时，二项展开的前两项产生一个误差，可以通过乘以 $KT^{n-4}$ 来约化。记
+\[
+ C=\frac{F-1-zq}{q^2},\quad a=\binom z2,\quad
+ b=za+\binom z3,\quad FC=a+bq+q^2H .
+\]
+恒等式 $KT^{n-4}S^3 q^2=UV$ 给出
+\begin{equation}\label{eq:lowP}
+ \begin{aligned}
+ P&=KT^{n-4}(S^3+zST^2-KT^n)+aU+bN\\
+  &=-\frac{N^2}U H+\delta(UC+KT^{n-4}S^3).
+ \end{aligned}
+\end{equation}
+事实上，第一行中的乘积等于 $-UVC+\delta KT^{n-4}S^3$。当 $z=4,5$ 时，第一行是 $k$ 的倍数，因为此时分别有 $n=5,7$，且 $U,N,Y\in k\Z$。又由于 $16\mid K$，它还给出
+\begin{equation}\label{eq:lowmod}
+ P/k\equiv 2ac+(b-a)D\pmod{16}.
+\end{equation}
+
+\begin{lemma}\label{lem:low57}
+签名 $(1,5,7)$ 与 $(2,5,7)$ 都不可能。
+\end{lemma}
+\begin{proof}
+若 $N=1$，则 $k=D=1$ 且 $u-v=1$。由 \eqref{eq:ST}，$8\le U=(u+v)^2<11$，给出 $(s,r,c)=(4,3,5)$。但 $4^e+3^7<5^5$。于是取 $N\ge2$。从 $q<N^{-4/3}<.4$ 出发，依次把上界 $.4,.14,.067$ 代入 \eqref{eq:ST}，分别得到 $U/N^{7/3}>3,6,8$。特别地，$q<.05$。现在 $a=10$，$b=60$，且
+\[
+ \begin{aligned}
+ C&=10+10q+5q^2+q^3<11,\\
+ H&=155+226q+205q^2+120q^3+45q^4+10q^5+q^6<168.
+ \end{aligned}
+\]
+由于 $\delta\le8/U^3$，\eqref{eq:lowP} 中正项除以 $N^2/U$ 后至多为
+\[
+ \frac{8C}{UN^2}+\frac{256}{\sqrt{UN}}<155,
+\]
+这里用到了 $U>8N^{7/3}>40$。因此 $0<-P<21/N^{1/3}$。由 \eqref{eq:lowmod}，$-P/k\equiv-20c-50D\pmod{16}$。于是
+\[
+\begin{array}{lcr}
+\toprule
+\text{条件}&D\bmod 8&-P/k\text{ 的下界}\\\midrule
+ s\text{ 为偶数}&1&10\\
+ s\text{ 为奇数},\ v\text{ 为偶数}&0&12\\
+ s\text{ 为奇数},\ v\text{ 为奇数}&2&8\\\bottomrule
+\end{array}
+\]
+若 $k\ge2$ 且 $N\ge3$，则 $-P<15<8k$。若 $k\ge2$ 且 $N=2$，则 $D=1$，给出 $-P\ge20>21/2^{1/3}$。两者均不可能。
+
+当 $k=1$ 时，$D=2$ 会给出 $v=1$、$u$ 为偶数，以及 $40<U=2u^2<51$，不可能。剩余情形有 $N=D\ge8$，故 $q<1/(8N^{4/3})<.01$。这给出 $U>9.6N^{7/3}$ 及 $H<158$，从而 $-P<16.5/N^{1/3}$。在前两行中这小于 $10$，在最后一行中由于那里 $N\ge18$，这小于 $8$。
+\end{proof}
+
+对于其余签名有 $n=z+1$，故由引理 \ref{lem:primitive} 知 $k>1$。两个四次幂情形都使用
+\begin{equation}\label{eq:low4}
+ (16/F)^{2/3}N^{5/3}<U<6.4N^{5/3},
+\end{equation}
+它由 $z=4$ 时的 \eqref{eq:ST} 推出。
+
+\begin{lemma}\label{lem:low245}
+签名 $(2,4,5)$ 不可能。
+\end{lemma}
+\begin{proof}
+此时 $s=kE$，且 $E^2+kr^5=c^4$。若 $k$ 为偶数，则 $E,r$ 为奇数，故模 $8$ 约化得 $8\mid k$。若 $k$ 为奇数，$D=1$ 会推出 $4\mid E$ 以及 $4k\le s<U/(2k)<3.2k^{2/3}$，矛盾。因此 $N\ge6$。从 \eqref{eq:low4} 中 $q<N^{-2/3}<1/3$ 出发，先得 $U>2N^{5/3}$，再得 $q<1/6$、$U>4N^{5/3}$ 及 $q<1/12$。
+
+由引理 \ref{lem:square}，$j=(kr-1)/E^2$ 是正整数。由于 $jr^4=(c^4-r^4-E^2)/E^2=k^2(c^2+r^2)-1$，有
+\begin{equation}\label{eq:lowj}
+ jD^2<k^2\left(\frac{(1+q)^2}{4}+q\right)<\frac25 k^2 .
+\end{equation}
+在 \eqref{eq:lowP} 中，$a=6$，$b=28$，且
+\[
+ C=6+4q+q^2<11,\qquad H=53+52q+28q^2+8q^3+q^4<58.
+\]
+利用 $\delta<4/U^2$ 及 $S^3<16T^5$，正项除以 $N^2/U$ 后小于
+\[
+ \frac{4C}{N^2}+\frac{64S}{T^3}<
+ \frac{44}{36}+64(16/36)^{1/3}<53.
+\]
+因此 $B=-P/k$ 是正整数，满足
+\[
+ B<\frac{58N^2}{kU}<14.5(D/k^2)^{1/3},\qquad
+ B\equiv-12c-22D\pmod{16}.
+\]
+当 $s$ 为偶数时，$D\equiv1\pmod8$ 给出 $B\ge14$，而 \eqref{eq:lowj} 给出
+\[
+ B<14.5/(5/2)^{1/3}<14 .
+\]
+当 $s$ 为奇数时，$4\mid r$ 且 $E$ 为奇数，故 $j\equiv3\pmod4$ 且 $k^2>7D^2$。若 $v$ 为奇数，$D\equiv2\pmod8$ 给出 $8\le B<14.5/14^{1/3}<8$。若 $v$ 为偶数，$8\mid D$ 给出 $4\le B<14.5/56^{1/3}<4$。
+\end{proof}

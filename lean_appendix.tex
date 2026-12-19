@@ -1,0 +1,260 @@
+\chapter{Lean 形式化代码摘录}\label{app:lean}
+
+本附录的 Lean 代码均摘录自 OpenAI 的 Lean 开发 \cite{OAI}。该开发位于仓库 \texttt{openai/math}，固定提交为 \texttt{d8a83e95\allowbreak f2784780\allowbreak 115951f4\allowbreak e26343f0\allowbreak de305676}，文件位于目录 \texttt{lean/OAI/NumberTheory/Beal} 下。摘录时只把注释翻译或补充为中文（以 \texttt{--} 或 \texttt{/-- ... -/} 标出），声明与证明文本未作改动；各段均为节选，主要省略处在代码中以中文注释注明。
+
+各段代码与正文的对应关系如下：
+\begin{itemize}
+  \item \texttt{Jets.lean} 给出第~\ref{p2:sec:estimate}~节所用的 jet 定义。
+  \item \texttt{Cyclic/FiberLocal.lean} 给出引理~\ref{p2:lem:fiber} 中 \texttt{Fiber.Valid}、\texttt{Fiber.Pays} 和 \texttt{Fiber.Input} 的定义。
+  \item \texttt{Cyclic/FiberGlobal.lean} 给出引理~\ref{p2:lem:fiber} 所用的 \texttt{Fiber.bound}。
+  \item \texttt{Cyclic/FiberNumbers.lean} 给出常数 $3.002$ 的来源 \texttt{six.expense 1}。
+  \item \texttt{SpectralBound/Inequality.lean} 给出 \texttt{Global Shape.Local} 所依赖的 \texttt{Spectral.inequality}；在 \texttt{Main.lean} 中，它与 \texttt{localBridge} 一起通过 \texttt{global\_of\_spectral} 推出 \texttt{Global Shape.Local}。
+\end{itemize}
+
+需要强调，如原文第~\ref{p2:sec:reproduce}~节“Scope of verification”所述，上述 Lean 声明只涉及第~\ref{p2:sec:estimate}~节与第~\ref{p2:sec:direct}~节所引用的外部循环不等式；本文方程的特殊化以及文中给出的计算性证明并未在 Lean 中形式化。本文的有限计算与多项式证书由随附的 Python 程序验证，见第~\ref{p2:sec:reproduce}~节。
+
+\section{Jet 的定义（\texttt{Jets.lean}）}
+
+在 \texttt{Jets.lean} 中，\texttt{Jet} 是定义在 \texttt{PadicAlgCl p} 上的近似导子：加法误差被 $\max\{\|x\|,\|y\|\}$ 控制，乘法误差被 $\|x\|\|y\|$ 控制，这正是正文第~\ref{p2:sec:estimate}~节所引用的 jet 定义。\texttt{JBound} 与 \texttt{JExact} 分别记录通常赋值仅有下界与取精确值时的 jet 估计；后文的 \texttt{Fiber.Pays} 与 \texttt{Fiber.Input} 只直接使用 \texttt{JExact}（\texttt{JBound} 用于 \texttt{Cyclic/Local.lean} 等文件）。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace OAI.NumberTheory.Beal
+
+variable (p : ℕ) [Fact p.Prime]
+
+/-- 近似导子：加法误差由 max ‖x‖ ‖y‖ 控制，乘法误差由 ‖x‖ * ‖y‖ 控制。 -/
+structure Jet where
+  D : PadicAlgCl p → ℂ_[p]
+  add (x y : PadicAlgCl p) : ‖D (x + y) - D x - D y‖ ≤ max ‖x‖ ‖y‖
+  mul (x y : PadicAlgCl p) : ‖D (x * y) - x * D y - y * D x‖ ≤ ‖x‖ * ‖y‖
+
+/-- 通常赋值有下界，以素数 p 为单位。 -/
+def VBound {E : Type*} [Norm E] (x : E) (c : ℝ) : Prop := ‖x‖ ≤ (p : ℝ) ^ (-c)
+
+/-- 通常赋值恰好等于给定值，以素数 p 为单位。 -/
+def VExact {E : Type*} [Norm E] (x : E) (c : ℝ) : Prop := ‖x‖ = (p : ℝ) ^ (-c)
+
+variable {p}
+
+/-- Jet 估计：x 的赋值有界，且对每个 jet j，j.D x 的赋值被 d 控制。 -/
+structure JBound (x : PadicAlgCl p) (c d : ℝ) : Prop where
+  val : VBound p x c
+  der (j : Jet p) : VBound p (j.D x) d
+
+/-- 通常赋值取精确值时的 Jet 估计。 -/
+structure JExact (x : PadicAlgCl p) (c d : ℝ) : Prop where
+  val : VExact p x c
+  der (j : Jet p) : VBound p (j.D x) d
+
+end OAI.NumberTheory.Beal
+\end{lstlisting}
+
+\section{纤维类型与 \texttt{Valid}（\texttt{Cyclic/FiberLocal.lean}）}
+
+三种纤维对应次数 $3,4,6$。\texttt{Fiber.Valid} 把正文引理~\ref{p2:lem:fiber} 中的数值参数（赋值阈值 $M$ 与增益斜率 $j$）的约束集中为结构体；下面同时列出它所用的 \texttt{s}、\texttt{k}、\texttt{d}、\texttt{q}、\texttt{minM}、\texttt{cap}、\texttt{unitGain} 等定义。对 \texttt{Fiber.six}，\texttt{Valid} 的三条字段正是引理中关于 $M$ 与 $j$ 的全部数值要求。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace OAI.NumberTheory.Beal.Cyclic
+
+-- 三种纤维，分别对应次数 3、4、6。
+inductive Fiber
+  | three | four | six
+deriving DecidableEq
+
+namespace Fiber
+
+/-- 关联的基形：four 对应 square，其余对应 hex。 -/
+def s (F : Fiber) : Shape := if F = four then .square else .hex
+
+/-- 指数 k：three 时为 1，其余为 2。 -/
+def k (F : Fiber) : ℕ := if F = three then 1 else 2
+
+/-- 次数 d = k * n（以实数计）。 -/
+def d (F : Fiber) : ℝ := (F.k : ℝ) * (F.s.n : ℝ)
+
+/-- 参数 q。 -/
+def q : Fiber → ℝ
+  | .three => 15/8
+  | .four => 21/8
+  | .six => 31/8
+
+lemma k_pos (F : Fiber) : 0 < F.k := by unfold k; split <;> decide
+
+lemma d_pos (F : Fiber) : 0 < F.d := by cases F <;> simp [d, s, k, n]
+
+lemma one_lt_q (F : Fiber) : 1 < F.q := by cases F <;> norm_num [q]
+
+/-- 基线损失。 -/
+def loss (F : Fiber) (p : ℕ) : ℝ :=
+  F.s.vd p + if F = six ∧ p = 2 then 1 else 0
+
+/-- 第二个根是否也看到短旗（short flag）？ -/
+def same (F : Fiber) : Bool := decide (F = three)
+
+/-- 最小赋值阈值。 -/
+def minM (F : Fiber) : ℝ := if F = four then 4 else 3
+
+/-- 增益斜率的系数上界。 -/
+def cap : Fiber → ℝ
+  | .three => 1
+  | .four => 5/6
+  | .six => 2/3
+
+/-- 单位增益。 -/
+def unitGain (F : Fiber) (M : ℝ) (short : Bool) : ℝ :=
+  score F.q (F.s.weightLog short) 1 ((M-1)/M)
+
+/-- 数值判据 Valid：对赋值阈值 M 与增益斜率 j 的约束。 -/
+structure Valid (F : Fiber) (M j : ℝ) : Prop where
+  lower : F.minM ≤ M
+  capped : j ≤ F.cap * ((M-1)/M)
+  tame : 2 * j ≤ F.unitGain M true + F.unitGain M F.same
+
+-- （源码此处继续给出 mate、Pays、Input 等定义，下面另段摘录。）
+end Fiber
+end OAI.NumberTheory.Beal.Cyclic
+\end{lstlisting}
+
+\section{局部条件 \texttt{Pays} 与 \texttt{Input}（\texttt{Cyclic/FiberLocal.lean}）}
+
+\texttt{Pays F X x tax} 表示 $X$ 的赋值为 $x\ge 0$（以 $p$ 为单位），且其相对 jet 损失至多 $1$、同时至多 $\mathrm{tax}+x/d$；这正是引理~\ref{p2:lem:fiber} 的条件 (1)。\texttt{Input} 把 $X$ 与 $Y$ 的局部支付、互素条件 $\min\{x,y\}=0$、差值 $X-Y$ 的赋值与 jet 条件以及增益下界 $g\le jt-\mathrm{tax}$ 打包在一起，对应引理中的条件 (2) 与局部增益假设；\texttt{Input.padMin} 进一步给出后续证明所需的 $\mathrm{padMin}=0$。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+section
+variable {p : ℕ} [Fact p.Prime]
+
+/-- X 的赋值 x ≥ 0；它的相对 jet 损失至多 1，同时至多 tax + x / d。 -/
+structure Pays (F : Fiber) (X : PadicAlgCl p) (x tax : ℝ) : Prop where
+  nonneg : 0 ≤ x
+  one : JExact X x (x - 1)
+  rebate : JExact X x (x - (tax + x / F.d))
+
+variable {F : Fiber} {M j : ℝ} {X Y : PadicAlgCl p} {x g : ℝ}
+
+lemma Pays.neg {c : ℝ} (h : F.Pays X x c) : F.Pays (-X) x c :=
+  ⟨h.nonneg, h.one.neg, h.rebate.neg⟩
+
+lemma Pays.mono {c₁ c₂ : ℝ} (h : F.Pays X x c₁) (le : c₁ ≤ c₂) : F.Pays X x c₂ :=
+  ⟨h.nonneg, h.one, h.rebate.mono (by gcongr)⟩
+
+/-- 局部输入数据：增益 g，尚未扣除基线损失。 -/
+inductive Input (F : Fiber) (M j : ℝ) (X Y : PadicAlgCl p) (g : ℝ) : Prop where
+  | mk {t x y tax : ℝ}
+      (hx : F.Pays X x tax) (hy : F.Pays Y y tax) (cop : min x y = 0)
+      (ht : JExact (X - Y) t (t - 1)) (hm : t = 0 ∨ M ≤ t)
+      (nonneg : 0 ≤ tax) (le : g ≤ j * t - tax)
+
+lemma Input.padMin (h : F.Input M j X Y g) {a b : PadicAlgCl p}
+    (ha : a ^ F.k = X) (hb : b ^ F.k = Y) :
+    F.s.padMin a b = 0 := by
+  subst X Y
+  obtain ⟨hx,hy,cop,-,-,-,-⟩ := h
+  have vx := hx.one.val.of_pow F.k_pos.ne'
+  have vy := hy.one.val.of_pow F.k_pos.ne'
+  rw [Shape.padMin, vx.padVal, vy.padVal, min_div_div_right (Nat.cast_nonneg _)]
+  rw [cop, zero_div, mul_zero]
+
+end
+\end{lstlisting}
+
+\section{全局求和定理 \texttt{Fiber.bound}（\texttt{Cyclic/FiberGlobal.lean}）}
+
+定理 \texttt{Fiber.bound} 对一个 Galois 稳定的比值族 $X_i/Y_i$ 在所有素数上的输入增益求和作出界，其中 \texttt{Global Shape.Local} 是全局循环不等式，\texttt{F.Valid} 与 \texttt{F.Input} 提供局部数值与局部输入。引理~\ref{p2:lem:fiber} 的证明取单点指标集、\texttt{Fiber.six} 以及 $(A,-B)$，其中 \texttt{arch} 的值为 $\log(A^{1/3}+B^{1/3})$；此时结论中的 \texttt{expense} 项为 \texttt{six.expense 1}，即由本定理得到引理结论。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace OAI.NumberTheory.Beal.Cyclic.Fiber
+
+open Real
+
+variable {F : Fiber} {M j : ℝ}
+
+/-- 所有素数上的基线损失之和。 -/
+def totalLoss : Fiber → ℝ
+  | .three => log 3 / 2
+  | .four => log 2
+  | .six => log 3 / 2 + log 2
+
+-- 指标集大小为 count 时的总支出。
+def expense (F : Fiber) (count : ℕ) : ℝ :=
+  F.s.delta + max 0 (log (F.d * count) + budget F.q) + F.totalLoss
+
+variable {ι : Type}
+
+/-- 比值族避免退化，且对 Galois 作用稳定。 -/
+structure Family (F : Fiber) (X Y : ι → Qbar) : Prop where
+  x : ∀ i, X i ≠ 0
+  y : ∀ i, Y i ≠ 0
+  xy : ∀ i, X i ≠ Y i
+  opp : F = three → ∀ i, X i ≠ -Y i
+  map : ∀ (σ : Qbar →+* Qbar) i, ∃ j, σ (X i / Y i) = X j / Y j
+
+variable {X Y : ι → Qbar}
+
+-- （略去 OK、Family.avoids、envelope、arch_pow、Roots、localPair 等辅助定义与引理。）
+
+/-- 阿基米德因子：log(‖x‖^(2/d) + ‖y‖^(2/d))。 -/
+def arch (F : Fiber) (x y : ℂ) : ℝ :=
+  log (‖x‖ ^ (2 / F.d) + ‖y‖ ^ (2 / F.d))
+
+-- （略去 arch 之后的辅助引理，直接摘录主定理的陈述；证明见源码第 153--187 行。）
+
+/-- 对所有素数的输入增益之和作界。 -/
+theorem bound [Fintype ι] [Nonempty ι]
+    (global : Global Shape.Local) (h : F.Valid M j) (fam : F.Family X Y)
+    {A G : ℝ} {g : Nat.Primes → ℝ} (sum : HasPrimeSum g G)
+    (big : 9 ≤ A)
+    (atInfinity : ∀ (σ : Qbar →+* ℂ) i, F.arch (σ (X i)) (σ (Y i)) ≤ A)
+    (atFinite : ∀ (p : Nat.Primes) (σ : Qbar →+* PadicAlgCl p.val),
+      ∃ u : ι → ℝ, (∀ i, F.Input M j (σ (X i)) (σ (Y i)) (u i)) ∧
+        Fintype.card ι * g p ≤ ∑ i, u i) :
+    G ≤ A + F.expense (Fintype.card ι) := by
+  -- （证明从略：源码利用 roots、Family 与 Global 完成配对与求和，见第 153--187 行。）
+end OAI.NumberTheory.Beal.Cyclic.Fiber
+\end{lstlisting}
+
+\section{数值界 \texttt{expense\_six}（\texttt{Cyclic/FiberNumbers.lean}）}
+
+\texttt{expense\_six} 断言 \texttt{six.expense 1} $\le 3.002$，这正是正文引理~\ref{p2:lem:fiber} 与命题~\ref{p2:prop:height} 中出现的常数 $3.002$。其证明展开 \texttt{expense} 等定义后用 \texttt{beal\_num} 完成有理数值验证；紧随其后的 \texttt{valid\_six} 验证 \texttt{six.Valid 3 0.40026}。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace OAI.NumberTheory.Beal.Cyclic.Fiber
+
+open Shape
+
+-- 数值验证：次数 6 的纤维支出至多 3.002，即正文中的常数。
+lemma expense_six : six.expense 1 ≤ 3.002 := by
+  simp [expense, s, delta, e, d, k, n, budget, q, totalLoss]
+  beal_num
+
+-- 同一组数值计算验证 six 满足 Valid 3 0.40026。
+lemma valid_six : six.Valid 3 0.40026 := by
+  constructor <;> simp [unitGain, q, minM, s, score, weightLog, same, cap] <;> beal_num
+
+end OAI.NumberTheory.Beal.Cyclic.Fiber
+\end{lstlisting}
+
+\section{\texttt{Spectral.inequality}（\texttt{SpectralBound/Inequality.lean}）}
+
+在 \texttt{Main.lean} 中，\texttt{global\_of\_spectral} 将 \texttt{Spectral.inequality} 与 \texttt{localBridge} 合成为 \texttt{Global Shape.Local}，而后者正是 \texttt{Fiber.bound} 所需的全局假设；引理~\ref{p2:lem:fiber} 的证明也按这一路线引用它们。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+set_option autoImplicit false
+namespace OAI.NumberTheory.Beal.Spectral
+
+/-- 谱不等式：由各模块的存在性与估计组合得到。 -/
+public theorem inequality : SpectralInequality := by
+  intro K _ _ _ _ s
+  -- 取出各模块给出的存在性与估计。
+  have := Cone.costs
+  have := bose
+  have := univBose
+  have := profiles
+  have := Degree.penaltyTheory
+  obtain ⟨P⟩ := WindowPrice.from_inputs Gauss.existence WindowPrice.sensorFormula K
+  have := Jets.jets K
+  -- 源估计结合中性替换与标定，得到最终的谱不等式。
+  have h := SpectralBound.source P s (NeutralSubstitution.rule PrimeEstimate.result P s)
+  exact SpectralBound.bound PrimeEstimate.result h (Calibration.calibrate s P)
+
+end OAI.NumberTheory.Beal.Spectral
+\end{lstlisting}

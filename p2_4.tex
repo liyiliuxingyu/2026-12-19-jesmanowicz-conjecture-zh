@@ -1,0 +1,122 @@
+\section[高度论证的直接检验（原论文附录 A）]{高度论证的直接检验（原论文附录 A）}\label{p2:sec:direct}
+
+我们由底层的循环不等式直接导出命题 \ref{p2:prop:height} 在这里所需的特例。局部检验解释了系数
+$11/24$ 与 $5/6$。我们使用额外条件 $\gcd(C,6)=1$；对 $C=c^z$ 它自动成立，因为本原斜边为奇数，而两个平方之和若被 $3$ 整除，则两个加项都被 $3$ 整除。
+
+\noindent\textbf{输入的形式。}与引理 \ref{p2:lem:fiber} 一样，在六边形形状、本原三次单位根与参数
+$q=31/8$ 下，应用 \cite{OAI} 的 \src{Cyclic/Global}{Global Shape.Local}。置
+\[
+    a=\sqrt A,\qquad b=\sqrt{-B},\qquad r=a/b,\qquad
+    \mathcal R=\{r,-r,r^{-1},-r^{-1}\}.
+\]
+取两个数对 $(a,b),(-a,b)$。集合 $\mathcal R$ 在共轭与求逆下不变，并且避开
+$0,1,-1$，因为 $r^2=-A/B<0$。在每个复嵌入中，阿基米德表达式为
+$\log(|a|^{2/3}+|b|^{2/3})=\log(A^{1/3}+B^{1/3})$。在每个有限位，由互素性有
+$\min(v_p(a),v_p(b))=0$，因此函数 \lean{cap} 在所有素数处都可以取零。
+
+对这些数据，循环不等式给出
+\begin{equation}\label{p2:eq:direct}
+ \sum_p G_p\log p\le H_\infty+\tfrac12\log3+
+       \max\{0,\log6+\mathcal B(q)\}
+\end{equation}
+只要 $G$ 有限支撑，并且在每个 $p$ 进嵌入中 $G_p$ 被 $r,-r$ 的容许增益的平均从上方界住。这里
+$H_\infty=H_\infty(A,B)$ 如第 \ref{p2:sec:estimate} 节，$\log6$ 界住 $\log(3|\mathcal R|/2)$，且
+\[
+ \mathcal B(q)=2\log q+
+ 2\left(\frac{q}{q-1}\log q-\log(q-1)\right)-4.83.
+\]
+我们需要的两个容许性检验是 \src{Cyclic/Local}{Shape.Local} 的如下特殊化。导数估计针对第
+\ref{p2:sec:estimate} 节中的每个射流。写 $\delta_p=v_p(3)/2$。
+
+\noindent\textbf{检验 1。}对 $x=\pm r$，令 $m=v_p(x)$，并设 $D\ge0$ 满足
+$v_p(\partial x)\ge m-D$。则可以使用增益
+\[
+                  -\delta_p+\min(0,|m|/3-D).
+\]
+
+\noindent\textbf{检验 2。}设 $p>3$，$\varepsilon=\pm1$，$v_p(x-\varepsilon)\ge h>0$ 且
+$v_p(\partial(x-\varepsilon))\ge h-1$。对 $0\le d\le h-1$，可以使用
+\[
+ \frac{2}{q-1}\left(\lambda_\varepsilon\sqrt{q\,d(2h-d)}-h\right),
+ \qquad
+ \lambda_+=(3/4)^{1/8},\quad \lambda_-=12^{-1/8}.
+\]
+这里权重之后 \lean{score} 的两个自变量是 $h,d$。
+
+\noindent\textbf{检验的求值。}保持 $\tau_p=(5/6)v_p(E)$ 与 $j=11/24$。我们断言可以取
+\[
+     G_p=jv_p(C)-\tau_p-v_p(2)-\delta_p .
+\]
+对固定素数及任意射流 $\partial$，当 $x\ne0$ 时置 $\ell(x)=\partial x/x$。乘积法则给出
+\[
+           |\ell(xy)-\ell(x)-\ell(y)|_p\le1.
+\]
+特别地，同一估计也控制商，只需写 $x=(x/y)y$。
+
+先设 $p\nmid C$。令 $u=v_p(A)$，$v=v_p(B)$。第 \ref{p2:sec:estimate} 节中的整数估计给出
+\[
+ v_p(\ell(A))\ge-\tau_p-u/6,\qquad
+ v_p(\ell(-B))\ge-\tau_p-v/6.
+\]
+对 $x=\pm r$，使用 $x^2=A/(-B)$，然后比较 $\ell(x^2)$ 与 $2\ell(x)$。由此
+\[
+     v_p(\ell(x))\ge-D,\qquad D=\tau_p+(u+v)/6+v_p(2).
+\]
+由于 $|v_p(x)|=|u-v|/2=(u+v)/2$，检验 1 对两个符号分别恰好给出
+$-\delta_p-\tau_p-v_p(2)$。
+
+现在设 $p\mid C$，于是 $p>3$ 且 $h=v_p(C)\ge9$。$A$ 与 $B$ 都是单位，故 $x$ 也是单位。由于 $2$ 是单位，恒等式
+\[
+                     (x-1)(x+1)=-C/B
+\]
+表明 $x-1,x+1$ 中一个的赋值为 $h$，另一个的赋值为零。把前者写作 $x-\varepsilon$。对
+$x^2=A/(-B)$ 的商估计与平方估计现在给出 $v_p(\partial x)\ge0$，因为 $p\ne2$。加法法则也给出
+$v_p(\partial(x+\varepsilon))\ge0$。同时由整数估计有 $v_p(\ell(-C/B))\ge-1$。把乘积估计应用于所显示的分解，得到
+$v_p(\ell(x-\varepsilon))\ge-1$，从而 $v_p(\partial(x-\varepsilon))\ge h-1$。
+
+使用检验 2，取 $d=8h/9\le h-1$。把 $x$ 换成 $-x$ 会交换两个符号。两个增益的平均为
+\[
+    h\frac8{23}
+    \left[\frac{\sqrt{310}}9\bigl(\lambda_++\lambda_-\bigr)-2\right]
+    \ \ge\ jh\ \ge\ G_p .
+\]
+这证明了断言，且关于嵌入一致。代入 \eqref{p2:eq:direct}，并把 $2,3$ 处的损失移到右边，得到常数
+\[
+            \log6+\max\{0,\log6+\mathcal B(31/8)\}<3.002 .
+\]
+为精确检验该常数，可以使用：对 $x\ge1$ 与 $u=(x-1)/(x+1)$，
+\[
+ 0\le\log x-2\sum_{i=0}^{99}\frac{u^{2i+1}}{2i+1}
+ \le \frac{2u^{201}}{201(1-u^2)} .
+\]
+所得有理上界小于 $3.001889$。这就对所需的和恢复了 \eqref{p2:eq:height}。\hfill$\square$
+
+\section[可复现性（原论文附录 B）]{可复现性（原论文附录 B）}\label{p2:sec:reproduce}
+
+\noindent\textbf{主要计算。}在包含辅助文件的目录中运行
+\begin{center}
+\lean{python3 verify.py}
+\end{center}
+使用 Python 3.10 或更高版本；所有验证程序只用标准库。脚本 \lean{constants.py} 检验有理界。两个脚本
+\lean{verify\_finite.py} 与 \lean{verify\_certificates.py} 分别检验有限范围与 $114$ 个多项式。驱动程序把它们的输出与
+\lean{expected.json} 比较。\lean{certificates.json} 中每个键的形式为 \lean{s-z-t}。每一行
+$[i,j,k,a_{ijk}]$ 表示 $a_{ijk}X^iW^jY^k$。验证程序由 \eqref{p2:eq:signatures} 导出所需的键。
+
+\noindent\textbf{多项式的构造。}我们使用满足 $0\le i<t$、$0\le k\le1$、$j\ge0$ 的单项式，并对
+$iz+t(j+k)$ 加一个界。非正次数的 Laurent 系数消失给出一个有理线性方程组。我们通过格约化搜索其整数核，并添加坐标以惩罚在 $U$ 处过大的正次数项。程序 \lean{discover.py} 复现了对前 $114$ 个多项式的搜索。只有显式多项式与精确检验进入证明。
+
+\noindent\textbf{附加计算。}运行 \lean{python3 verify.py --extended} 以包含第 \ref{p2:sec:extended} 节的检验。搜索使用 Python 整数。它修正每个初始根的估计，直到
+$(W-1)^z\le X^t<W^z$ 精确成立。使用 \lean{--jobs 4} 可在四个核心上运行搜索。程序
+\lean{verify\_extended.py} 与 \lean{intervals.py} 检验 \lean{extended.json} 中的 $269$ 个多项式。
+
+命令 \lean{python3 verify.py --all} 还运行三项交叉检验。依照 \cite[\S5]{PM} 的 Lagrange 反演计算，匹配了前
+$114$ 个多项式直到各自截断值的全部 $24\,636$ 个 Laurent 系数。按两条直角边的平方进行的独立枚举恢复了全部
+$101\,364$ 个三角形。对大指数，它把 $e$ 的所有因子作为 $e_2$ 的候选，在可能时取
+$e_2^s$ 的精确 $(z-s)$ 次根，并在抵消之前检验原方程。最后的检验把高度方法应用于
+$z=8$、$M=8$、$j=16/35$。程序 \lean{check\_z8.py} 给出该检验中的界。
+
+\noindent\textbf{验证的范围。}第 \ref{p2:sec:estimate} 节与第 \ref{p2:sec:direct} 节中使用的 Lean 声明链接到
+\cite{OAI} 中的固定修订。Sutherland \cite{MIT} 报告了对该修订版本 Beal 与 Fermat 目标的独立检验。对当前方程的特殊化以及这里给出的计算证明尚未在 Lean 中形式化。
+
+\section*{人工智能的使用}
+作者使用 OpenAI 的 ChatGPT 与 Codex 帮助准备手稿、对照所引源码检查高度不等式的特殊化，并组织与重新运行计算。作者对数学断言及其表述负责。
