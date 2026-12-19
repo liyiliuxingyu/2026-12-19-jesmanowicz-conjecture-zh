@@ -1,0 +1,4 @@
+2<=x<z, 9<=z<=14, c<2^11: 327 primitive triples, both orders.
+96273 choices including exponent and common scale, 1027406 power comparisons.
+x=1, n=1, 9<=z<=11, c<2^23: 1335078 primitive triples, both orders.
+PASS: all remaining ranges.

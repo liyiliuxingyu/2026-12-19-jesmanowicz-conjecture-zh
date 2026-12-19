@@ -11,6 +11,7 @@
 \newtheorem{prop}[theorem]{命题}
 \newtheorem{corollary}[theorem]{推论}
 \numberwithin{equation}{chapter}
+\let\cleardoublepage\clearpage
 
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
@@ -30,16 +31,16 @@
 \newcommand{\vp}{v_p}
 
 \hypersetup{
-  pdftitle={Jeśmanowicz 猜想的两个证明},
-  pdfauthor={Hexagon 预印本中译本},
+  pdftitle={Jeśmanowicz 猜想的三个证明},
+  pdfauthor={Hexagon 与 alphaXiv 预印本中译本},
   pdfsubject={数论},
-  pdfkeywords={Jeśmanowicz 猜想, 毕达哥拉斯三元组, 指数丢番图方程, 谱高度, Runge 方法}
+  pdfkeywords={Jeśmanowicz 猜想, 毕达哥拉斯三元组, 指数丢番图方程, 谱高度, Runge 方法, Beal 定理, Lean 4}
 }
 
 \begin{document}
 \frontmatter
-\title{Jeśmanowicz 猜想的两个证明}
-\author{Hexagon 预印本中文译本}
+\title{Jeśmanowicz 猜想的三个证明}
+\author{Hexagon 与 alphaXiv 预印本中文译本}
 \date{2026 年 12 月}
 \maketitle
 \tableofcontents
@@ -57,9 +58,14 @@
 \input{p2_2}
 \input{p2_3}
 \input{p2_4}
+\input{p3_1}
+\input{p3_2}
+\input{p3_3}
 
 \appendix
 \input{lean_appendix}
+\input{lean_jsm_appendix}
+\input{refs_appendix}
 
 \backmatter
 \addcontentsline{toc}{chapter}{参考文献}

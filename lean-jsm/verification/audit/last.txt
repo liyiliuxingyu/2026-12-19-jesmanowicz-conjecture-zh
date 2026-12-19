@@ -1,0 +1,2 @@
+PASS: 18 ordered triples, 5016 divisibility tests.
+PASS: 5285 positive-base tests, 873 below the cap power.

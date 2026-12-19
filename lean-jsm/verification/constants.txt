@@ -1,0 +1,6 @@
+gain > 1.27368 at 0 4.5 3.5 2.15
+gain > 1.42467 at 0 5 4 2.425
+gain > .48395 at 1 4.5 3.5 1.53
+gain > .96871 at 0 3.5 2.5 1.6
+PASS: all local rates, loss envelopes, archimedean and cutoff inequalities.
+Exact tight-case coefficient 9*(s1+t-1/6)-10/39 = 37673/3900000

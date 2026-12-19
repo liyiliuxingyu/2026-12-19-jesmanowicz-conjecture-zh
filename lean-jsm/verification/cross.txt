@@ -1,0 +1,2 @@
+4078 ordered triples (all, even nonprimitive), 6834159 tests.
+PASS: 2<=x<z, 9<=z<=14, c<2^11.

@@ -1,0 +1,197 @@
+% 第三篇论文（alphaXiv:2612.jesmanowicz）中文译文
+\chapter[Jeśmanowicz 猜想的一个证明]{Jeśmanowicz 猜想的\\ 一个证明}\label{chap:p3}
+
+\begin{center}
+{\large Letian Cheng}\\[0.5em]
+\small 2026 年 12 月 16 日
+\end{center}
+
+\noindent\textit{原题：A Proof of Jeśmanowicz's Conjecture（alphaXiv:2612.jesmanowicz，2026 年 12 月 16 日；作者 Letian Cheng）。}\par
+
+\section*{摘要}
+我们证明：对毕达哥拉斯三元组 $(A,B,C)$，方程 $A^x+B^y=C^z$ 的唯一正整数解是
+$(2,2,2)$。证明使用 Beal 定理以及 \cite[式 (4.6)]{B} 的二面体高度比较。对
+$z\ge9$，任何例外解的本原斜边都小于 $4096$；对 $z\le8$，辅助多项式给出 $C$ 本身的界。整数计算完成这两种情形。
+
+\section{引言}\label{p3:sec-intro}
+能否在保持三条底数不变的情况下，改变毕达哥拉斯恒等式中的指数？1956 年，Jeśmanowicz
+\cite{Jes,LSS} 猜想答案是否定的，即使三条底数有公因子也是如此。
+
+\begin{theorem}\label{p3:thm1}
+设 $A,B,C,x,y,z$ 为正整数。若
+\begin{equation}\label{p3:eq1}
+ A^2+B^2=C^2,\qquad A^x+B^y=C^z,
+\end{equation}
+则 $x=y=z=2$。
+\end{theorem}
+
+称任何其他解为例外解。必要时交换两条直角边，使 $x\le y$。
+
+记 $(A,B,C)=n(a,b,c)$，其中 $n=\gcd(A,B)$。由第一个方程得 $n\mid C$。本原三元组两两互素，$a,b\ge3$ 且
+$c\ge5$。模 $8$ 与模 $3$ 约化给出 $\gcd(c,6)=1$，并表明偶直角边被四整除。
+
+\noindent\textbf{证明计划。}当指数不相等时，公因子 $n$ 不能直接约去。引理 \ref{p3:lem2} 分离出
+$a$ 中由 $n$ 的素因子支撑的部分，并把问题归约到 $x<z<y<2z$。\cite[定理 1.1]{B} 只在
+$n=1$ 且 $z<x<y$ 时进入这一归约。
+
+对 $2\le z\le8$，只有 $140$ 个指数三元组。对每个三元组，我们找到一个整系数多项式 $P$，使得当
+$C$ 很大时 $0<|P(A,B,C)|<1$。这留下一个有界搜索（第 \ref{p3:sec-small} 节）。
+
+在 $z=9$ 时，即使对最困难的情形 $x=n=1$，\cite[式 (4.6)]{B} 中的高度比较也给出
+$\log c$ 的一个正系数。为了使这个界有用，我们交换两个大项的角色，并利用模 $32$ 的一个同余（第
+\ref{p3:sec-large} 节）。
+
+\section{归约到 \texorpdfstring{$x<z<y$}{x<z<y}}\label{p3:sec-reduce}
+由 $B^2=(C-A)(C+A)>C$ 与 $A^2>C$，$x$ 与 $y$ 都小于 $2z$。因此 $z=1$ 会迫使
+$x=y=1$，但 $A+B>C$。若 $z>2$，则 $A^z+B^z<C^z$，故 $y>z$。对 $z=2$，严格单调性对例外解给出同一结论。
+
+\begin{lemma}\label{p3:lem2}
+有 $x<z<y$。存在整数 $d,u>0$，使得
+\begin{equation}\label{p3:eq2}
+ a=du,\quad (d,u)=1,\quad n^{z-x}=d^x,\quad u^x+n^{y-z}b^y=c^z.
+\end{equation}
+整数 $u^x,n^{y-z}b^y,c^z$ 两两互素。
+\end{lemma}
+\begin{proof}
+若 $x=z$，则 $b^y\mid c^z-a^z$，因而 $b^y\mid(c^2)^z-(a^2)^z$。对每个 $p\mid b$，提升指数公式给出
+\[
+ \operatorname{ord}_p\bigl((c^2)^z-(a^2)^z\bigr)
+   =2\operatorname{ord}_p(b)+\operatorname{ord}_p(z).
+\]
+在 $2$ 处，这使用了当 $b$ 为偶数时 $4\mid c^2-a^2$。因此 $b^{y-2}\mid z$，然而
+$b^{y-2}\ge3^{z-1}>z$。
+
+若 $x=y>z$，令 $s=a^x+b^x$。则 $s\mid c^z$ 且 $s\mid a^{4x}-b^{4x}$。整除 $s$ 的每个素数都是奇数，整除
+$a^2+b^2$，且与 $a^2-b^2$ 互素。在这些素数处提升指数得到 $s\mid xc^2$。但 $x\ge3$ 且
+$3^{x-2}\ge x$。由于两条直角边互异且都至少为三，$a^x+b^x>x(a^2+b^2)$。
+
+对 $z<x<y$，有
+\[
+ n^{x-z}\bigl(a^x+n^{y-x}b^y\bigr)=c^z.
+\]
+整除 $n$ 的每个素数都整除 $c$，从而与 $a$ 互素。因此左边的两个因子互素，故
+$n^{x-z}=c_1^z$，其中 $c_1$ 是 $c$ 的一个因子。若 $n>1$，括号中的表达式会等于
+$(c/c_1)^z\le(c/2)^z$，小于 $\max(a,b)^z$。若 $n=1$，则三个指数都至少为三，于是
+\cite[定理 1.1]{B} 与互素性矛盾。
+
+最后设 $x<z<y$。由 $a^x=n^{z-x}(c^z-n^{y-z}b^y)$，整除 $n$ 的每个素数 $p$ 都整除 $a$，且不整除 $c$。因此
+$x\operatorname{ord}_p(a)=(z-x)\operatorname{ord}_p(n)$。取 $d$ 为 $a$ 中由这些素数支撑的部分，即证明
+\eqref{p3:eq2}。$n$ 中的所有素数都整除 $d$，故 $u$ 与 $nb$ 互素。这证明了最后一个断言。
+\end{proof}
+
+置
+\begin{equation}\label{p3:eq3}
+ U=u^x,\qquad V=n^{y-z}b^y,\qquad W=c^z,\qquad
+ \alpha=\frac UW=\frac{A^x}{C^z}<C^{-(z-x)}\le\frac15 .
+\end{equation}
+则 $U+V=W$ 且 $V=(1-\alpha)W$。特别地，$U$ 是三者中最小的。对 $z\ge9$，我们把这个高度比较应用于这个本原和。
+
+\section{小指数 \texorpdfstring{$(2\le z\le8)$}{2≤z≤8}}\label{p3:sec-small}
+\subsection{无穷远处的分支}
+固定 $1\le x<z<y<2z$。当 $C$ 增大时，$B^y/C^z$ 趋于一。为在该极限附近展开，令
+\[
+ g=\gcd(y,z),\qquad Y=y/g,\qquad D=(y-z)/g,\qquad h=y-z,\qquad k=z-x.
+\]
+由 $w^D=B/C$ 定义 $w>0$，并置 $H=Cw^Y$，$v=A^x/C^z$。直接代入给出
+\begin{equation}\label{p3:eq4}
+ H^h=1-v,\qquad
+ v=w^{Yk}(1-w^{2D})^{x/2}(1-v)^{-k/h},
+\end{equation}
+\begin{equation}\label{p3:eq5}
+ C=w^{-Y}H,\qquad B=w^{D-Y}H,\qquad A=w^{-Y}H(1-w^{2D})^{1/2}.
+\end{equation}
+事实上，$H^h=C^h(B/C)^y=B^y/C^z$，且 $A=C(1-w^{2D})^{1/2}$。特别地，
+$0<v<C^{-k}$ 且 $0<w<C^{-1/Y}$。
+
+\begin{lemma}\label{p3:lem3}
+设 $0<R<1$ 满足
+\begin{equation}\label{p3:eq6}
+ R^{Yk}(1+R^{2D})^{x/2}(4/3)^{k/h}<1/4.
+\end{equation}
+则在 $|w|\le R$ 上，\eqref{p3:eq4} 存在唯一解析解 $(v,H)$，满足 $|v|<1/4$ 且
+$H(0)=1$。所有分数幂都在原点取值为一。我们有 $|H|\le5/4$。\eqref{p3:eq1} 的每个满足
+$C\ge R^{-Y}$ 的解都位于这个分支上。
+\end{lemma}
+\begin{proof}
+在 $|v|=1/4$ 上，$v$ 的方程右端模小于 $1/4$。Rouché 定理在圆内给出一个单根。隐函数定理与唯一性给出在闭圆盘邻域上的解析性。在那里取
+$H=(1-v)^{1/h}$。最后一个断言由上面的两个实界以及 $C\ge5$ 推出。
+\end{proof}
+
+对 $m\ge0$，置 $\gamma_{m,0}=1$；对 $j\ge1$，置
+\[
+ \gamma_{m,j}=\frac{(-1)^j m}{jh}
+   \binom{(m-kj)/h-1}{j-1}.
+\]
+把 Lagrange 反演应用于 $v=t(1-v)^{-k/h}$，其中 $t=w^{Yk}(1-w^{2D})^{x/2}$，得到
+\begin{equation}\label{p3:eq7}
+ A^eB^bC^{m-b-e}
+   =w^{-mY+bD}\sum_{j\ge0}\gamma_{m,j}w^{Ykj}(1-w^{2D})^{(e+xj)/2}.
+\end{equation}
+事实上，$(1-v)^{m/h}$ 中 $t^j$ 的系数是
+$-m(1-v)^{(m-kj)/h-1}/(jh)$ 中 $v^{j-1}$ 的系数。我们对非负的 $b,e$ 且 $b+e\le m$ 使用
+\eqref{p3:eq7}。尽管我们只需要这个 Laurent 级数的系数，后面还会利用 \eqref{p3:eq5} 估计它的尾部。
+
+\subsection{大斜边的辅助多项式}
+对 $2\le z\le8$，共有 $\sum_{j=1}^7 j^2=140$ 种选择 $1\le x<z<y<2z$。置
+\[
+ m_0=32\quad((z,y)=(8,9)),\qquad m_0=24\quad(\text{其他情形}).
+\]
+设 $C\ge2^{m_0}$。对每个三元组 $(x,y,z)$，文件 \lean{certificates.jsonl} 通过列出项
+$aA^eB^bC^{m-b-e}$（记为 $[a,m,b,e]$）来确定一个整系数多项式 $P$。例如，
+$(x,y,z)=(1,3,2)$ 给出 $P=-2+3C-A-4BC+4AB$。由 \eqref{p3:eq7}，项 $[a,m,b,e]$ 在指标
+$-mY+bD+Ykj+2Di$（$i,j\ge0$）处的贡献为
+\[
+ a\gamma_{m,j}(-1)^i\binom{(e+xj)/2}{i}.
+\]
+任意固定指标处的和都是有限的。
+
+若 $Y\ge5$ 取 $R=1/2$，否则取 $R=3/8$。令 $q$ 为 $2^{-m_0/Y}$ 向上舍入到 $2^{-22}$ 的倍数。验证程序检验
+$q<R$ 以及 \eqref{p3:eq6} 的 $2h$ 次幂。在 $|w|=R$ 上，由 \eqref{p3:eq5} 得到 $|P|$ 的逐项界
+\[
+ M_P=2\sum |a|(5/4)^mR^{-mY+bD}.
+\]
+选择最小的整数 $L\ge0$，使得
+$T=M_P(q/R)^{L+1}/(1-q/R)\le2^{-110}$。写 $P=\sum p_iw^i$。对直到 $L$ 的指标，用
+\eqref{p3:eq7} 计算所有 $p_i$。由 Cauchy 估计，$T$ 界住 $q$ 处其余项绝对值之和。若 $s$ 是首个非零指标，置
+\[
+ H_0=|p_s|q^s,\qquad H_1=T+\sum_{s<i\le L}|p_i|q^i.
+\]
+验证程序用有理算术证明 $1\le s\le L$、$H_1<H_0$ 以及 $H_0+H_1<1$。对每个
+$0<w\le q$，误差至多为 $(w/q)^sH_1$。因此 $0<|P|<1$，与整性矛盾。
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$z$ & 情形数 & 最大 $L$ & 最大 $s$ & $H_1/H_0$ 小于 & $H_0+H_1$ 小于\\
+\midrule
+2 & 1 & 18 & 1 & .016 & .00050\\
+3 & 4 & 35 & 3 & .048 & .0283\\
+4 & 9 & 61 & 5 & .279 & .459\\
+5 & 16 & 100 & 7 & .721 & .900\\
+6 & 25 & 162 & 9 & .830 & .543\\
+7 & 36 & 259 & 11 & .891 & .898\\
+8 & 49 & 418 & 13 & .890 & .919\\
+\bottomrule
+\end{tabular}
+\end{center}
+最后两列是向外舍入后的上界。程序 \lean{check.py} 按 \eqref{p3:eq7} 计算系数。第二个实现
+\lean{newton.py} 在 $H=1$ 处用 Newton 迭代求解
+$H^{h+k}-H^k+w^{Yk}(1-w^{2D})^{x/2}=0$，并验证同样的界。格约化只用于寻找这些多项式。
+
+\subsection{有界搜索}
+对 $C<2^{m_0}$，我们使用
+\[
+ (C-1)^z<C^z-C^{z-1}<B^y<C^z.
+\]
+事实上，由于 $z>1$，有 $(C-1)^z<(C-1)C^{z-1}$。第二个不等式由 $A^x<C^{z-1}$ 推出。因此每个 $B$ 至多给出一个可能的 $C$。若 $B^y$ 是完全 $z$ 次幂（即 $j^z=B^y$），则排除整个区间。对每个 $(z,y)$，\lean{direct.cpp} 用任意精度整数按如下步骤计算：
+\begin{enumerate}
+\item 对 $B=1,2,\ldots$，在 $B^y\ge(2^{m_0}-1)^z$ 时停止。
+\item 计算 $j=\lfloor\sqrt[z]{B^y}\rfloor$；若 $j^z=B^y$，丢弃该情形。置 $C=j+1$。
+\item 若 $C^2-B^2$ 是平方数，取其正平方根 $A$。对 $1\le x<z$ 检验
+$A^x\ne C^z-B^y$。
+\end{enumerate}
+以 $(z,y,B)$ 为索引共有 $373\,054\,387$ 次检验，其中 $365\,284\,284$ 次有 $(z,y)=(8,9)$。恰有
+$54$ 个候选到达最后的幂比较，且没有一个给出解。
+
+第二个程序 \lean{finite.cpp} 在一族短区间上把 $B^{y/z}$ 的图夹在弦的平移之间。它检验这些候选的一个超集，并给出同样的排除。这完成了
+$2\le z\le8$ 的情形。

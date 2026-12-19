@@ -1,0 +1,282 @@
+\section{大指数 \texorpdfstring{$(z\ge9)$}{z≥9}}\label{p3:sec-large}
+\subsection{二面体比较}
+在施加任何关于素数赋值的下界之前，我们先应用由 \cite{H} 导出的 \cite[式 (4.6)]{B}。这使我们能够处理 $x=1$。权重的选择遵循 \cite[附录 C]{Goel}。把
+$P=Q+T$ 写成非零有理整数的两两互素之和，且 $|P|\le\min(|Q|,|T|)$，并置
+\[
+ M=\max(|Q|,|T|),\qquad H=\log M,\qquad \beta=|P|/M.
+\]
+所有对数均为自然对数。证明中所有有限小数都是精确有理数。在 \cite{B} 的记号中，$(P,Q,T)$ 扮演 $(A,B,C)$ 的角色。我们只使用覆盖 $D$，其中
+\[
+ r^2=-Q/T,\qquad \xi^3=(1+r)/(1-r).
+\]
+短旗位于 $Q=0$ 之上，长旗位于 $T=0$ 之上。在每个素数处，我们把局部增益（包括有限高度修正）与目标
+$\gamma_p=s\operatorname{ord}_p(Q)+t\operatorname{ord}_p(T)$ 比较。
+
+\noindent\textbf{高度不等式。}设 $G_p$ 是 $p$ 处增益的下界，它对着 $p$ 上方的各位以局部次数为权、并对六个点取平均。若
+$\lambda_p\ge\gamma_p-G_p$，则
+\begin{equation}\label{p3:eq8}
+ s\log|Q|+t\log|T|
+ <\frac H6+R_D(\beta)+\frac14\log3-.256040
+   +\sum_p\lambda_p\log p.
+\end{equation}
+这由 \cite[式 (4.3)--(4.6)]{B} 把 $p$ 处的加权平均损失界在 $\lambda_p$ 得到。由
+\cite[引理 3.1]{B}，这些标记是非有理的，这正是 \cite[定理 3.3]{H} 所要求的。权重非负、具有有限支撑，并且在每个位与标记处跨频率保持不变。在不整除任何项的 $p>3$ 处，增益可取为零。
+
+由 \cite[第 3 节与引理 7.2]{B}，$R_D(\beta)=\frac12\log Z$，其中 $Z$ 是
+\[
+ Z^3=3\beta^{2/3}Z+4-2\beta
+\]
+的正根。对 $0<\beta\le1/2$，它递增，因为 $Z>1$ 且对固定 $Z>1$，右端关于 $\beta$ 递增。我们使用
+\begin{equation}\label{p3:eq9}
+ R_D(\beta)<.287\quad(\beta\le1/5),\qquad
+ R_D(\beta)<.232\quad(\beta\le5^{-8}).
+\end{equation}
+对第一个界，令 $x=\beta^{1/3}<.59$。在 $v=1.76$ 处，$3vx^2+4-2x^3$ 在 $[0,.59]$ 上关于 $x$ 递增，且它在 $.59$ 处的值小于 $v^3$。因此 $Z<1.76$。对第二个界，取 $x<.05$ 作同样计算得 $Z<1.589$。用
+$\log2-.12$ 界住 $\log(1.76)$，用 $2\log2+1.589^3/4-1$ 界住 $3\log(1.589)$。关于
+$R_D$ 的第二个估计也在 \cite[第 3 节]{Goel} 中使用。
+
+我们始终取 $t=.05377$。短旗的率将取 $s_0=.14150$ 或 $s_1=.14246$。记
+$\ell=7/78$，$r_0=10/39$。
+
+\subsection{两个大项的增益}\label{p3:sub-gains}
+在我们的应用中，$|Q|$ 与 $|T|$ 相差至多 $5/4$ 倍。因此 \eqref{p3:eq8} 的左端接近
+$(s+t)H$，而右端主项为 $H/6$。我们需要 $s+t$ 超过 $1/6$ 足够多，以支付最小项的素因子。$Q$ 中每多一个素数赋值单位，就允许我们把 $s$ 从 $s_0$ 提高到 $s_1$。在 $z=9$ 时，这使 $\log c$ 的系数增加
+$9(s_1-s_0)=.00864$。
+
+设 $m$ 为唯一被 $p$ 整除的项的赋值。对 $p>3$，下列比率给出 $\lambda_p\le0$。
+\begin{equation}\label{p3:eq10}
+\begin{array}{c|ccc}
+\toprule
+\text{项}&Q&Q&T\\
+\text{赋值至少}&9&10&9\\
+\text{率}&s_0&s_1&t\\
+\bottomrule
+\end{array}
+\end{equation}
+为检验这一点，令 $j=0$ 对应 $Q$，$j=1$ 对应 $T$。按 \cite[引理 5.3]{B} 的证明取接触阶 $e=m/2$、导数界 $f=e-1$，取权重 $w$，并置
+\[
+ u_1=\min(2,f/w),\qquad u_2=e/w,\qquad
+ S_j=\frac14\log(4/3)+\frac j2\log3.
+\]
+对 $0<w\le e/2$ 且 $1\le u_1\le2\le u_2\le5$，高度修正前的增益有下界
+\cite[式 (5.2)]{B}
+\begin{equation}\label{p3:eq11}
+ \frac{10}{13}\left[
+ w\left(\log(u_1u_2)-\frac12\log10-S_j\right)
+ +2w-\frac12wu_1-\frac15e\right].
+\end{equation}
+代入 \cite[式 (4.9)]{B} 的孤立检验，得到下列界。
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$j$&$e$&$f$&$w$&$u_1$&$u_2$&增益超过\\
+\midrule
+0&$9/2$&$7/2$&2.15&$70/43$&$90/43$&1.27368\\
+0&5&4&2.425&$160/97$&$200/97$&1.42467\\
+1&$9/2$&$7/2$&1.53&2&$50/17$&.48395\\
+0&$7/2$&$5/2$&1.60&$25/16$&$35/16$&.96871\\
+\bottomrule
+\end{tabular}
+\end{center}
+前三行的增益分别超过 $9s_0,10s_1,9t$。每增加一个赋值单位，$e,f$ 都增加 $1/2$。由
+\cite[引理 5.1]{B}，对 $j=0$ 可至少再加 $.146745$，对 $j=1$ 可至少再加 $.0537725$，从而对所有更大的赋值证明 \eqref{p3:eq10}。
+
+\noindent\textbf{小素数处的短旗。}对 $3\mid Q$ 且 $m\ge10$，\cite[引理 6.3 及引理 6.4 的证明]{B} 给出
+$e=(m-3)/2$，$f=e-1$，高度修正为 $1/2$。因此 $m=10$ 时的最后一行给出
+$.96871+1/2>10s_1$，此后同样的增量适用。对 $2\mid Q$ 且 $m\ge20$，从赋值为四的情形开始使用
+\cite[引理 6.1]{B} 的短旗检验，取 $w=7/8$。只把槽 $u,2u$ 配对，并在 $4u$ 处使用孤立下界。由此得到的基准增益在原论文附录 A（第 \ref{p3:appendix} 节）中计算为
+\[
+ \frac{10}{13}\left(\frac{41}{40}+\frac{7}{16}\log\frac{288}{245}
+   -\frac78S_0\right)>.79446.
+\]
+因此
+$G_2>.79446+(m-4)(.146745)>ms_1+.293$。当 $m\ge30$ 时可以做得更好。在赋值为 $30$、取
+$w=8$ 时，该附录给出该赋值的 $G_2>4.6669$。于是
+\begin{equation}\label{p3:eq12}
+ G_2>4.6669+(m-30)(.146745)>ms_1+.393\qquad(m\ge30).
+\end{equation}
+
+\subsection{低素数赋值与最小项}\label{p3:sub-low}
+\textbf{长旗。}在第一种次序中 $|T|=n^{y-z}b^y$。其素因子来自 $d$ 或 $b$，不会同时来自两者。下表中的表项是
+$\lambda_p=tm-G_p$ 的上界，其中 $\ell=7/78$。
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+来源&$p>3$&$p=3$&$p=2$\\
+\midrule
+$d,\ m=1$&.247&$.247+\ell$&.054\\
+$d,\ m\ge2$&.13&$.13+\ell$&.054\\
+$b,\ m\ge10$&0&$\ell$&$-.20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+对于 $p>3$ 的 $d$ 行，从 $m=1,2$ 开始取零权重，增益至少为 $-5/26,0$。在 $3$ 处，对
+$m=1,2,3$ 分别使用增益 $-11/39,-7/78,0$。在 $2$ 处，对同样三个赋值情形使用
+$0,5/26,5/13$。由 \cite[引理 5.1]{B}，从表中最后列出的赋值开始，每增加一个赋值单位就至少加上
+$.0537725$。
+
+对于 $p\mid b$，在 $p>3$ 处应用 \eqref{p3:eq10}。在 $3$ 处且 $m=10$ 时，\cite[引理 6.3]{B} 给出
+$e=(m-1)/2=9/2$，$f=7/2$，长旗上的高度修正为零。增益表的第三行给出
+$G_3>.48395$，故 $10t-G_3<\ell$。在 $2$ 处有 $3t-5/13<-.20$。增量保持这两个不等式。在第二种次序中
+$T=W$，其素数全为 $p>3$ 且赋值至少为九，已由 \eqref{p3:eq10} 覆盖。
+
+\noindent\textbf{零权重下的项 $P$。}置 $b_m=5\max(0,1-m/3)/13$。在整除 $P$ 的素数处可以取
+\begin{equation}\label{p3:eq13}
+ \lambda_p\le b_m\quad(p>3),\qquad
+ \lambda_3\le\ell+b_m,\qquad
+ \lambda_2\le0\quad(m\ge2).
+\end{equation}
+对奇素数 $p$，$1\pm r$ 中一个的赋值为 $m$，另一个是单位。因此 $\xi_0$（即 $\xi,\xi^{-1}$ 的整选择）的赋值为
+$m/3$。对 $p>3$，扩张是驯分歧的，坐标变换的行列式为单位。在 $3$ 处，立方的对数导数与坐标卡估计
+\cite[式 (6.2)]{B} 给出第一阶界 $-\max(1/2,3/2-m/3)$。该附录导出 \eqref{p3:eq13}，包括偶素数情形。
+
+\subsection{界定本原斜边}\label{p3:sub-bound}
+假设 $z\ge9$。对 $P=U$、$Q=W$、$T=-V$ 应用 \eqref{p3:eq8}，于是 $H=z\log c$，$\beta=\alpha$，$s=s_0$。置
+\[
+ \delta_i=s_i+t-\frac16\qquad(i=0,1).
+\]
+对下列三组 $K_u,K_d$，有
+\begin{equation}\label{p3:eq14}
+ \delta_0 z\log c<.280+K_u\log u+K_d\log d.
+\end{equation}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+情形&$K_u$&$K_d$\\
+\midrule
+$x=1,\ n>1$&$r_0$&.04\\
+$x\ge2,\ z\ne2x$&.13&.13\\
+$x\ge2,\ z=2x$&.13&.247\\
+\bottomrule
+\end{tabular}
+\end{center}
+事实上，对每个素数有
+\[
+ \lambda_p\le K_u\operatorname{ord}_p(u)+K_d\operatorname{ord}_p(d)
+   +\ell\1_{p=3}-.20\1_{p=2}.
+\]
+为看出这一点：$c$ 的素数大于三，且在 $Q$ 中的赋值至少为九；$b$ 的素数在 $T$ 中的赋值至少为十。这两个断言由第 \ref{p3:sub-gains}--\ref{p3:sub-low} 节覆盖。对
+$u$ 的奇素数，使用 \eqref{p3:eq13}，取 $b_1=r_0$，且对 $m\ge2$ 有 $b_m\le5/39<.13$。
+
+对 $d$ 的奇素数 $p$，$T$ 中的赋值为 $m=(y-z)\operatorname{ord}_p(n)$。在 $3$ 处允许 $\ell$ 后，剩余的损失对
+$m=1$ 至多为 $.247$，对 $m\ge2$ 至多为 $.13$。若 $m=1$ 且 $\operatorname{ord}_p(d)=1$，则
+$\operatorname{ord}_p(n)=1$，且 \eqref{p3:eq2} 给出 $x=z-x$。因此，对 $z\ne2x$，我们可以按 $d$ 中每个赋值单位至多收取
+$.13$，因为 $2(.13)>.247$。若 $x=1$，则 $d=n^{z-1}$，且 $\operatorname{ord}_p(d)\ge8$。
+
+在 $2$ 处，若偶直角边为 $a$，则 $a$ 中 $2$ 的整个幂属于 $u$ 或属于 $d$，赋值至少为二。在前一种情形中，由于
+$2K_u>.20$，\eqref{p3:eq13} 已足够。在后一种情形中，
+$K_d\operatorname{ord}_2(d)\ge\min(8\cdot.04,2\cdot.13)=.26$，而 $d$ 的素数在 $2$ 处允许的最坏损失为
+$.054$。因此可以节省 $.20$。若 $b$ 为偶数，表中已经节省 $.20$。
+
+由模 $4$ 与模 $3$ 约化，乘积 $udb$ 中的 $2$ 与 $3$ 各自恰好出现在三个两两互素因子中的一个。因此它们的修正各只计一次。由于
+$\log W-\log V\le\log(5/4)\le1/4$，\eqref{p3:eq14} 由
+\[
+ .287+\left(\frac14+\ell\right)\log3-.256040-.20\log2+\frac t4<.280
+\]
+推出。
+
+\noindent\textbf{排除 $x=1,n>1$。}若 $x=1$ 且 $n>1$，则 $d=n^{z-1}\ge2^8$ 且
+$ud=a<c$。\eqref{p3:eq14} 的第一行将推出
+\[
+ (9\delta_0-r_0)\log c+(r_0-.04)\log d<.280.
+\]
+第一个系数为正，且 $(r_0-.04)8\log2>.280$。这排除了所有这样的倍数。
+
+\noindent\textbf{$x\ge2$ 的情形。}由于 $ud<c$ 且 $K_u=.13$，有
+\begin{equation}\label{p3:eq15}
+ (z\delta_0-K_d)\log c+(K_d-.13)\log u<.280.
+\end{equation}
+若 $z\ne2x$，$\log c$ 的系数至少为 $9\delta_0-.13$。否则 $z\ge10$，系数至少为
+$10\delta_0-.247$。两者都超过 $.280/(11\log2)$，且 $15\delta_0-.247>.280/\log5$。因此
+$z\le14$ 且 $c<2^{11}$。
+
+事实上 $c<64$。假设 $c\ge64$。由于 $9\delta_0-.13$ 与 $12\delta_0-.247$ 都超过
+$.280/\log64$，唯一剩下的可能是 $z=2x=10$。现在 \eqref{p3:eq15} 给出
+\[
+ .117\log u<.280-(10\delta_0-.247)\log64<.117\log3.
+\]
+由于 $u$ 或为奇数，或可被四整除，所以 $u=1$。有两种情形。
+\begin{enumerate}
+\item 若 $d$ 为偶数，则 \eqref{p3:eq14} 中在 $2$ 处的节省至少为
+$2(.247)-.054=.44$。因此可以把 \eqref{p3:eq15} 中的 $.280$ 换成
+$.280-.24\log2<(10\delta_0-.247)\log64$，矛盾。
+\item 若 $b$ 为偶数，则 $4\mid b$，且 $2^{22}\mid b^{11}\mid c^{10}-1$。由于 $c$ 为奇数，商
+$(c^{10}-1)/(c^2-1)$ 为奇数。因此 $2^{22}\mid c^2-1$，这与 $c<2^{11}$ 矛盾。
+\end{enumerate}
+这证明了
+\begin{equation}\label{p3:eq16}
+ 9\le z\le14,\qquad c<64\qquad(x\ge2).
+\end{equation}
+
+\subsection{\texorpdfstring{$x=n=1$}{x=n=1} 时交换大项}\label{p3:sub-swap}
+现在 $U=a$，$V=b^y$。取 $P=U$，$Q=-V$，$T=W$，$s=s_1$。这使短旗落在素数赋值至少为十的项上。又
+$\alpha<c^{1-z}\le5^{-8}$，故 $-\log(1-\alpha)<.001$。我们有
+\[
+ \lambda_p\le r_0\operatorname{ord}_p(a)+\ell\1_{p=3}-.293\1_{p=2}.
+\]
+事实上，$c$ 与 $6$ 互素。$b$ 的所有素数由第 \ref{p3:sub-gains} 节覆盖，因为若 $b$ 为偶数，则 $Q$ 中在 $2$ 处的赋值至少为
+$2y\ge20$。对 $a$ 的素数使用 \eqref{p3:eq13}，注意到 $2r_0>.293$。方程 \eqref{p3:eq8} 和
+\eqref{p3:eq9} 现在给出
+\[
+ \begin{aligned}
+ (z\delta_1-r_0)\log c
+ &<.232+\left(\frac14+\ell\right)\log3-.256040\\
+ &\qquad-.293\log2+.001s_1<.147.
+ \end{aligned}
+\]
+左端可能出现的最小系数为
+\[
+ 9\delta_1-r_0=\frac{37673}{3900000}
+ >\frac{.147}{23\log2}>0.
+\]
+由于 $12\delta_1-r_0>.147/\log5$，有 $z\le11$。对 $z\ge10$，不等式
+$10\delta_1-r_0>.147/\log64$ 已经给出 $c<64$。
+
+若 $a$ 为偶数，则由 \eqref{p3:eq13} 在 $2$ 处可节省 $.51$，因为 $2r_0>.51$。相应的右端
+$.147-(.51-.293)\log2$ 为负。因此 $4\mid b$。现在假设 $z=9$。由于 $c$ 为奇数，有
+$a\equiv c^9\pmod{32}$ 且 $c^{16}\equiv1\pmod{32}$。于是
+\[
+ b^2=c^2-a^2\equiv c^2-c^{18}\equiv0\pmod{32}.
+\]
+由此 $8\mid b$ 且 $\operatorname{ord}_2(b^y)\ge30$。由 \eqref{p3:eq12}，节省从 $.293$ 增加到
+$.393$。因此
+\[
+ (9\delta_1-r_0)\log c<.147-.1\log2<(9\delta_1-r_0)\log4096.
+\]
+对 $x=n=1$，我们已证明
+\begin{equation}\label{p3:eq17}
+ \begin{cases}
+ z=9,\quad 8\mid b,\quad c<4096,\\
+ \text{或}\quad z\in\{10,11\},\quad c<64.
+ \end{cases}
+\end{equation}
+
+\subsection{最后的整数检验}\label{p3:sub-final}
+对 \eqref{p3:eq16}，\eqref{p3:eq2} 中的恒等式蕴含
+\[
+ b^{z+1}\mid c^z-u^x.
+\]
+对每条本原三元组（$c<64$）及其两种次序，程序 \lean{Sieve.lean} 检验 $a$ 的所有因子 $u$，以及所有
+$9\le z\le14$、$2\le x<z$。没有一个满足这个整除关系。无需枚举 $n$ 或 $y$。
+
+对 \eqref{p3:eq17}，必须有 $c^z-c<b^y<c^z$。记 $M$ 为相应行中 $c$ 的上界。程序
+\lean{Gap.lean} 取 $1\le b<M$ 与 $z<y<2z$，并对 $z=9$ 把 $b$ 限制为八的倍数。对每个
+$N=b^y$，它检验或者 $N\ge M^z$，或者存在由二分查找找到的整数 $j$ 满足
+\[
+ j^z\le N\le(j+1)^z-(j+1).
+\]
+在第二种情形中，若 $c\ge j+1$，由于 $t^z-t$ 对整数 $t\ge1$ 递增，将推出
+$c^z-c\ge N$。Lean 内核检验这两个测试。这完成了定理 \ref{p3:thm1} 的证明。\hfill$\square$
+
+\noindent\textbf{舍入与可复现性。}程序 \lean{verification/audit/independent.py} 使用球算术与分段积分检验局部率与全局常数。\lean{constants.py} 中的有理检验使用如下估计。对 $v\ge1$，令
+$b=(v-1)/(v+1)$，得到
+\[
+ 0\le\log v-2\sum_{j=0}^{119}\frac{b^{2j+1}}{2j+1}
+ \le\frac{2b^{241}}{241(1-b^2)}.
+\]
+为运行数值检验，进入目录 \lean{verification} 并执行 \lean{python verify.py --full}。另一个脚本
+\lean{export\_lean.py} 由多项式与弦扫描重构 Lean 中使用的数据。它精确记录 $p_sq^s$，并把
+$H_1$ 向上舍入到 $2^{-128}$ 的倍数。Lean 用这些舍入值检验两个严格不等式。

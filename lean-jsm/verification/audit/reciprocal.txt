@@ -1,0 +1,19 @@
+Scalar contacts divided by log(p): {2: Fraction(13, 20), 3: Fraction(4, 15), 5: Fraction(0, 1)}
+Dihedral constant [-0.256040570032, -0.256040570031]
+Isolated j=0 e=4.5 [1.273682288632, 1.273682288633]
+Isolated j=0 e=5 [1.424673991077, 1.424673991078]
+Isolated j=1 e=4.5 [0.483953521901, 0.483953521902]
+Isolated j=0 e=3.5 [0.968718002791, 0.968718002792]
+Short increment per order [0.146746403174, 0.146746403175]
+Long increment per order [0.053772613544, 0.053772613545]
+Short 2-adic surplus at order 20 [0.293214981259, 0.293214981260]
+Short 2-adic surplus at order 30 [0.393222915056, 0.393222915057]
+Long flag p=>3: ['-5/26', '0']
+Long flag p=2: ['0', '5/26', '5/13']
+Long flag p=3: ['-11/39', '-7/78', '4/39']
+Unmeasured term: odd losses and even m >= 2 checked.
+Reverse upper bound [0.328847570475, 0.328847570476]
+Ordinary upper bound [0.279019546576, 0.279019546577]
+Exchanged upper bound [0.146256818784, 0.146256818785]
+Final cutoff margin [0.002662206465, 0.002662206466]
+PASS: reciprocal-frequency integrations and height bounds.

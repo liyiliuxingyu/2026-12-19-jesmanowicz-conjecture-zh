@@ -1,0 +1,261 @@
+\chapter[Letian Cheng 的 Lean 4 验证代码]{Letian Cheng 的\\ Lean 4 验证代码}\label{app:lean-jsm}
+
+本附录的 Lean 4 代码均摘录自 Letian Cheng 的仓库 \lean{jesmanowicz-lean}，固定提交为
+\lean{5acd9f994ed86600b564fc9e5b23faa9557f1ef7}（2026 年 12 月 16 日）。原地址
+\url{https://github.com/CCCLTRAY/jesmanowicz-lean} 现重定向至
+\url{https://github.com/LetianCheng-Math/jesmanowicz-lean}；该仓库未声明许可证。完整源码副本见本仓库的
+\lean{lean-jsm/} 目录，正文第三章保留了预印本对代码的说明。
+
+需要特别注意：预印本第三章称 \lean{JesAudit.jesmanowicz} 有四个显式假设，其中第一个是 Beal 定理。仓库在论文之后继续更新；固定提交
+\lean{5acd9f9} 已移除 Beal 定理假设，现使用三个显式假设：\lean{DihedralInput}、\lean{SeriesInput} 与
+\lean{RootCoverage}。本附录按当前固定提交摘录。摘录时只把注释翻译或补充为中文（以 \texttt{--} 或
+\texttt{/-- ... -/} 标出），声明与证明文本未作改动；各段均为节选，主要省略处在代码中以中文注释注明。
+
+\section{主定理（\texttt{JesAudit.lean}）}
+
+\lean{JesAudit.jesmanowicz} 是最终定理：若 $A^2+B^2=C^2$ 且 $A^x+B^y=C^z$，则
+$x=y=z=2$。它把 $z\le8$ 的情形交给 \lean{jesmanowicz\_small}，把 $z\ge9$ 的情形交给
+\lean{jesmanowicz\_large}；前者只使用 \lean{SeriesInput} 与 \lean{RootCoverage}，后者只使用
+\lean{DihedralInput}。这两个分界定理都调用私有辅助定理 \lean{by\_range}（此处略去）。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit
+
+-- 小指数范围（2 ≤ z ≤ 8）的结论：不假设解析高度比较。
+/-- 这个范围不使用解析高度比较。 -/
+theorem jesmanowicz_small (series : SeriesInput) (cover : RootCoverage)
+    {A B C x y z : ℕ} (ha : 0 < A) (hb : 0 < B) (hc : 0 < C)
+    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (small : z ≤ 8)
+    (py : A^2+B^2=C^2) (eq : A^x+B^y=C^z) :
+    x=2 ∧ y=2 ∧ z=2 :=
+  by_range (fun h => False.elim (by omega)) (fun _ => series) (fun _ => cover)
+    ha hb hc hx hy hz py eq
+
+-- 大指数范围（z ≥ 9）的结论：不假设有限搜索或级数界。
+/-- 这个范围不假设有限搜索或级数界。 -/
+theorem jesmanowicz_large (height : DihedralInput)
+    {A B C x y z : ℕ} (ha : 0 < A) (hb : 0 < B) (hc : 0 < C)
+    (hx : 0 < x) (hy : 0 < y) (large : 9 ≤ z)
+    (py : A^2+B^2=C^2) (eq : A^x+B^y=C^z) : False := by
+  have e := by_range (fun _ => height) (fun h => False.elim (by omega))
+    (fun h => False.elim (by omega)) ha hb hc hx hy (show 0 < z by omega) py eq
+  omega
+
+-- 主定理：三个显式的数学输入。
+/-- 所有正整数三元组与指数，其余输入显式给出。 -/
+theorem jesmanowicz (height : DihedralInput) (series : SeriesInput) (cover : RootCoverage)
+    {A B C x y z : ℕ} (ha : 0 < A) (hb : 0 < B) (hc : 0 < C)
+    (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+    (py : A^2+B^2=C^2) (eq : A^x+B^y=C^z) :
+    x=2 ∧ y=2 ∧ z=2 := by
+  by_cases h : z ≤ 8
+  · exact jesmanowicz_small series cover ha hb hc hx hy hz h py eq
+  exact (jesmanowicz_large height ha hb hc hx hy (by omega) py eq).elim
+
+-- （源码在 jesmanowicz_small 之前还给出 large_exponents、large_exclusion、ordered 与 private theorem by_range 等；文末的 #check 与 #print axioms 亦从略。）
+end JesAudit
+\end{lstlisting}
+
+\section{二面体比较输入（\texttt{JesAudit/Comparison.lean}）}
+
+\lean{DihedralInput} 把分析性的二面体比较封装为一个命题。它断言：对满足文中局部条件的本原和
+$u^x+n^hb^{z+h}=c^z$ 且 $2u^x\le c^z$，存在阿基米德估计 $X,Z$，使得相应排序下的局部增益总和小于整体高度界；若
+$x=1$ 且 $n=1$，则使用交换后的排序。它与勾股方程无关，也不假设 $x<z$。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit
+open Real
+noncomputable section
+set_option maxHeartbeats 1400000
+
+-- 正则排序下的局部增益总和。
+def regularGain (u n b c x z h : ℕ) : ℝ :=
+  total u (fun p => small p (x * val u p)) +
+  total n (fun p => onD p (h * val n p)) +
+  total b (fun p => onB p (((z:ℝ)+h)*val b p)) +
+  total c (fun p => qNine (z * val c p))
+
+-- 交换排序下的局部增益总和。
+def swappedGain (u b c x z h : ℕ) : ℝ :=
+  total u (fun p => small p (x * val u p)) +
+  total b (fun p => qTen p (((z:ℝ)+h)*val b p)) +
+  total c (fun p => onC (z * val c p))
+
+/-- 对每个本原和选择两种定向之一。
+    局部剖面是定积分。该输入包含其容许性与全局比较，而不是对解的上界。 -/
+def DihedralInput : Prop :=
+  ∀ u n b c x z h : ℕ,
+    0 < u → 0 < n → 0 < b → 5 ≤ c → 0 < x → 9 ≤ z → 0 < h →
+    u.Coprime n → u.Coprime b → n.Coprime b →
+    (2 ∣ u → 4 ∣ u) → (2 ∣ b → 4 ∣ b) → ¬2 ∣ c → ¬3 ∣ c →
+    2 ∣ u*n*b → 3 ∣ u*n*b →
+    u^x + n^h*b^(z+h) = c^z → 2*u^x ≤ c^z →
+    ∃ X Z : ℝ, Arch ((u:ℝ)^x / (c:ℝ)^z) X Z ∧
+      (if x=1 ∧ n=1 then swappedGain u b c x z h
+       else regularGain u n b c x z h) < rhs (z * log c) Z
+\end{lstlisting}
+
+\section{级数输入（\texttt{JesAudit/Series.lean}）}
+
+\lean{SeriesInput} 把 $140$ 个多项式在无穷远分支上的实逼近界封装为命题。\lean{poly} 按
+\lean{Record.terms} 计算多项式；\lean{Record.radius}、\lean{Record.head} 与
+\lean{Record.tail} 分别给出向上舍入的半径、精确记录的归一化首项与向上舍入的尾部误差。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit
+open Real
+noncomputable section
+set_option maxHeartbeats 1300000
+
+-- 按记录中的项表计算多项式。
+def poly {K : Type} [CommRing K] (A B C : K) (terms : List (ℤ × ℕ × ℕ × ℕ)) :=
+  (terms.map fun t =>
+    (t.1 : K)*A^t.2.2.2*B^t.2.2.1*C^(t.2.1-t.2.2.1-t.2.2.2)).sum
+
+-- 半径与尾部误差向上舍入，归一化首项精确记录。
+def Record.radius (R : Record) : ℝ := R.q/2^22
+def Record.head (R : Record) : ℝ := R.leading / (R.denom:ℝ)
+def Record.tail (R : Record) : ℝ := R.error/2^128
+
+/-- 关于 140 个特定多项式的实变量断言。
+    首项在 q 处归一化，误差向上舍入。 -/
+def SeriesInput : Prop :=
+  ∀ R ∈ records, ∀ A B C w : ℝ, 0 < A → 0 < B → 0 < C →
+    (cutoff R.y R.z : ℝ) ≤ C → A^2+B^2=C^2 → A^R.x+B^R.y=C^R.z →
+    0 < w → w ≤ R.radius → w^R.D = B/C →
+    |poly A B C R.terms - R.head * (w/R.radius)^R.s| ≤ R.tail * (w/R.radius)^R.s
+\end{lstlisting}
+
+\section{平方命中的完备性（\texttt{JesAudit/Coverage.lean}）}
+
+\lean{RootCoverage} 只断言有限搜索中平方命中列表的完备性；其中不出现 $x$，也不出现例外解谓词。\lean{hitTests}
+用 \lean{decide +kernel} 检验列出的命中对所有可能的 $x$ 都不满足原方程。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit
+open Sieve
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 16000
+
+-- 有限截断值。
+def cutoff (y z : ℕ) : ℕ := if z = 8 ∧ y = 9 then 2^32 else 2^24
+
+-- 对平方命中列表中的每一项测试所有允许的 x。
+def hitTest (p : ℕ × ℕ × ℕ × ℕ × ℕ) : Bool :=
+  let (a,b,c,y,z) := p
+  below (z-1) fun i => decide (a^(1+i)+b^y ≠ c^z)
+
+theorem hitTests : hits.all hitTest = true := by decide +kernel
+
+/-- 只要求平方命中列表的完备性。这个有限输入中不出现 x 或例外解谓词。 -/
+def RootCoverage : Prop :=
+  ∀ A B C y z : ℕ, 0 < A → 0 < B → 0 < C → 2 ≤ z → z ≤ 8 → z < y → y < 2*z →
+    C < cutoff y z → A^2+B^2=C^2 → (C-1)^z < B^y → B^y < C^z →
+    (A,B,C,y,z) ∈ hits
+\end{lstlisting}
+
+\section{有限检验（\texttt{JesAudit/Sieve.lean} 与 \texttt{JesAudit/Gap.lean}）}
+
+\lean{Sieve.checked} 用 \lean{decide +kernel} 检验 $c<64$ 的所有本原勾股三元组、因子 $u\mid a$ 及相应指数范围的整除条件。
+
+\lean{Sieve.obstruct} 再把它转化为 $b^{z+1}\nmid c^z-u^x$。
+
+\lean{Gap.gap\_sound} 把 \lean{Gap.gap} 的二分搜索结果转化为整数不等式；\lean{Gap.nine}、\lean{Gap.ten}、\lean{Gap.eleven} 分别验证 $z=9,10,11$ 的有限情形。
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit
+namespace Sieve
+
+-- 一个短布尔循环，并用内核证明其普适性质。
+/-- 一个短布尔循环，并用内核证明其普适性质。 -/
+def below : ℕ → (ℕ → Bool) → Bool
+  | 0, _ => true
+  | k+1, f => f k && below k f
+
+theorem atIndex {k i : ℕ} {f : ℕ → Bool} (yes : below k f = true) (hi : i < k) :
+    f i = true := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    rw [below,Bool.and_eq_true] at yes
+    by_cases h : i = k
+    · exact h.symm ▸ yes.1
+    exact ih yes.2 (by omega)
+
+-- 对 c < 64 的所有本原勾股三元组、因子 u 与指数范围进行整除检验。
+def test (c : ℕ) : Bool :=
+  if c < 5 ∨ c%2 = 0 ∨ c%3 = 0 then true else
+    below c fun a =>
+    below c fun b =>
+    if a^2+b^2 = c^2 ∧ a.gcd b = 1 then
+      below (a+1) fun u =>
+      if 0 < u ∧ a%u = 0 then
+        below 6 fun k =>
+        below (7+k) fun i =>
+          decide ((c^(9+k)-u^(2+i)) % b^(10+k) ≠ 0)
+      else true
+    else true
+
+set_option maxHeartbeats 6000000 in
+set_option maxRecDepth 16000 in
+theorem checked : below 64 test = true := by decide +kernel
+
+theorem obstruct {a b c u x z : ℕ} (hc : 5 ≤ c) (cap : c < 64)
+    (odd : ¬2 ∣ c) (three : ¬3 ∣ c)
+    (ac : a < c) (bc : b < c) (co : a.Coprime b) (py : a^2+b^2=c^2)
+    (hu : 0 < u) (ua : u ∣ a) (ha : 0 < a)
+    (hz : 9 ≤ z) (uz : z ≤ 14) (hx : 2 ≤ x) (xz : x < z) :
+    ¬ b^(z+1) ∣ c^z-u^x := by
+  have hc2 := mt (Nat.dvd_iff_mod_eq_zero).mpr odd
+  have hc3 := mt (Nat.dvd_iff_mod_eq_zero).mpr three
+  have t := atIndex checked cap
+  unfold test at t
+  rw [ite_eq_right (by omega)] at t
+  have ab := atIndex (atIndex t ac) bc
+  rw [ite_eq_left ⟨py,co.gcd_eq_one⟩] at ab
+  have uu := atIndex ab (show u < a+1 from Nat.lt_succ_of_le (Nat.le_of_dvd ha ua))
+  rw [ite_eq_left ⟨hu,Nat.dvd_iff_mod_eq_zero.mp ua⟩] at uu
+  have r := atIndex (atIndex uu (by omega : z-9 < 6)) (by omega : x-2 < 7+(z-9))
+  rw [show 9+(z-9)=z by omega,show 2+(x-2)=x by omega,show 10+(z-9)=z+1 by omega] at r
+  exact fun h => (of_decide_eq_true r) (Nat.dvd_iff_mod_eq_zero.mp h)
+
+end Sieve
+end JesAudit
+\end{lstlisting}
+
+\begin{lstlisting}[basicstyle={\fontspec{DejaVu Sans Mono}\small},breaklines=true,columns=fullflexible,keepspaces=true]
+namespace JesAudit.Sieve
+
+-- 搜索整数 j；其正确性不依赖搜索方式。
+/-- 搜索整数 j；其正确性不依赖搜索方式。 -/
+def search (N z : ℕ) : ℕ → ℕ → ℕ
+  | 0, lo => lo
+  | k+1, lo =>
+    let p := lo+2^k
+    if p^z ≤ N then search N z k p else search N z k lo
+
+-- 在截断值 cap 下检验 j^z ≤ N 与 N+(j+1) ≤ (j+1)^z。
+def gap (cap z N : ℕ) : Bool :=
+  if cap^z ≤ N then true else
+    let j := search N z 12 0
+    decide (j^z ≤ N ∧ N+(j+1) ≤ (j+1)^z)
+
+theorem gap_sound {N z a c cap : ℕ} (hz : 0 < z) (ha : 0 < a) (lt : a < c) (hc : c < cap)
+    (eq : a+N=c^z) (test : gap cap z N = true) : False := by
+  have h : N < c^z := by omega
+  have low := h.trans (Nat.pow_lt_pow_left hc hz.ne')
+  unfold gap at test
+  rw [ite_eq_right (not_le.mpr low)] at test
+  let j := search N z 12 0
+  have aux : j^z ≤ N ∧ N+(j+1) ≤ (j+1)^z := of_decide_eq_true test
+  have le : j+1 ≤ c := (Nat.pow_lt_pow_iff_left hz.ne').mp (aux.1.trans_lt h)
+  have step : (j+1)^z+c ≤ c^z+(j+1) := by
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hz.ne'
+    rw [pow_succ,pow_succ]
+    have one : 1 ≤ (j+1)^k := Nat.one_le_pow k _ (by omega)
+    nlinarith [Nat.mul_le_mul_right c (Nat.pow_le_pow_left le k)]
+  omega
+
+end JesAudit.Sieve
+-- （Gap.lean 还给出 nine、ten、eleven 的有限检验及其 kernel 证明，此处略。）
+\end{lstlisting}

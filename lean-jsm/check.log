@@ -1,0 +1,51 @@
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Checking JesAudit.Gain
+Checking JesAudit.Slots
+Checking JesAudit.Integrals
+Checking JesAudit.Local
+Checking JesAudit.Arch
+Checking JesAudit.Primes
+Checking JesAudit.Reduced
+Checking JesAudit.Sum
+Checking JesAudit.Height
+Checking JesAudit.Normalize
+Checking JesAudit.Lifting
+Checking JesAudit.Equal
+Checking JesAudit.Triple
+Checking JesAudit.Sieve
+Checking JesAudit.Comparison
+Checking JesAudit.ReverseSmall
+Checking JesAudit.ReverseLarge
+Checking JesAudit.Order
+Checking JesAudit.Narrow
+Checking JesAudit.Gap
+Checking JesAudit.Unit
+Checking JesAudit.Data
+Checking JesAudit.Coverage
+Checking JesAudit.Series
+JesAudit.jesmanowicz_small (series : JesAudit.SeriesInput) (cover : JesAudit.RootCoverage) {A B C x y z : ℕ}
+  (ha : 0 < A) (hb : 0 < B) (hc : 0 < C) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (small : z ≤ 8)
+  (py : A ^ 2 + B ^ 2 = C ^ 2) (eq : A ^ x + B ^ y = C ^ z) : x = 2 ∧ y = 2 ∧ z = 2
+JesAudit.jesmanowicz_large (height : JesAudit.DihedralInput) {A B C x y z : ℕ} (ha : 0 < A) (hb : 0 < B) (hc : 0 < C)
+  (hx : 0 < x) (hy : 0 < y) (large : 9 ≤ z) (py : A ^ 2 + B ^ 2 = C ^ 2) (eq : A ^ x + B ^ y = C ^ z) : False
+JesAudit.jesmanowicz (height : JesAudit.DihedralInput) (series : JesAudit.SeriesInput) (cover : JesAudit.RootCoverage)
+  {A B C x y z : ℕ} (ha : 0 < A) (hb : 0 < B) (hc : 0 < C) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
+  (py : A ^ 2 + B ^ 2 = C ^ 2) (eq : A ^ x + B ^ y = C ^ z) : x = 2 ∧ y = 2 ∧ z = 2
+'JesAudit.reverse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.reverse_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.jesmanowicz_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.jesmanowicz_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.jesmanowicz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.large_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.Sieve.checked' depends on axioms: [propext]
+'JesAudit.Sieve.nine' depends on axioms: [propext]
+'JesAudit.margins' depends on axioms: [propext]
+'JesAudit.hitTests' depends on axioms: [propext]
+'JesAudit.order_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.isolated_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.orderThirtyIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.integral_three_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.pair_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.long_three_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JesAudit.tight_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: conditional jesmanowicz checked with three named inputs.

@@ -1,0 +1,64 @@
+\chapter{相关文献与来源}\label{app:refs}
+
+本附录汇集本卷所译论文的原始来源、与 Jeśmanowicz 猜想相关的研究文献，以及书中所引 Lean 4 代码仓库。除特别说明外，题名与摘要的中文译文据各文公开页面给出；外文原题、作者与书目信息保持不变。
+
+\section{原始论文与代码仓库}
+\begin{itemize}
+  \item \textbf{Hexagon 2612.02877v1}：Yunbo Tian、Ren Hu、Pan Lian，
+  \emph{A spectral proof of Je\'smanowicz's conjecture}，2026 年 12 月 16 日，
+  \url{https://hexagonmath.org/2612.02877}。
+  中译文见第一章。
+  \item \textbf{Hexagon 2612.03352v1}：Caiwu Gu，
+  \emph{Proof of Je\'smanowicz's conjecture}，2026 年 12 月 17 日，
+  \url{https://hexagonmath.org/2612.03352}。
+  中译文见第二章。
+  \item \textbf{alphaXiv:2612.jesmanowicz}：Letian Cheng，
+  \emph{A Proof of Je\'smanowicz's Conjecture}，2026 年 12 月 16 日，
+  \url{https://www.alphaxiv.org/abs/2612.jesmanowicz}。
+  中译文见第三章。\cite{Cheng}
+  \item \textbf{OpenAI 的数学仓库}：\url{https://github.com/openai/math}，
+  固定提交 \texttt{d8a83e95f2784780115951f4e26343f0de305676}。\cite{OAIRepo} 该仓库中的 Lean 4 开发见
+  \cite{OAI}；本卷附录 A 摘录了其中与循环高度不等式相关的声明。本卷引用的相关预印本包括 \cite{B,H}，另见 \cite{W}。
+  \item \textbf{Letian Cheng 的 Lean 4 验证仓库}：\\
+  \url{https://github.com/LetianCheng-Math/jesmanowicz-lean}
+  （原地址 \texttt{CCCLTRAY/jesmanowicz-lean} 现重定向于此）。\\
+  固定提交 \texttt{5acd9f994ed86600b564fc9e5b23faa9557f1ef7}。\cite{JLean} 该仓库是第三章的配套 Lean
+  4 形式化与数值检验代码；本卷附录 B 给出带中文注释的摘录，完整源码副本见仓库的
+  \texttt{lean-jsm/} 目录。
+\end{itemize}
+
+\section{相关研究文献}
+\begin{itemize}
+  \item Moujie Deng 与 G. L. Cohen，\emph{On the conjecture of Jesmanowicz concerning Pythagorean triples}，
+  Bull. Austral. Math. Soc. \textbf{57} (1998), no.~3, 515--524。\cite{DengCohen}
+  中文题名：关于 Jeśmanowicz 猜想所涉及的勾股三元组问题。
+  \item R. Styer，\emph{At most one solution to $a^x+b^y=c^z$ for some ranges of $a,b,c$}，
+  Glas. Mat. Ser. III \textbf{59}(79) (2024), no.~2, 277--298。\cite{Styer}
+  中文题名：对某些 $a,b,c$ 范围，方程 $a^x+b^y=c^z$ 至多有一个解。该文证明了当较小直角边不超过
+  $10^6$ 时本原勾股三元组情形的唯一性。
+  \item G. Soydan、M. Demirci、I. N. Cang\"ul 与 A. Togb\'e，
+  \emph{On the conjecture of Je\'smanowicz}，arXiv:1706.05480，2017。\cite{Soydan}
+  中文题名：论 Jeśmanowicz 猜想。摘要译文：本文综述过去六十年间关于 Jeśmanowicz 猜想的一些结果，并以一个新结果作结：特殊丢番图方程
+  \[
+   (20k)^x+(99k)^y=(101k)^z
+  \]
+  除 $(x,y,z)=(2,2,2)$ 外没有其他解。
+  \item M. Le、R. Scott 与 R. Styer，
+  \emph{A Survey on the Ternary Purely Exponential Diophantine Equation $a^x+b^y=c^z$}，
+  arXiv:1808.06557，2018。\cite{LSS}
+  中文题名：三元纯指数丢番图方程 $a^x+b^y=c^z$ 综述。摘要译文：设 $a,b,c$ 为固定的互素正整数，且
+  $\min\{a,b,c\}>1$。本文讨论三元纯指数丢番图方程 $a^x+b^y=c^z$ 的正整数解 $(x,y,z)$ 的一些未解决问题及相关工作。
+  \item T. Miyazaki 与 I. Pink，
+  \emph{Number of solutions to a special type of unit equations in two variables}，
+  arXiv:2006.15952，2020。\cite{MP}
+  中文题名：二元的一类特殊单位方程的解数。摘要译文：对任意固定的互素正整数 $a,b,c$，且
+  $\min\{a,b,c\}>1$，我们证明方程 $a^x+b^y=c^z$ 的正整数解 $(x,y,z)$ 至多有两个，只有一个特殊情形恰有三个解。该结果在如下意义下本质上是最优的：存在无穷多个例子使方程有两个正整数解。从 Fermat
+  方程的一个著名推广的角度看，它也被视为 Bennett 的著名定理的三变量推广；Bennett
+  定理断言：对任意固定的正整数 $a,b,c$（$\min\{a,b\}>1$），Pillai 型方程
+  $a^x-b^y=c$ 的正整数解 $(x,y)$ 至多有两个。
+  \item D. Goel，\emph{Pillai's (1936) conjecture proved without abc; Sierpi\'nski's (1970) question settled}，
+  预印本，2026 年 12 月 15 日，
+  \url{https://hexagonmath.org/pdf/2612.02411v1}。\cite{Goel}
+  中文题名：Pillai（1936）猜想在无需 abc 假设下的证明；Sierpiński（1970）问题得到解决。第三章在选取权重与估计
+  $R_D$ 时引用了该文的附录 C 与第 3 节。
+\end{itemize}

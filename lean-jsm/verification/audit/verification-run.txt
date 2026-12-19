@@ -1,0 +1,47 @@
+Checking constants.py
+Exact tight-case coefficient 9*(s1+t-1/6)-10/39 = 37673/3900000
+Checking check.py
+PASS: all 140 exponents, both inequalities checked with exact rationals.
+Checking remaining.py
+PASS: all remaining ranges.
+Checking cross.py
+PASS: 2<=x<z, 9<=z<=14, c<2^11.
+Checking newton.py
+PASS: 140 Newton-series tests. Maximum vanishing order: 13
+Checking finite.cpp
+PASS B_count=373054387 chord_blocks=2975267 square_hits=86
+Checking roots.cpp
+PASS: 8846346 strict B tests, 61 square hits.
+Checking direct.cpp
+PASS: 373054387 strict B tests, 54 square hits.
+PASS: all requested numerical checks. External mathematical inputs are outside this test.
+PASS: 224 exponent tests on six ordered primitive triples.
+PASS: lower > .414, upper < .329 (0.414317601798, 0.328847570475).
+minus fee                     [0.256040570031014356 +/- 2.04e-19]   margin [5.70031014e-7 +/- 3.56e-16]
+short 9                       [1.27368228863264765 +/- 3.46e-18]   margin [2.28863265e-6 +/- 2.36e-15]
+short 10                      [1.42467399107726151 +/- 1.15e-18]   margin [3.99107726e-6 +/- 1.51e-15]
+long 9                        [0.483953521901087787 +/- 2.13e-19]   margin [3.52190109e-6 +/- 2.22e-15]
+short at 3, m=10              [0.968718002791487852 +/- 6.04e-20]   margin [8.00279149e-6 +/- 2.16e-15]
+increment 0                   [0.293492806349970210 +/- 3.98e-19]   margin [2.80634997e-6 +/- 2.10e-16]
+increment 1                   [0.107545227089130619 +/- 3.81e-19]   margin [2.27089131e-7 +/- 3.81e-16]
+old long 3                    [0.126089566861951691 +/- 4.57e-19]   margin [2.95668620e-5 +/- 4.84e-14]
+old long 4                    [0.204498266961211187 +/- 4.02e-19]   margin [1.82669612e-5 +/- 1.12e-14]
+2, short m=4                  [0.794472530459485547 +/- 3.94e-19]   margin [1.25304595e-5 +/- 1.45e-14]
+2, long m=4                   [0.514199501342337483 +/- 2.95e-19]   margin [1.95013423e-5 +/- 3.75e-14]
+2, short m=20 saving          [0.293214981259247223 +/- 4.25e-19]   margin [0.000214981259 +/- 2.48e-13]
+2, short m=30                 [4.66702291505643092 +/- 3.47e-18]   margin [0.000122915056 +/- 4.31e-13]
+2, short m=30 saving          [0.393222915056430923 +/- 4.64e-19]   margin [0.000222915056 +/- 4.31e-13]
+2, long m=3 original          [0.461538461538461538 +/- 4.62e-19]   margin [7.84615385e-5 +/- 3.85e-14]
+3, shifted short surplus      [0.0441180027914878519 +/- 3.97e-20]   margin [0.0441180028 +/- 8.52e-12]
+cubic test                    [0.0460414003094079792 +/- 4.32e-20]   margin [0.0460414003 +/- 9.41e-12]
+archimedean slack             [0.00434309547496979315 +/- 2.56e-21]   margin [0.00434309547 +/- 4.97e-12]
+cubic test                    [0.0112125062762841131 +/- 1.79e-20]   margin [0.0112125063 +/- 2.38e-11]
+archimedean slack             [0.000447556222710535968 +/- 3.80e-22]   margin [0.000447556223 +/- 2.90e-13]
+original slack                [0.000505121631815406528 +/- 2.29e-22]   margin [0.000505121632 +/- 1.85e-13]
+revised slack                 [0.000980453423464615448 +/- 1.18e-22]   margin [0.000980453423 +/- 4.65e-13]
+swapped slack                 [0.000743181215539529224 +/- 3.16e-22]   margin [0.000743181216 +/- 4.61e-13]
+z=9, extra saving             [5.78992715340601654e-5 +/- 8.14e-24]   margin [5.78992715e-5 +/- 3.41e-14]
+z=9, cutoff                   [0.00266220646594782215 +/- 3.13e-21]   margin [0.00266220647 +/- 4.06e-12]
+PASS: all local, scalar contact and archimedean tests.
+PASS: the two sorted hit lists agree entry by entry.
+PASS: 54 hits and all exact leading terms with dyadic tail bounds.
