@@ -1,0 +1,968 @@
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[width=158mm,height=239mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Proof of Je\'smanowicz's conjecture},
+  pdfauthor={Caiwu Gu},
+  pdfsubject={Exponential Diophantine equations and Pythagorean triples},
+  pdfkeywords={Pythagorean triples, height inequalities, Runge's method}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\jes}{Je\'smanowicz}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\codebase}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}
+\newcommand{\src}[2]{\href{\codebase/#1.lean}{\lean{#2}}}
+\newcommand{\note}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\vp}{v_p}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.02}
+\clubpenalty=8000
+\widowpenalty=8000
+\allowdisplaybreaks[1]
+
+\title[Je\'smanowicz's conjecture]{Proof of Je\'smanowicz's conjecture}
+\author{Caiwu Gu}
+\address{Institute of Mathematical Sciences, ShanghaiTech University, Shanghai 201210, China}
+\email{gucw2025@shanghaitech.edu.cn}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 11D61. Secondary 11D09, 11G50, 11Y50}
+\keywords{Je\'smanowicz's conjecture, Pythagorean triples, exponential Diophantine equations, height inequalities, Runge's method}
+
+\begin{document}
+\begin{abstract}
+We prove that if $X,Y,W$ are positive integers with $X^2+Y^2=W^2$,
+then the only positive integer solution of $X^x+Y^y=W^z$ is
+$(x,y,z)=(2,2,2)$. We specialize a cyclic height inequality from
+OpenAI's Lean development of Beal's conjecture. After removing the
+common scale, the variable loss is at most five sixths of the
+logarithm of one primitive leg. For $z\ge9$ this gives a finite
+search independent of the scale. For $z\le8$ we give explicit
+Runge certificates. A separate computation extends the argument
+without the height estimate through $z=11$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X,Y,W$ be the sides of an integer right triangle, with hypotenuse
+$W$. The Pythagorean identity gives one solution of
+\[
+                         X^x+Y^y=W^z.
+\]
+Multiplying all three sides by the same integer preserves this solution.
+For unequal exponents the common factor enters the three terms with
+different powers. The question is whether any choice of this factor
+can give a second solution.
+
+\note{Background.}
+\jes\ \cite{Jes} posed the uniqueness problem in 1956.
+For primitive triples, Styer \cite{Styer} proved uniqueness whenever
+one leg is at most $10^6$. Pineda Montoya \cite[Theorems 1.1--1.3]{PM}
+proved effective finiteness for bounded $z$ and excluded all exceptions
+with $z\le8$, including nonprimitive triangles. His treatment of
+unbounded $z$ uses an additional hypothesis on dihedral heights.
+We use his reductions and Runge construction. For the height estimate
+we use the cyclic inequality in the Lean development of Beal's
+conjecture \cite{OAI}.
+
+\note{Result.}
+We prove the following statement with no restriction on the common
+divisor of the three sides.
+\begin{theorem}\label{thm}
+Let $X,Y,W$ be positive integers with $X^2+Y^2=W^2$. Then for positive
+integers $x,y,z$,
+\[
+             X^x+Y^y=W^z\quad\Longleftrightarrow\quad (x,y,z)=(2,2,2).
+\]
+\end{theorem}
+
+Call a solution other than $(2,2,2)$ an \emph{exception}. Put
+$s=\min(x,y)$ and $t=\max(x,y)$. We call $(s,z,t)$ its
+\emph{signature}. A second result isolates the range that we can
+settle by elementary estimates and exact computation alone.
+
+\begin{theorem}\label{thm:runge}
+Every exception with $z\le12$ must satisfy
+\[
+                    (s,z,t)=(11,12,13),\qquad W>2^{31}.
+\]
+\end{theorem}
+
+In particular, the proof of Theorem~\ref{thm:runge} settles $z\le11$
+without the height inequality. Theorem~\ref{thm} also covers the
+remaining signature.
+
+\note{Proof overview.}
+Order the legs so that $X$ carries exponent $t$. Write
+$(X,Y,W)=n(d,e,c)$ with $\gcd(d,e)=1$. In the main case $s<z<t$,
+the primes of $n$ divide $e$. Separating their full contribution
+$e_2$ to $e=e_1e_2$ gives
+\[
+             e_1^s+d^t n^{t-z}=c^z,\qquad e_2^s=n^{z-s}.
+\]
+The terms of the sum are coprime. When $z\ge9$, every prime divisor of
+their product with multiplicity less than six divides $e$.
+We can therefore bound the variable loss in the cyclic inequality by
+$(5/6)\log e$, even when $s=1$. This bounds $z$ and $c$ independently
+of $n$. The second identity then gives all possible scales.
+
+For $z\le8$ we work with the full sides. For each remaining
+signature we construct an integer polynomial in the three sides. Its Laurent
+expansion along the positive real branch at infinity gives a nonzero
+value of absolute value less than one. A weighted norm bounds the
+tail uniformly. In ten further cases with $z=12$ we combine a
+congruence sieve with interval estimates.
+
+\note{Organization.}
+Section~\ref{sec:order} gives the elementary reductions.
+Sections~\ref{sec:estimate} and~\ref{sec:large} treat the height
+estimate and the range $z\ge9$. Sections~\ref{sec:small}
+and~\ref{sec:cert} give the Runge argument and finish the proof of
+Theorem~\ref{thm}. Section~\ref{sec:extended} proves
+Theorem~\ref{thm:runge}. Appendix~\ref{sec:direct} derives the height
+estimate needed here directly from the local tests for the cyclic
+inequality. Appendix~\ref{sec:reproduce} describes the computations.
+
+\section{Preliminaries}\label{sec:order}
+
+Interchange the legs if necessary. An exception then satisfies
+\begin{equation}\label{eq:system}
+       X^2+Y^2=W^2,\qquad X^t+Y^s=W^z,\qquad 1\le s\le t.
+\end{equation}
+Let $n=\gcd(X,Y)$. Since $n^2\mid W^2$, we may write
+$(X,Y,W)=n(d,e,c)$. The integers $d,e,c$ are pairwise coprime.
+In particular $c$ is odd, $c\ge5$ and $d,e\ge3$. For a prime $p$
+we normalize $v_p(p)=1$ and put $v_p(0)=+\infty$. The following
+reductions are adapted from \cite[\S2]{PM}.
+
+Since $X+Y>W$, we have $z\ge2$. For $z>2$ the fractions $X/W,Y/W$
+lie in $(0,1)$ and the sum of their $z$th powers is less than one.
+Hence $t>z$. For $z=2$, if $t\le2$ then equality forces $s=t=2$.
+Finally $X^2=(W-Y)(W+Y)>W$ and $X^t<W^z$. Thus
+\begin{equation}\label{eq:order}
+                         2\le z<t<2z.
+\end{equation}
+
+\begin{lemma}\label{lem:cases}
+For an exception, $s=z$ is impossible. If $s>z$, then $n=1$ and
+$W\le2^{(z+1)/2}$. If $s<z$, there is a factorization $e=e_1e_2$ with
+\begin{equation}\label{eq:split}
+  \gcd(e_1,e_2)=1,\qquad e_2^s=n^{z-s},\qquad
+              e_1^s + d^t n^{t-z}=c^z.
+\end{equation}
+The three terms in the last equation are pairwise coprime.
+\end{lemma}
+
+\begin{proof}
+If $s=z$, then $d^t n^{t-z}=c^z-e^z$ divides $c^{2z}-e^{2z}$.
+For every prime $p\mid d$, lifting the exponent gives
+\[
+              \vp(c^{2z}-e^{2z})=2\vp(d)+\vp(z).
+\]
+Here the bases are $c^2$ and $e^2$. At $p=2$ both are $1$ modulo $8$,
+so the same formula holds. The valuation rule follows by factoring a
+power difference for exponents prime to $p$ and using the binomial
+theorem for an exponent $p$. Thus $d^{t-2}\mid z$, impossible since
+$d^{t-2}\ge3^{z-1}>z$.
+
+Suppose $s>z$. The larger leg is at least $W/\sqrt2$, and contributes
+at least $(W/\sqrt2)^{z+1}$, proving the bound on $W$. If $t>s$ and
+$n>1$, then
+\[
+                 c^z=n^{s-z}\bigl(d^t n^{t-s}+e^s\bigr).
+\]
+Every prime of $n$ divides $c$, and the expression in parentheses is a unit at that
+prime. Write $c=c_1c_2$, where $c_2$ is the largest divisor of $c$ supported on primes
+of $n$. Then $n^{s-z}=c_2^z$ and
+$c_1^z\ge\max(d,e)^s\ge(c/\sqrt2)^s>(c/2)^z$, contradicting $c_2\ge2$.
+
+If $t=s>z$, the integer $d^t+e^t$ divides $c^z$. At every prime $p$
+dividing this sum, $d/e$ has order four modulo $p$ since $p$ is odd
+and $(d/e)^2\equiv-1$. Thus $t=2h$ with $h$ odd and $h\ge3$. Lifting
+the exponent gives $\vp(d^t+e^t)=2\vp(c)+\vp(h)$ at all such primes.
+This implies $d^t+e^t\mid c^2h$, whereas
+$d^t+e^t\ge(c^2/2)^h>c^2h$ for $c\ge5$, $h\ge3$.
+
+Finally, if $s<z$, divide by $n^s$ to obtain
+\[
+                   e^s=n^{z-s}(c^z-d^t n^{t-z}).
+\]
+Every prime of $n$ divides $e$, hence is prime to $c$ and to the
+factor in parentheses. Taking for $e_2$ the largest divisor of $e$ supported on primes
+of $n$ gives \eqref{eq:split}. The primes of $e_1$ are prime to both $d$
+and $n$. Thus the two summands are coprime, and so each is coprime
+to their sum.
+\end{proof}
+
+\section{A height estimate for coprime sums}\label{sec:estimate}
+
+All logarithms are natural. We first state the precise consequence of
+the cyclic inequality that we use. For positive integers $A,B$, set
+\[
+   H_\infty(A,B)=\max\{9,\log(A^{1/3}+B^{1/3})\}.
+\]
+The constant $9$ here is an archimedean lower bound. The valuation
+threshold below is a separate parameter.
+
+\begin{prop}\label{prop:height}
+Let $A+B=C$ with $A,B$ coprime positive integers. Assume that
+$v_p(C)\ge9$ for every $p\mid C$. If $E$ is a positive integer
+such that $v_p(AB)\ge6$ whenever $p\mid AB$ and $p\nmid E$, then
+\begin{equation}\label{eq:height}
+ \frac{11}{24}\log C-\frac56\log E
+       \ \le\ H_\infty(A,B)+3.002 .
+\end{equation}
+\end{prop}
+
+\subsection{The cyclic inequality in degree six}
+We spell out the specialization of the external theorem, since both
+the coefficient of $\log C$ and the cost at primes of $AB$ matter
+in this problem.
+
+For each prime $p$, use the extension of $v_p$ to $\CC_p$, the
+completion of $\overline{\QQ}_p$, with $|u|_p=p^{-v_p(u)}$.
+A \emph{jet} at $p$ is a map
+$\partial\colon\overline{\QQ}_p\to\CC_p$ such that
+\begin{align*}
+ |\partial(u+v)-\partial u-\partial v|_p&\le\max(|u|_p,|v|_p),\\
+ |\partial(uv)-u\partial v-v\partial u|_p&\le |u|_p|v|_p .
+\end{align*}
+This is the definition in \src{Jets}{Jets.lean} of \cite{OAI}.
+For $M\ge3$ put
+\[
+ \lambda_+=(3/4)^{1/8},\qquad \lambda_-=12^{-1/8},\qquad q=31/8,
+ \qquad
+ J(M)=\frac{\sqrt{q(1-M^{-2})}(\lambda_++\lambda_-)-2}{q-1}.
+\]
+
+\begin{lemma}[Degree-six input from {\cite{OAI}}]\label{lem:fiber}
+Let $A+B=C$ with $A,B$ coprime positive integers. Suppose that
+$M\ge3$ and
+\[
+               j\le\frac23(1-1/M),\qquad j\le J(M).
+\]
+Let $(\tau_p)_p$ be a finitely supported family of nonnegative real
+numbers. Suppose that for every prime $p$ and every jet at $p$ the
+following conditions hold.
+\begin{enumerate}
+\item For $m=A,-B$ and $r=v_p(m)$,
+\[
+       v_p(\partial m)\ge r-1,\qquad
+       v_p(\partial m)\ge r-(\tau_p+r/6).
+\]
+\item For $h=v_p(C)$ we have $h=0$ or $h\ge M$, and
+$v_p(\partial C)\ge h-1$.
+\end{enumerate}
+Then
+\[
+            j\log C-\sum_p\tau_p\log p
+                \le H_\infty(A,B)+3.002 .
+\]
+\end{lemma}
+
+\begin{proof}
+We apply \src{Cyclic/FiberGlobal}{Cyclic.Fiber.bound} in the namespace
+\lean{OAI.NumberTheory.Beal}. Its global hypothesis is
+\src{Cyclic/Global}{Global Shape.Local}. As in \src{Main}{Main.lean},
+this follows from \src{Cyclic/Bridge}{global\_of\_spectral} applied to
+\src{SpectralBound/Inequality}{Spectral.inequality} and
+\src{Cyclic/LocalEstimate}{localBridge}.
+
+Choose \lean{Fiber.six}. We verify the three parts of the application.
+
+\smallskip
+\noindent\emph{(i) Numerical parameters.}
+In \src{Cyclic/FiberLocal}{Fiber.Valid} the minimum threshold is $3$
+and the cap is $2/3$. Write $D=(M-1)/M$. By
+\src{Cyclic/Cover}{Shape.weightLog} and
+\src{Cyclic/Local}{Shape.score}, the two scores at depth one are
+\[
+        \frac{2}{q-1}\bigl(\lambda_\pm\sqrt{qD(2-D)}-1\bigr).
+\]
+Their mean is $J(M)$, since $D(2-D)=1-M^{-2}$. This gives exactly
+the stated restrictions on $M,j$.
+
+\smallskip
+\noindent\emph{(ii) The family and its archimedean bound.}
+Use a one-element index set and the pair $(A,-B)$.
+The entries are nonzero and distinct, and the ratio is rational.
+This verifies \src{Cyclic/FiberGlobal}{Fiber.Family}, since the
+extra restriction on opposite entries applies only in degree three.
+The quantity \lean{Fiber.arch} is $\log(A^{1/3}+B^{1/3})$ in every
+complex embedding. We may therefore take $H_\infty(A,B)$.
+
+\smallskip
+\noindent\emph{(iii) Local bounds and summation.}
+Put $g_p=jv_p(C)-\tau_p$. Condition (1) gives
+\src{Cyclic/FiberLocal}{Fiber.Pays} for both entries with the same
+cost $\tau_p$. Their valuations have minimum zero.
+The difference of the entries is $C$, so condition (2) supplies the
+remaining valuation and jet bounds in \lean{Fiber.Input.mk}.
+The last inequality there holds with equality. These checks hold in
+every $p$-adic embedding because the entries are rational. Assigning
+$g_p$ to the single index also gives equality in the local averaging
+condition of \lean{Fiber.bound}.
+
+The support of $g$ is finite. Prime factorization gives
+$\sum_p g_p\log p=j\log C-\sum_p\tau_p\log p$. Hence the theorem
+bounds this sum by $H_\infty(A,B)+\text{\lean{six.expense 1}}$.
+The expense is at most $3.002$ by
+\src{Cyclic/FiberNumbers}{Fiber.expense\_six}.
+\end{proof}
+
+\subsection{Specialization to integers}
+
+\begin{lemma}\label{lem:jets}
+For every nonzero integer $m$ and every jet at $p$,
+\[
+               v_p(\partial m)\ge\max\{0,v_p(m)-1\}.
+\]
+\end{lemma}
+\begin{proof}
+The product estimate at $(0,0)$ and $(1,1)$ gives $\partial0=0$
+and $|\partial1|_p\le1$. Apply the sum estimate to $1+(-1)$ and
+then repeatedly add $1$ or $-1$. This gives $|\partial m|_p\le1$
+for every integer $m$.
+
+Let $r=v_p(m)>0$. The case $r=1$ follows already. If $r\ge2$,
+write $m=pu$. By induction $v_p(\partial u)\ge r-2$.
+The two terms $p\partial u$ and $u\partial p$ have valuation at least
+$r-1$, and the error in the product estimate has valuation at least
+$r$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:height}]
+Set $M=9$ and $j=11/24$. Clearly $j<(2/3)(8/9)$. Moreover,
+\[
+ J(9)=\frac8{23}\left[\frac{\sqrt{310}}9(\lambda_++\lambda_-)-2\right]
+ >\frac8{23}\left[1.9563(0.9646+0.7329)-2\right]>0.459>j .
+\]
+The three lower bounds follow by squaring or taking eighth powers.
+
+Take $\tau_p=(5/6)v_p(E)$. For $m=A,-B$ let $r=v_p(m)$.
+If $r>0$, either $r\ge6$ or $p\mid E$. Thus
+$\tau_p+r/6\ge1$. Lemma~\ref{lem:jets} gives both estimates in
+condition (1) of Lemma~\ref{lem:fiber}, also when $r=0$.
+It gives the jet estimate for $C$ as well. Applying
+Lemma~\ref{lem:fiber} and summing the costs proves \eqref{eq:height}.
+\end{proof}
+
+\note{A sharper cost.}
+The same proof allows us to replace $(5/6)\log E$ in
+\eqref{eq:height} by
+\[
+                 \sum_{p\mid AB}\max\{0,1-v_p(AB)/6\}\log p .
+\]
+Indeed, take the indicated maximum as $\tau_p$ on the primes of $AB$
+and zero elsewhere. By coprimality, if $r>0$ then $r=v_p(AB)$.
+
+\section{The range \texorpdfstring{$z\ge9$}{z at least nine}}\label{sec:large}
+
+\begin{prop}\label{prop:large}
+There are no exceptions with $z\ge9$.
+\end{prop}
+
+\begin{proof}
+Let $H=z\log c$. By Lemma~\ref{lem:cases} it suffices to consider
+$s<z$ and $s>z$.
+
+\smallskip
+\noindent\emph{(i) The case $s<z$.} Use \eqref{eq:split} in
+Proposition~\ref{prop:height}, taking
+\[
+         A=e_1^s,\qquad B=d^t n^{t-z},\qquad C=c^z,\qquad E=e.
+\]
+Indeed, every prime of $e_1n$ divides $e$. A prime of $AB$ outside
+$e$ must therefore divide $d$, where its multiplicity in $B$ is at
+least $t\ge10$. This is the step that makes the bound uniform in $n$.
+Since $A=e_1^s<c^{z-1}$, we have $A/C<1/c$. Also $B<C$, so
+\[
+ \log(A^{1/3}+B^{1/3})\le H/3+\log(1+c^{-1/3})<H/3+c^{-1/3}.
+\]
+Using $e<c$ in \eqref{eq:height}, we obtain the alternatives
+\begin{align}
+ \left(\frac{11z}{24}-\frac56\right)\log c&<12.002, \label{eq:large1}\\
+ \left(\frac z8-\frac56\right)\log c&<3.002+c^{-1/3}.\label{eq:large2}
+\end{align}
+The first alternative comes from the constant $9$ in $H_\infty$.
+For the second, the coefficient of $H$ is $11/24-1/3=1/8$.
+If $z\ge25$, the left side of \eqref{eq:large2} exceeds
+$(55/24)(8/5)>3.66$, whereas its right side is below $3.602$.
+If $c\ge 2^{16}$, the left side is at least
+$(7/24)\log(2^{16})>3.20$ and the right side is below $3.027$.
+Under either hypothesis the left side of \eqref{eq:large1} is
+greater than $16$, using $\log5>1.6$ and $\log2>0.693$. Thus
+\begin{equation}\label{eq:limits}
+                 9\le z\le24,\qquad 5\le c<65\,536 .
+\end{equation}
+
+\smallskip
+\noindent\emph{(ii) The case $s>z$.}
+Here $n=1$ by Lemma~\ref{lem:cases}. Apply Proposition~\ref{prop:height} to
+$e^s+d^t=c^z$ with $E=1$. The logarithmic term is at most $H/3+\log2$.
+Hence either $(11/24)H\le12.002$ or $H/8\le3.002+\log2$, so $H<30$.
+This gives $z\le18$ and $c<29$.
+
+\smallskip
+\noindent\emph{(iii) Finite verification.}
+The script \lean{verify\_finite.py} generates the primitive triples
+$(u^2-v^2,2uv,u^2+v^2)$ with $u>v>0$ coprime of opposite parity and
+uses both leg orders. In \eqref{eq:limits} there are $10\,428$ such
+triangles before ordering. For each $s<z$ and each $p^a\Vert e$, one
+may omit the prime from $e_2$, or include all of $p^a$ provided that
+$z-s\mid sa$. Inclusion contributes $p^{sa/(z-s)}$ to $n$. These
+choices enumerate all scales by \eqref{eq:split}. Compare
+\[
+             d^z(dn)^{t-z}\quad\text{with}\quad c^z-(e/e_2)^s
+\]
+for $z<t<2z$. Once the left side exceeds the right side, it continues
+to do so because the next step multiplies it by $dn>1$. There are $5\,172\,288$
+choices with $n=1$ and $10\,290\,783$ with $n>1$, and $24\,089\,523$
+comparisons. None is an equality. For $s>z$ the script checks the
+slightly larger box $c\le29$, $9\le z\le18$, $z<s\le t<2z$.
+No equality occurs in these $8\,850$ comparisons.
+\end{proof}
+
+
+\section{The range \texorpdfstring{$2\le z\le8$}{two through eight}}\label{sec:small}
+
+We work throughout with the full sides in \eqref{eq:system}.
+We give a separate calculation for the range already established by
+Pineda Montoya \cite[Theorem 1.2]{PM}. Its analytic estimates will
+also apply to the larger exponents in Section~\ref{sec:extended}.
+
+\subsection{Finite triangles and signatures}
+First consider all integer right triangles
+with $W\le 65\,536$. Taking all multiples of primitive triangles with
+$nc\le65\,536$ gives $101\,364$ triangles up to interchange of the
+legs. For each $2\le z\le8$, the program \lean{verify\_finite.py}
+tests whether $W^z-X^x$ belongs to $\{Y^y:1\le y\le15\}$ for every
+$1\le x<2z$. This covers both leg orders by \eqref{eq:order}.
+The only equalities have $x=y=z=2$.
+
+Suppose now that $W>65\,536$. Lemma~\ref{lem:cases} gives $s<z$.
+Put $g=\gcd(z,t)$. The difference $W^z-X^t$ is a difference of
+positive $g$th powers, hence is at least $W^{z-z/g}$ by factorization.
+As the difference equals $Y^s<W^s$, it suffices to consider
+\begin{equation}\label{eq:signatures}
+        2\le z\le8,\qquad z<t<2z,\qquad z-z/g<s<z .
+\end{equation}
+There are $114$ triples $(s,z,t)$ in this list. We verify them directly
+by an adaptation of \cite[\S\S4--5]{PM}.
+
+\subsection{The positive branch at infinity}
+In this subsection take any $2\le z<t<2z$ and $1\le s<z$.
+Write $w=W^{-1/t}$, $D=Xw^z$, $T=Yw^t$, $h=t(z-s)$ and
+$\nu=2(t-z)$. Whenever $W>2^t$ we have $0<w<1/2$. The two equations become
+\begin{equation}\label{eq:series}
+                D^t=1-w^hT^s,\qquad T^2=1-w^\nu D^2 .
+\end{equation}
+There is a unique pair of formal power series with constant terms $1$
+satisfying \eqref{eq:series}. Each new coefficient is determined by the
+lower ones, with divisors $t$ and $2$, respectively.
+
+\begin{lemma}\label{lem:norm}
+For $R=2/3$ put $\|F\|_R=\sum_i |[w^i]F|R^i$.
+The series satisfy
+\[
+                  \|D-1\|_R\le1/5,\qquad \|T-1\|_R\le2/5 .
+\]
+For $0<w\le1/2$ they give the normalized coordinates of any
+positive solution of \eqref{eq:system}.
+\end{lemma}
+\begin{proof}
+Iterate the two roots of \eqref{eq:series} with constant term $1$,
+starting from $(1,1)$. For $0<a<1$ the nonconstant coefficients
+of $(1-u)^a$ are negative. Thus, by submultiplicativity,
+$\|(1-F)^a-1\|_R\le1-(1-\|F\|_R)^a$ if $\|F\|_R<1$ and $F(0)=0$.
+The two claimed bounds are preserved, since
+\begin{align*}
+ R^h(7/5)^s &\le (2/3)^t(7/5)^{t-2}\le56/135<1-(4/5)^t,\\
+ R^\nu(6/5)^2 &\le16/25=1-(3/5)^2 .
+\end{align*}
+Here $h\ge t\ge3$, $s\le t-2$ and $\nu\ge2$. The coefficients
+stabilize in each degree since both substitutions increase the order
+of any difference. Passing to the limit on finite partial sums and then
+increasing their length proves the bounds.
+
+In particular $4/5\le D\le6/5$ and $T>0$. Any positive solution also
+has $D,T<1$ and $D^t\ge1-2^{-t}>(4/5)^t$. On $[4/5,6/5]$ the function
+$u^t+w^h(1-w^\nu u^2)^{s/2}$ is strictly increasing. Indeed, since $1-w^\nu u^2\ge16/25$,
+\[
+ s w^{h+\nu}u(1-w^\nu u^2)^{s/2-1}
+ \le (3/2)s\,2^{-t-2}<t(4/5)^{t-1}\le tu^{t-1}.
+\]
+Thus $D$ is unique, and the positive square root determines $T$.
+\end{proof}
+
+
+\section{Checking the polynomial certificates}\label{sec:cert}
+\subsection{The certificate criterion}
+For each triple in \eqref{eq:signatures} the file \lean{certificates.json}
+records an integer polynomial of the form
+\[
+ P=\sum a_{ijk}X^iW^jY^k=\sum a_{ijk}w^{-p}D^iT^k
+   =\sum_{b\ge-J}c_bw^b,\qquad p=iz+t(j+k),\quad J=\max p .
+\]
+For example, for $(s,z,t)=(1,3,5)$ a certificate is
+\[
+             -X^2-3WY+3W^2-4X^3Y+12X^3W+16XW^2Y-16XW^3.
+\]
+Its expansion starts with
+$-3w^2/32+w^4/2-13w^6/128$. The first nonzero term shows that $P$
+cannot vanish for sufficiently small positive $w$. We need a bound
+that works all the way up to the cutoff.
+
+For a cutoff $B\ge2^t$ we consider $W>B$. Let $U$ be the smallest
+positive multiple of $10^{-4}$ with
+$BU^t\ge1$, so $0<w<U\le1/2$. By Lemma~\ref{lem:norm},
+\[
+  \sum_{b\ge-J}|c_b|R^b
+  \le M:=\sum |a_{ijk}|(6/5)^i(7/5)^k R^{-p}.
+\]
+For $0<w\le U$ and $K\ge1$ this gives
+\begin{equation}\label{eq:tail}
+           \sum_{b>K}|c_b|w^b\le M(w/R)^{K+1}.
+\end{equation}
+The verifier starts at $K=32$ and increases $K$ by $16$ until
+$M(U/R)^{K+1}<10^{-18}$. It verifies that $c_b=0$ for
+$b\le0$, finds the first nonzero index $\ell\le K$, and checks
+\begin{equation}\label{eq:certificate}
+ \begin{gathered}
+ L=|c_\ell|U^\ell,\qquad
+ F=\sum_{\ell<b\le K}|c_b|U^b+M(U/R)^{K+1},\\
+ F<L,\qquad L+F<1.
+ \end{gathered}
+\end{equation}
+Writing $\rho=w/U$, we have
+$|P-c_\ell w^\ell|\le \rho^{\ell+1}F$ by \eqref{eq:tail}. Hence
+\[
+            0<\rho^\ell(L-\rho F)\le |P|\le\rho^\ell(L+\rho F)<1 .
+\]
+This is impossible for integer $X,Y,W$.
+
+For instance, in the example $(1,3,5)$ with $B=2^{16}$ we get
+$J=18$, $U=1089/10000$ and $K=32$. The two checks give
+$L+F<0.001183$ and $F/L<0.063404$.
+
+\subsection{Exact coefficient calculation}
+The program \lean{verify\_certificates.py} substitutes $w=2t\,u$ in
+\eqref{eq:series}. It computes the coefficients of $D$ and $T$ in $u$
+through degree $J+K$. To explain the recurrence, let $V$ denote either
+series and let $V_{<n}$ denote its truncation below degree $n$. Since
+$V(0)=1$, for $n\ge1$ and $a\ge1$ we have
+\[
+       [u^n]V^a=[u^n](V_{<n})^a+a[u^n]V .
+\]
+The right sides of \eqref{eq:series} in degree $n$ depend only on
+earlier coefficients because $h,\nu>0$. The identity with $a=t$
+for $D$ and $a=2$ for $T$ thus determines the two new coefficients.
+The program checks that each integer division has zero remainder.
+The same identity updates all smaller powers needed for the monomials.
+
+The entry at index $J+b$ for the polynomial $w^JP$ is
+$c_b(2t)^{J+b}$. Dividing by $(2t)^{J+b}$ recovers $c_b$ exactly.
+The bounds in \eqref{eq:certificate} are then rational comparisons.
+
+\subsection{Verification through exponent eight}
+We take $B=2^{16}$. Since $t\le15$, we have $B\ge2^t$.
+The following table gives the results of the exact checks.
+The last two columns give upper bounds rounded up to six decimal places.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$z$ & Polynomials & Terms & Max.\ $J$ & Max.\ $K$ & Max.\ $L+F$ & Max.\ $F/L$\\
+\midrule
+2 & 1 & 12 & 9 & 32 & .000016 & .085185\\
+3 & 4 & 48 & 19 & 32 & .003412 & .087875\\
+4 & 7 & 123 & 31 & 64 & .748594 & .552289\\
+5 & 16 & 350 & 52 & 96 & .391901 & .681869\\
+6 & 15 & 533 & 75 & 144 & .772605 & .753794\\
+7 & 36 & 1\,415 & 102 & 224 & .640532 & .787428\\
+8 & 35 & 1\,880 & 144 & 320 & .786454 & .777104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The calculation covers all $114$ signatures in \eqref{eq:signatures}.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Every exception satisfies \eqref{eq:order}.
+Proposition~\ref{prop:large} rules out $z\ge9$. For $2\le z\le8$,
+Section~\ref{sec:small} excludes the triangles with $W\le2^{16}$
+and reduces every larger triangle to \eqref{eq:signatures}.
+For each of these signatures the verified inequalities
+\eqref{eq:certificate} contradict the integrality of $P$.
+Conversely, $(2,2,2)$ is a solution by the Pythagorean identity.
+\end{proof}
+
+
+\section{An extended Runge calculation}\label{sec:extended}
+
+We now prove Theorem~\ref{thm:runge} using only
+Sections~\ref{sec:order}, \ref{sec:small} and~\ref{sec:cert}
+and the additional computations below. Fix $9\le z\le12$.
+Lemma~\ref{lem:cases} excludes $s=z$. If $s>z$, the same lemma
+gives $W\le2^{(z+1)/2}$. We check all positive integer right triangles
+up to $W=2^{\lceil(z+1)/2\rceil}$ and all $z<s\le t<2z$ directly.
+There are no exceptions. Hence we may assume $s<z$.
+
+\subsection{The finite range}
+For the cutoff $B$ in the table below we first consider $W\le B$.
+Since $Y^s<W^{z-1}$,
+\[
+                 (W-1)^z<W^z-W^{z-1}<X^t<W^z.
+\]
+Thus $W=\lfloor\sqrt[z]{X^t}\rfloor+1$. For each $z<t<2z$, the
+program \lean{extended\_finite.py} enumerates all positive $X$ with
+$X^t<B^z$. It computes $W$ by an exact integer root and tests whether
+$W^2-X^2$ is a square. For every square it tests $1\le s<z$.
+The count in the fourth column includes repetitions across exponents.
+No exception occurs.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$z$ & $B$ & Pairs $(t,X)$ & Triangles & Ordinary certificates & Other certificates\\
+\midrule
+ 9 & $2^{26}$ & 14\,802\,353 & 21 & 52 & 0\\
+10 & $2^{29}$ & 113\,283\,237 & 32 & 53 & 0\\
+11 & $2^{29}$ & 136\,550\,683 & 27 & 100 & 0\\
+12 & $2^{31}$ & 557\,266\,991 & 46 & 54 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The range above the cutoff}
+For $W>B$ the same factorization as in Section~\ref{sec:small}
+gives $z-z/\gcd(z,t)<s<z$. These inequalities leave respectively
+$52,53,100,65$ signatures. The file \lean{extended.json} contains
+one polynomial for each of these except $(11,12,13)$. Since $B\ge2^{2z-1}$, the bound
+$U\le1/2$ holds throughout. For the $259$ ordinary certificates, namely
+those with $(z,t)\ne(12,13)$, the verifier checks
+\eqref{eq:certificate}. Over these certificates,
+\[
+              L+F\le0.801735,\qquad F/L\le0.893522 .
+\]
+
+\subsection{The ten signatures with \texorpdfstring{$(z,t)=(12,13)$}{z=12 and t=13}}
+For $1\le s\le10$ the polynomial may have absolute value greater
+than one. We bound its possible integer values, sieve them modulo
+small primes, and test the remaining values on real intervals.
+
+\smallskip
+\noindent\emph{(i) A finite list of integers.}
+Put $U=1915/10000$, so $2^{31}U^{13}>1$. Set $\rho=w/U\in(0,1)$.
+Using \eqref{eq:tail} with $K$ starting at $200$ and increasing
+by $16$, stop when $E=M(U/R)^{K+1}<10^{-53}$. We verify that
+$c_b=0$ for $b\le0$ and find the first nonzero coefficient
+$c_\ell$ with $1\le\ell\le K$. Then
+\[
+ Q(\rho)=\sum_{b=\ell}^K c_bU^b\rho^b,\qquad
+ |P-Q(\rho)|\le E\rho^{K+1}.
+\]
+In particular $m=P$ is an integer with
+$|m|\le\lfloor\sum_{b=\ell}^K |c_b|U^b+E\rfloor$.
+For successive primes $p<500$, enumerate all solutions of
+\eqref{eq:system} over $\mathbb F_p$, including coordinates equal
+to zero. Keep only those $m$ whose residues are attained by $P$.
+The sieve may stop once at most two integers remain.
+
+\smallskip
+\noindent\emph{(ii) Interval tests.}
+For each survivor $m\ne0$ consider $Q(\rho)-m$. For $m=0$ use
+$Q(\rho)/\rho^\ell$. In either case the absolute value must be at
+most $E$ at a solution, since $K+1>\ell$. Starting with $[0,1]$,
+evaluate the polynomial by Horner's rule with interval endpoints
+rounded outwards to multiples of $2^{-240}$. Discard any interval
+whose image misses $[-E,E]$. Bisect each remaining interval unless
+the next step applies.
+
+\smallskip
+\noindent\emph{(iii) Direct tests.}
+On a closed interval $[a/d,b/d]$ with $a>0$, the possible integer
+hypotenuses satisfy
+\[
+ \max\left\{2^{31}+1,\left\lceil\left(\frac{d}{Ub}\right)^{13}\right\rceil\right\}
+ \le W\le\left\lfloor\left(\frac{d}{Ua}\right)^{13}\right\rfloor .
+\]
+If there are at most four such integers, test them directly.
+For each $W$, binary search finds the largest integer $X$ with
+$X^{13}<W^{12}$. Decrease $X$ while $X^{13}>W^{12}-W^s$,
+testing the square condition and both equations at every step.
+The interval routine fails if it cannot resolve an interval within
+$240$ bisections along its path.
+
+The table records the last prime used and the surviving integers.
+The final two columns count all intervals visited and all direct
+tests, with multiplicities. Every interval was resolved.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$s$ & Last prime & Surviving integers & Intervals & Direct tests of $W$\\
+\midrule
+1 & 101 & $-14996,\ 17394$ & 2 & 0\\
+2 & 131 & $0$ & 95 & 4\\
+3 & 113 & $-20918$ & 1 & 0\\
+4 & 127 & $0$ & 113 & 5\\
+5 & 71 & $-1477,\ -749$ & 2 & 0\\
+6 & 89 & $0$ & 3 & 0\\
+7 & 37 & $-39,\ -4$ & 68 & 4\\
+8 & 43 & $0$ & 1 & 0\\
+9 & 2 & $0$ & 1 & 0\\
+10 & 13 & $0$ & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:runge}]
+The elementary reductions and the calculation in
+Sections~\ref{sec:small}--\ref{sec:cert} give the result for $z\le8$.
+The finite tests in this section cover $W\le B$ for $9\le z\le12$.
+For $W>B$ the ordinary certificates settle all cases with $z\le11$
+and $54$ of the $65$ signatures at $z=12$. The interval calculation
+settles ten more. The only signature left is $(11,12,13)$ with
+$W>2^{31}$, as claimed.
+\end{proof}
+
+\note{The last signature.}
+For completeness, the height argument is especially short in this
+case. By \eqref{eq:split}, $n=e_2^{11}$ and
+\[
+                   e_1^{11}+d^{13}e_2^{11}=c^{12}.
+\]
+We may take $E=1$ in Proposition~\ref{prop:height}. As in
+Section~\ref{sec:large}, $12\log c<30$, so $c<13$. The only
+primitive triangle in this range is $(3,4,5)$. If $e_2>1$, then
+$d^{13}e_2^{11}\ge3^{13}2^{11}>5^{12}$. If $e_2=1$, then $d^2$
+divides both $c^{12}-e^{12}$ and $c^{12}-e^{11}$. Thus $d^2\mid e-1$,
+which is impossible since $1<e<c<d^2$.
+
+\appendix
+\section{A direct check of the height argument}\label{sec:direct}
+
+We derive the case of Proposition~\ref{prop:height} needed
+here directly from the underlying cyclic inequality. The local tests
+explain the coefficients
+$11/24$ and $5/6$. We use the extra condition $\gcd(C,6)=1$,
+automatic for $C=c^z$ since a primitive hypotenuse is odd and a sum of
+two squares divisible by $3$ has both summands divisible by $3$.
+
+\note{Form of the input.}
+Apply \src{Cyclic/Global}{Global Shape.Local} from \cite{OAI}
+as in Lemma~\ref{lem:fiber}, with the hexagonal shape,
+a primitive cube root of unity, and parameter $q=31/8$. Set
+\[
+    a=\sqrt A,\qquad b=\sqrt{-B},\qquad r=a/b,\qquad
+    \mathcal R=\{r,-r,r^{-1},-r^{-1}\}.
+\]
+Take the two pairs $(a,b),(-a,b)$. The set $\mathcal R$ is invariant
+under conjugacy and inversion and avoids $0,1,-1$ since $r^2=-A/B<0$.
+In every complex embedding the archimedean expression is
+$\log(|a|^{2/3}+|b|^{2/3})=\log(A^{1/3}+B^{1/3})$. At every finite
+place $\min(v_p(a),v_p(b))=0$ by coprimality, so the function
+\lean{cap} can be taken to be zero at all primes.
+
+For these data the cyclic inequality gives
+\begin{equation}\label{eq:direct}
+ \sum_p G_p\log p\le H_\infty+\tfrac12\log3+
+       \max\{0,\log6+\mathcal B(q)\}
+\end{equation}
+whenever $G$ is finitely supported and, in every $p$-adic embedding,
+$G_p$ is bounded above by the mean of admissible gains for $r,-r$.
+Here $H_\infty=H_\infty(A,B)$ is as in Section~\ref{sec:estimate},
+$\log6$ bounds $\log(3|\mathcal R|/2)$, and
+\[
+ \mathcal B(q)=2\log q+
+ 2\left(\frac{q}{q-1}\log q-\log(q-1)\right)-4.83.
+\]
+The two admissibility tests we need are the following specializations
+of \src{Cyclic/Local}{Shape.Local}. Derivative estimates refer to every
+jet in Section~\ref{sec:estimate}. Write $\delta_p=v_p(3)/2$.
+
+\note{Test 1.}
+For $x=\pm r$, let $m=v_p(x)$ and let $D\ge0$ satisfy
+$v_p(\partial x)\ge m-D$. Then we may use the gain
+\[
+                  -\delta_p+\min(0,|m|/3-D).
+\]
+
+\note{Test 2.}
+Suppose $p>3$, $\varepsilon=\pm1$, $v_p(x-\varepsilon)\ge h>0$
+and $v_p(\partial(x-\varepsilon))\ge h-1$. For $0\le d\le h-1$
+we may use
+\[
+ \frac{2}{q-1}\left(\lambda_\varepsilon\sqrt{q\,d(2h-d)}-h\right),
+ \qquad
+ \lambda_+=(3/4)^{1/8},\quad \lambda_-=12^{-1/8}.
+\]
+Here the two arguments of \lean{score} after the weight are $h,d$.
+
+
+\note{Evaluation of the tests.}
+Keep $\tau_p=(5/6)v_p(E)$ and $j=11/24$. We claim that one can take
+\[
+     G_p=jv_p(C)-\tau_p-v_p(2)-\delta_p .
+\]
+For a fixed prime and an arbitrary jet $\partial$, put
+$\ell(x)=\partial x/x$ for $x\ne0$. The product rule gives
+\[
+           |\ell(xy)-\ell(x)-\ell(y)|_p\le1.
+\]
+In particular the same estimate controls quotients, by writing
+$x=(x/y)y$.
+
+Suppose first that $p\nmid C$. Set $u=v_p(A)$, $v=v_p(B)$.
+The integer estimates in Section~\ref{sec:estimate} give
+\[
+ v_p(\ell(A))\ge-\tau_p-u/6,\qquad
+ v_p(\ell(-B))\ge-\tau_p-v/6.
+\]
+For $x=\pm r$ use $x^2=A/(-B)$ and then compare $\ell(x^2)$
+to $2\ell(x)$. It follows that
+\[
+     v_p(\ell(x))\ge-D,\qquad D=\tau_p+(u+v)/6+v_p(2).
+\]
+Since $|v_p(x)|=|u-v|/2=(u+v)/2$, Test~1 gives precisely
+$-\delta_p-\tau_p-v_p(2)$ for each of the two signs.
+
+Now let $p\mid C$, so $p>3$ and $h=v_p(C)\ge9$. Both $A$ and $B$
+are units, hence so is $x$. Since $2$ is a unit, the identity
+\[
+                     (x-1)(x+1)=-C/B
+\]
+shows that one of $x-1,x+1$ has order $h$ and the other has order zero.
+Write $x-\varepsilon$ for the former. The quotient and square estimates
+on $x^2=A/(-B)$ now give $v_p(\partial x)\ge0$, since $p\ne2$.
+The sum rule gives $v_p(\partial(x+\varepsilon))\ge0$ as well.
+Meanwhile $v_p(\ell(-C/B))\ge-1$ by the integer estimates. Applying
+the product estimate to the displayed factorization gives
+$v_p(\ell(x-\varepsilon))\ge-1$ and hence
+$v_p(\partial(x-\varepsilon))\ge h-1$.
+
+Use Test~2 with $d=8h/9\le h-1$. Replacing $x$ by $-x$ interchanges
+the signs. The mean of the two gains is
+\[
+    h\frac8{23}
+    \left[\frac{\sqrt{310}}9\bigl(\lambda_++\lambda_-\bigr)-2\right]
+    \ \ge\ jh\ \ge\ G_p .
+\]
+This proves the claim, uniformly in the embedding. Substituting into
+\eqref{eq:direct} and moving the losses at $2,3$ to the right gives
+the constant
+\[
+            \log6+\max\{0,\log6+\mathcal B(31/8)\}<3.002 .
+\]
+For an exact check of the constant one may use, for $x\ge1$ and
+$u=(x-1)/(x+1)$,
+\[
+ 0\le\log x-2\sum_{i=0}^{99}\frac{u^{2i+1}}{2i+1}
+ \le \frac{2u^{201}}{201(1-u^2)} .
+\]
+The resulting rational upper bound is less than $3.001889$.
+This recovers \eqref{eq:height} for the required sums.\hfill$\square$
+
+\section{Reproducibility}\label{sec:reproduce}
+
+\note{Main computation.}
+From the directory containing the ancillary files, run
+\begin{center}
+\lean{python3 verify.py}
+\end{center}
+with Python 3.10 or later. All verification programs use only the
+standard library. The script \lean{constants.py} checks the rational
+bounds. The two scripts \lean{verify\_finite.py} and
+\lean{verify\_certificates.py} check the finite ranges and the $114$
+polynomials, respectively. The driver compares their output with
+\lean{expected.json}. Each key in
+\lean{certificates.json} has the form \lean{s-z-t}. Each row
+$[i,j,k,a_{ijk}]$ represents $a_{ijk}X^iW^jY^k$. The verifier derives
+the required keys from \eqref{eq:signatures}.
+
+\note{Construction of the polynomials.}
+We used monomials with $0\le i<t$, $0\le k\le1$, $j\ge0$ and a bound
+on $iz+t(j+k)$. The vanishing of the Laurent coefficients in
+nonpositive degrees gives a rational linear system. We searched
+its integer kernel by lattice reduction, adding coordinates to
+penalize large positive-degree terms at $U$. The program
+\lean{discover.py} reproduces the search for the first $114$
+polynomials. Only the explicit polynomials and the exact checks
+enter the proof.
+
+\note{Additional computations.}
+Run \lean{python3 verify.py --extended} to include the tests
+of Section~\ref{sec:extended}. The search uses Python integers.
+It corrects each initial root estimate until $(W-1)^z\le X^t<W^z$
+holds exactly. Use \lean{--jobs 4} to run the search on four cores.
+The programs \lean{verify\_extended.py} and \lean{intervals.py}
+check the $269$ polynomials in \lean{extended.json}.
+
+The command \lean{python3 verify.py --all} also runs three
+cross-checks. A calculation by Lagrange inversion, following
+\cite[\S5]{PM}, matched all $24\,636$ Laurent coefficients of the
+first $114$ polynomials through their respective cutoffs. An independent
+enumeration by squared legs recovered all $101\,364$ triangles.
+For the large exponents it considered all divisors of $e$ as candidates
+for $e_2$, took exact $(z-s)$th roots of $e_2^s$ when possible, and
+tested the original equation before cancellation. The final check
+applies the height method to $z=8$ with $M=8$ and $j=16/35$.
+The program \lean{check\_z8.py} gives the bounds for this check.
+
+\note{Scope of verification.}
+The Lean declarations used in Section~\ref{sec:estimate} and
+Appendix~\ref{sec:direct} are linked to the revision in \cite{OAI}.
+Sutherland \cite{MIT} reports independent checks of the Beal and
+Fermat targets at that revision. The specialization to the present
+equation and the computational proof given here have not been
+formalized in Lean.
+
+\section*{Use of artificial intelligence}
+The author used OpenAI's ChatGPT and Codex to help prepare the
+manuscript, check the specialization of the height inequality against
+the cited source code, and organize and rerun the computations.
+The author is responsible for the mathematical claims and their
+presentation.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Jes}
+L.~Je\'smanowicz, \emph{Several remarks on Pythagorean numbers},
+Wiad. Mat. \textbf{1} (1955/56), 196--202 (in Polish).
+
+\bibitem{OAI}
+OpenAI, \emph{Lean development of Beal's conjecture},
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}{\texttt{openai/math}, directory \texttt{lean/OAI/NumberTheory/Beal}},
+December 2026, commit
+\texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+
+\bibitem{PM}
+S.~Pineda Montoya, \emph{Je\'smanowicz's equation for integer right
+triangles. Runge certificates and dihedral height bounds},
+\href{https://hexagonmath.org/pdf/2612.02700v1}{Hexagon 2612.02700v1},
+December 2026.
+
+\bibitem{Styer}
+R.~Styer, \emph{At most one solution to $a^x+b^y=c^z$ for some ranges
+of $a,b,c$}, Glas. Mat. Ser. III \textbf{59}(79) (2024), no.~2,
+277--298. \href{https://doi.org/10.3336/gm.59.2.02}{doi:10.3336/gm.59.2.02}.
+
+\bibitem{MIT}
+A.~V.~Sutherland, \href{https://math.mit.edu/~drew/beal/}{\emph{Beal's
+conjecture and Fermat's Last Theorem. Verification status}}, MIT,
+updated December 15, 2026.
+
+\end{thebibliography}
+\end{document}

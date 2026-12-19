@@ -1,0 +1,102 @@
+{
+  "constants.py": [
+    "Upper bound on six.expense 1 in millionths: 3001889",
+    "M = 9  lower bound on upper admissible slope in millionths: 459415",
+    "M = 8  lower bound on upper admissible slope in millionths: 457466",
+    "All height constants passed."
+  ],
+  "verify_finite.py": [
+    "Small exponents: 101364 triangles, no exceptions.",
+    "Large exponents, s < z: 10428 primitive triples, 5172288 choices at n=1, 10290783 at n>1, 24089523 comparisons, no exceptions.",
+    "Large exponents, s > z: 8850 comparisons, no exceptions."
+  ],
+  "verify_certificates.py": [
+    "z=2  cases=1  terms=12  max J=9  max K=32  max bound (millionths, rounded up)=16  max ratio (millionths, rounded up)=85185",
+    "z=3  cases=4  terms=48  max J=19  max K=32  max bound (millionths, rounded up)=3412  max ratio (millionths, rounded up)=87875",
+    "z=4  cases=7  terms=123  max J=31  max K=64  max bound (millionths, rounded up)=748594  max ratio (millionths, rounded up)=552289",
+    "z=5  cases=16  terms=350  max J=52  max K=96  max bound (millionths, rounded up)=391901  max ratio (millionths, rounded up)=681869",
+    "z=6  cases=15  terms=533  max J=75  max K=144  max bound (millionths, rounded up)=772605  max ratio (millionths, rounded up)=753794",
+    "z=7  cases=36  terms=1415  max J=102  max K=224  max bound (millionths, rounded up)=640532  max ratio (millionths, rounded up)=787428",
+    "z=8  cases=35  terms=1880  max J=144  max K=320  max bound (millionths, rounded up)=786454  max ratio (millionths, rounded up)=777104",
+    "All certificates passed."
+  ],
+  "verify_extended.py": [
+    "z=9  regular cases=52  modular cases=0  regular terms=3015  max J=196  max K=208  max bound (millionths, rounded up)=801735  max ratio (millionths, rounded up)=750342",
+    "z=10  regular cases=53  modular cases=0  regular terms=3583  max J=225  max K=240  max bound (millionths, rounded up)=674296  max ratio (millionths, rounded up)=735881",
+    "z=11  regular cases=100  modular cases=0  regular terms=7862  max J=270  max K=320  max bound (millionths, rounded up)=773464  max ratio (millionths, rounded up)=716809",
+    "s=1  terms=337  |P|<=21461  last prime=101  residual values=[-14996, 17394]  (intervals, W tests)=[(1, 0), (1, 0)]",
+    "s=2  terms=182  |P|<=114273  last prime=131  residual values=[0]  (intervals, W tests)=[(95, 4)]",
+    "s=3  terms=337  |P|<=23230  last prime=113  residual values=[-20918]  (intervals, W tests)=[(1, 0)]",
+    "s=4  terms=182  |P|<=24542  last prime=127  residual values=[0]  (intervals, W tests)=[(113, 5)]",
+    "s=5  terms=337  |P|<=1770  last prime=71  residual values=[-1477, -749]  (intervals, W tests)=[(1, 0), (1, 0)]",
+    "s=6  terms=182  |P|<=3986  last prime=89  residual values=[0]  (intervals, W tests)=[(3, 0)]",
+    "s=7  terms=337  |P|<=45  last prime=37  residual values=[-39, -4]  (intervals, W tests)=[(1, 0), (67, 4)]",
+    "s=8  terms=182  |P|<=131  last prime=43  residual values=[0]  (intervals, W tests)=[(1, 0)]",
+    "s=9  terms=337  |P|<=0  last prime=2  residual values=[0]  (intervals, W tests)=[(1, 0)]",
+    "s=10  terms=182  |P|<=1  last prime=13  residual values=[0]  (intervals, W tests)=[(1, 0)]",
+    "Checking 64 of 65 signatures at z=12. The height argument covers (11,12,13).",
+    "z=12  regular cases=54  modular cases=10  regular terms=2601  max J=297  max K=352  max bound (millionths, rounded up)=798574  max ratio (millionths, rounded up)=893522",
+    "Additional certificates passed."
+  ],
+  "extended_finite.py 9 26": [
+    "t=10 X tested=11068834 right triangles=9",
+    "t=11 X tested=2533547 right triangles=4",
+    "t=12 X tested=741455 right triangles=3",
+    "t=13 X tested=262143 right triangles=2",
+    "t=14 X tested=107522 right triangles=1",
+    "t=15 X tested=49667 right triangles=1",
+    "t=16 X tested=25267 right triangles=1",
+    "t=17 X tested=13918 right triangles=0",
+    "z=9 W<=2^26: X tested=14802353 right triangles=21, no exceptions."
+  ],
+  "extended_finite.py 10 29": [
+    "t=11 X tested=86346619 right triangles=15",
+    "t=12 X tested=18831788 right triangles=11",
+    "t=13 X tested=5191400 right triangles=1",
+    "t=14 X tested=1720367 right triangles=2",
+    "t=15 X tested=660561 right triangles=1",
+    "t=16 X tested=285870 right triangles=1",
+    "t=17 X tested=136526 right triangles=0",
+    "t=18 X tested=70782 right triangles=1",
+    "t=19 X tested=39324 right triangles=0",
+    "z=10 W<=2^29: X tested=113283237 right triangles=32, no exceptions."
+  ],
+  "extended_finite.py 11 29": [
+    "t=12 X tested=100549685 right triangles=14",
+    "t=13 X tested=24367611 right triangles=6",
+    "t=14 X tested=7230752 right triangles=2",
+    "t=15 X tested=2522926 right triangles=1",
+    "t=16 X tested=1004119 right triangles=1",
+    "t=17 X tested=445388 right triangles=1",
+    "t=18 X tested=216232 right triangles=1",
+    "t=19 X tested=113275 right triangles=0",
+    "t=20 X tested=63303 right triangles=1",
+    "t=21 X tested=37392 right triangles=0",
+    "z=11 W<=2^29: X tested=136550683 right triangles=27, no exceptions."
+  ],
+  "extended_finite.py 12 31": [
+    "t=13 X tested=411234087 right triangles=21",
+    "t=14 X tested=99723388 right triangles=9",
+    "t=15 X tested=29210829 right triangles=5",
+    "t=16 X tested=9975792 right triangles=3",
+    "t=17 X tested=3865846 right triangles=3",
+    "t=18 X tested=1664510 right triangles=1",
+    "t=19 X tested=783159 right triangles=1",
+    "t=20 X tested=397336 right triangles=1",
+    "t=21 X tested=215045 right triangles=1",
+    "t=22 X tested=123067 right triangles=1",
+    "t=23 X tested=73932 right triangles=0",
+    "z=12 W<=2^31: X tested=557266991 right triangles=46, no exceptions."
+  ],
+  "crosscheck_series.py": [
+    "114 polynomials, 24636 Laurent coefficients, all matched exactly."
+  ],
+  "crosscheck_finite.py": [
+    "Direct integer triangles: 101364 primitive 10428 tests 182455200",
+    "s<z: n=1 5172288 n>1 10290783 extra 9256229 comparisons 404916002",
+    "s>=z: comparisons 51389184"
+  ],
+  "check_z8.py": [
+    "z=8: primitive triangles=42722763, divisions=9089759, comparisons for s<=4 after sieve=0, for 5<=s<=7=912415, no exceptions."
+  ]
+}
